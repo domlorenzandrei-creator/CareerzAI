@@ -1,0 +1,23 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: careermatch-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: careermatch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: careermatch
+    ports:
+      - "55432:5432"
+    volumes:
+      - careermatch_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careermatch -d careermatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  careermatch_data:
+

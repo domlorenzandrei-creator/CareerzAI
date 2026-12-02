@@ -1,0 +1,289 @@
+[
+  {
+    "key": "backend-python", "category": "backend", "title": "Backend Engineer (Python)",
+    "summary": "Build and maintain the Python APIs behind a growing logistics platform used by thousands of drivers and merchants.",
+    "responsibilities": ["Design and implement REST endpoints with FastAPI", "Model data and write efficient queries in PostgreSQL", "Write automated tests and take part in code reviews", "Monitor and improve API performance"],
+    "required_skills": ["python", "fastapi", "postgresql", "rest-api"],
+    "nice_to_have_skills": ["docker", "redis", "testing", "sqlalchemy"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "intern", "company": "Bluepeak Logistics Tech", "location": "Taguig, Philippines", "work_mode": "hybrid", "employment_type": "internship", "salary": [15000, 18000, "PHP"]},
+      {"seniority": "entry", "company": "Bluepeak Logistics Tech", "location": "Taguig, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [35000, 50000, "PHP"]},
+      {"seniority": "mid", "company": "Ampersand Fintech", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 3, "salary": [3000, 4500, "USD"]},
+      {"seniority": "senior", "company": "Ampersand Fintech", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 6, "salary": [140000, 190000, "PHP"]}
+    ]
+  },
+  {
+    "key": "backend-java", "category": "backend", "title": "Java Backend Developer",
+    "summary": "Develop core banking services for a digital bank, with a focus on correctness, security, and uptime.",
+    "responsibilities": ["Build microservices with Spring Boot", "Integrate with payment and ledger systems through REST APIs", "Write SQL and tune queries", "Support production releases through CI/CD pipelines"],
+    "required_skills": ["java", "spring-boot", "sql", "rest-api"],
+    "nice_to_have_skills": ["microservices", "docker", "ci-cd", "kubernetes"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "entry", "company": "Pacific Ledger Digital Bank", "location": "Makati, Philippines", "work_mode": "onsite", "min_years": 0, "salary": [40000, 55000, "PHP"]},
+      {"seniority": "mid", "company": "Pacific Ledger Digital Bank", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 3, "salary": [80000, 120000, "PHP"]},
+      {"seniority": "lead", "company": "Kalinaw Systems", "location": "Singapore", "work_mode": "hybrid", "min_years": 8, "salary": [11000, 15000, "SGD"]}
+    ]
+  },
+  {
+    "key": "backend-node", "category": "backend", "title": "Node.js Backend Developer",
+    "summary": "Own the services that power a food-delivery marketplace, from order intake to rider dispatch.",
+    "responsibilities": ["Build TypeScript services on Node.js", "Design MongoDB schemas and indexes", "Expose REST and GraphQL APIs to mobile apps", "Handle on-call duties on a shared rotation"],
+    "required_skills": ["nodejs", "typescript", "mongodb", "rest-api"],
+    "nice_to_have_skills": ["graphql", "redis", "docker", "aws"],
+    "variants": [
+      {"seniority": "entry", "company": "Lakbay Eats", "location": "Cebu City, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [32000, 45000, "PHP"]},
+      {"seniority": "mid", "company": "Lakbay Eats", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 2, "salary": [70000, 100000, "PHP"]},
+      {"seniority": "senior", "company": "Quarry Lane Commerce", "location": "Remote (Worldwide)", "work_mode": "remote", "min_years": 5, "salary": [5500, 7500, "USD"]}
+    ]
+  },
+  {
+    "key": "frontend-react", "category": "frontend", "title": "Frontend Developer (React)",
+    "summary": "Craft fast, accessible web experiences for an online learning platform used by students across Southeast Asia.",
+    "responsibilities": ["Build reusable React components", "Translate designs into responsive, accessible pages", "Write component and end-to-end tests", "Collaborate with designers and backend engineers"],
+    "required_skills": ["javascript", "react", "html", "css"],
+    "nice_to_have_skills": ["typescript", "tailwind", "testing", "git"],
+    "variants": [
+      {"seniority": "intern", "company": "Paperkite EdTech", "location": "Quezon City, Philippines", "work_mode": "hybrid", "employment_type": "internship", "salary": [12000, 16000, "PHP"]},
+      {"seniority": "entry", "company": "Paperkite EdTech", "location": "Quezon City, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [30000, 42000, "PHP"]},
+      {"seniority": "mid", "company": "Sariwa Retail Labs", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 2, "salary": [65000, 95000, "PHP"]},
+      {"seniority": "senior", "company": "Hiraya Media", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 5, "salary": [4500, 6500, "USD"]}
+    ]
+  },
+  {
+    "key": "frontend-ui-engineer", "category": "frontend", "title": "UI Engineer",
+    "summary": "Sit between design and engineering to build the design system for a healthcare scheduling product.",
+    "responsibilities": ["Maintain a TypeScript + React component library", "Partner with designers in Figma", "Champion accessibility and performance", "Document components for other teams"],
+    "required_skills": ["typescript", "react", "css", "ui-ux-design"],
+    "nice_to_have_skills": ["figma", "nextjs", "tailwind"],
+    "variants": [
+      {"seniority": "mid", "company": "Tidewater Health IT", "location": "Iloilo City, Philippines", "work_mode": "hybrid", "min_years": 3, "salary": [60000, 85000, "PHP"]},
+      {"seniority": "senior", "company": "Tidewater Health IT", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 5, "salary": [110000, 150000, "PHP"]}
+    ]
+  },
+  {
+    "key": "frontend-angular", "category": "frontend", "title": "Angular Developer",
+    "summary": "Modernise internal portals for an insurance group, moving legacy screens to a single Angular app.",
+    "responsibilities": ["Build Angular modules and services", "Consume REST APIs and handle complex forms", "Improve test coverage", "Work in two-week Scrum sprints"],
+    "required_skills": ["typescript", "angular", "html", "css"],
+    "nice_to_have_skills": ["rest-api", "testing", "agile"],
+    "variants": [
+      {"seniority": "entry", "company": "Mangrove Assurance", "location": "Manila, Philippines", "work_mode": "onsite", "min_years": 1, "salary": [35000, 48000, "PHP"]},
+      {"seniority": "mid", "company": "Mangrove Assurance", "location": "Manila, Philippines", "work_mode": "hybrid", "min_years": 3, "employment_type": "contract", "salary": [75000, 95000, "PHP"]}
+    ]
+  },
+  {
+    "key": "fullstack-js", "category": "fullstack", "title": "Full-Stack Developer (JavaScript)",
+    "summary": "Ship features across the whole stack of a fast-moving travel booking startup.",
+    "responsibilities": ["Build React front ends and Node.js APIs", "Design relational data models", "Deploy to the cloud and monitor releases", "Talk with users to shape features"],
+    "required_skills": ["javascript", "react", "nodejs", "sql"],
+    "nice_to_have_skills": ["typescript", "docker", "aws", "postgresql"],
+    "variants": [
+      {"seniority": "entry", "company": "Lakbay Travel Tech", "location": "Davao City, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [30000, 45000, "PHP"]},
+      {"seniority": "mid", "company": "Lakbay Travel Tech", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 2, "salary": [70000, 105000, "PHP"]},
+      {"seniority": "senior", "company": "Copperfield Ventures", "location": "Singapore", "work_mode": "onsite", "min_years": 5, "salary": [8000, 11000, "SGD"]}
+    ]
+  },
+  {
+    "key": "fullstack-python", "category": "fullstack", "title": "Full-Stack Python Developer",
+    "summary": "Build tools for small farm cooperatives to track harvests, inventory, and payments.",
+    "responsibilities": ["Develop Django back ends and React front ends", "Model data in PostgreSQL", "Automate deployments with Docker", "Support pilot users in the field"],
+    "required_skills": ["python", "django", "react", "postgresql"],
+    "nice_to_have_skills": ["docker", "ci-cd", "rest-api"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "entry", "company": "Greenfield Agri Data", "location": "Clark, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [32000, 45000, "PHP"]},
+      {"seniority": "mid", "company": "Greenfield Agri Data", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 3, "salary": [75000, 110000, "PHP"]}
+    ]
+  },
+  {
+    "key": "fullstack-php", "category": "fullstack", "title": "PHP Full-Stack Developer (Laravel)",
+    "summary": "Maintain and extend e-commerce storefronts for local brands built on Laravel and Vue.",
+    "responsibilities": ["Develop Laravel features and Vue.js components", "Optimise MySQL queries", "Integrate payment gateways", "Use Git-based code reviews"],
+    "required_skills": ["php", "laravel", "mysql", "javascript"],
+    "nice_to_have_skills": ["vue", "git", "docker"],
+    "variants": [
+      {"seniority": "entry", "company": "Sariwa Retail Labs", "location": "Cebu City, Philippines", "work_mode": "onsite", "min_years": 1, "salary": [28000, 40000, "PHP"]},
+      {"seniority": "mid", "company": "Sariwa Retail Labs", "location": "Cebu City, Philippines", "work_mode": "hybrid", "min_years": 3, "salary": [55000, 80000, "PHP"]}
+    ]
+  },
+  {
+    "key": "data-analyst", "category": "data", "title": "Data Analyst",
+    "summary": "Turn sales and operations data into clear insights for a nationwide retail chain.",
+    "responsibilities": ["Write SQL to answer business questions", "Build dashboards and reports", "Present findings to non-technical stakeholders", "Define and track key metrics"],
+    "required_skills": ["sql", "excel", "data-analysis", "data-visualization"],
+    "nice_to_have_skills": ["power-bi", "tableau", "python", "statistics"],
+    "variants": [
+      {"seniority": "intern", "company": "Sariwa Retail Labs", "location": "Manila, Philippines", "work_mode": "onsite", "employment_type": "internship", "salary": [12000, 15000, "PHP"]},
+      {"seniority": "entry", "company": "Bluepeak Logistics Tech", "location": "Taguig, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [30000, 42000, "PHP"]},
+      {"seniority": "mid", "company": "Pacific Ledger Digital Bank", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 2, "salary": [55000, 80000, "PHP"]},
+      {"seniority": "senior", "company": "Quarry Lane Analytics", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 5, "salary": [3500, 5000, "USD"]}
+    ]
+  },
+  {
+    "key": "data-engineer", "category": "data", "title": "Data Engineer",
+    "summary": "Build reliable data pipelines feeding analytics and machine learning for an energy company.",
+    "responsibilities": ["Develop batch and streaming pipelines in Python", "Model warehouse tables in SQL", "Automate pipeline testing and deployment", "Monitor data quality"],
+    "required_skills": ["python", "sql", "postgresql", "data-analysis"],
+    "nice_to_have_skills": ["aws", "docker", "ci-cd", "linux"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "entry", "company": "Greenfield Energy Data", "location": "Taguig, Philippines", "work_mode": "hybrid", "min_years": 1, "salary": [40000, 55000, "PHP"]},
+      {"seniority": "mid", "company": "Greenfield Energy Data", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 3, "salary": [90000, 130000, "PHP"]},
+      {"seniority": "senior", "company": "Quarry Lane Analytics", "location": "Singapore", "work_mode": "hybrid", "min_years": 6, "salary": [9000, 13000, "SGD"]}
+    ]
+  },
+  {
+    "key": "bi-developer", "category": "data", "title": "Business Intelligence Developer",
+    "summary": "Own the reporting layer for a hospital network, from data models to executive dashboards.",
+    "responsibilities": ["Build Power BI data models and reports", "Write and optimise SQL views", "Gather reporting requirements from departments", "Document metric definitions"],
+    "required_skills": ["sql", "power-bi", "data-visualization"],
+    "nice_to_have_skills": ["excel", "statistics", "communication"],
+    "variants": [
+      {"seniority": "mid", "company": "Tidewater Health IT", "location": "Quezon City, Philippines", "work_mode": "onsite", "min_years": 2, "salary": [50000, 70000, "PHP"]},
+      {"seniority": "senior", "company": "Tidewater Health IT", "location": "Quezon City, Philippines", "work_mode": "hybrid", "min_years": 5, "salary": [85000, 115000, "PHP"]}
+    ]
+  },
+  {
+    "key": "ml-engineer", "category": "ai_ml", "title": "Machine Learning Engineer",
+    "summary": "Productionise models that detect fraud in real time for a payments company.",
+    "responsibilities": ["Train and evaluate models with scikit-learn", "Package models as services", "Build feature pipelines with pandas and SQL", "Monitor models for drift"],
+    "required_skills": ["python", "machine-learning", "scikit-learn", "numpy"],
+    "nice_to_have_skills": ["deep-learning", "docker", "aws", "sql"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "entry", "company": "Ampersand Fintech", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 1, "salary": [50000, 70000, "PHP"]},
+      {"seniority": "mid", "company": "Ampersand Fintech", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 3, "salary": [3500, 5000, "USD"]},
+      {"seniority": "senior", "company": "Hiraya AI Studio", "location": "Singapore", "work_mode": "hybrid", "min_years": 6, "salary": [10000, 14000, "SGD"]}
+    ]
+  },
+  {
+    "key": "nlp-engineer", "category": "ai_ml", "title": "NLP Engineer",
+    "summary": "Build language features (search, classification, summarisation) for a multilingual customer-support platform.",
+    "responsibilities": ["Fine-tune and evaluate language models", "Build text-processing pipelines in Python", "Serve models behind FastAPI endpoints", "Handle Filipino and English text"],
+    "required_skills": ["python", "nlp", "deep-learning"],
+    "nice_to_have_skills": ["machine-learning", "fastapi", "docker"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "mid", "company": "Hiraya AI Studio", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 2, "salary": [90000, 130000, "PHP"]},
+      {"seniority": "senior", "company": "Hiraya AI Studio", "location": "Remote (Worldwide)", "work_mode": "remote", "min_years": 5, "salary": [6000, 8500, "USD"]}
+    ]
+  },
+  {
+    "key": "data-scientist", "category": "ai_ml", "title": "Data Scientist",
+    "summary": "Use experimentation and modelling to improve student outcomes on an education platform.",
+    "responsibilities": ["Analyse learning data with pandas", "Design and evaluate A/B tests", "Build predictive models", "Communicate results to product teams"],
+    "required_skills": ["python", "statistics", "pandas", "machine-learning"],
+    "nice_to_have_skills": ["sql", "data-visualization", "communication"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "intern", "company": "Paperkite EdTech", "location": "Remote (Philippines)", "work_mode": "remote", "employment_type": "internship", "salary": [15000, 20000, "PHP"]},
+      {"seniority": "entry", "company": "Paperkite EdTech", "location": "Quezon City, Philippines", "work_mode": "hybrid", "min_years": 0, "salary": [42000, 58000, "PHP"]},
+      {"seniority": "mid", "company": "Quarry Lane Analytics", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 3}
+    ]
+  },
+  {
+    "key": "soc-analyst", "category": "cybersecurity", "title": "SOC Analyst",
+    "summary": "Monitor, triage, and respond to security alerts for clients of a managed security provider.",
+    "responsibilities": ["Investigate alerts from SIEM and EDR tools", "Escalate and document incidents", "Tune detection rules", "Write clear incident reports"],
+    "required_skills": ["cybersecurity", "networking", "linux"],
+    "nice_to_have_skills": ["bash", "python", "technical-writing"],
+    "variants": [
+      {"seniority": "entry", "company": "Bantay CyberDefense", "location": "Manila, Philippines", "work_mode": "onsite", "min_years": 0, "salary": [30000, 42000, "PHP"]},
+      {"seniority": "mid", "company": "Bantay CyberDefense", "location": "Manila, Philippines", "work_mode": "hybrid", "min_years": 2, "salary": [55000, 80000, "PHP"]}
+    ]
+  },
+  {
+    "key": "security-engineer", "category": "cybersecurity", "title": "Security Engineer",
+    "summary": "Harden cloud infrastructure and build security tooling for a fintech handling sensitive data.",
+    "responsibilities": ["Review cloud configurations and IAM policies", "Automate security checks in CI/CD", "Lead vulnerability remediation", "Run threat-modelling sessions"],
+    "required_skills": ["cybersecurity", "linux", "python", "networking"],
+    "nice_to_have_skills": ["aws", "terraform", "ci-cd"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "mid", "company": "Ironleaf Security", "location": "Taguig, Philippines", "work_mode": "hybrid", "min_years": 3, "salary": [90000, 130000, "PHP"]},
+      {"seniority": "senior", "company": "Ampersand Fintech", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 6, "salary": [5500, 8000, "USD"]}
+    ]
+  },
+  {
+    "key": "penetration-tester", "category": "cybersecurity", "title": "Penetration Tester",
+    "summary": "Run authorised security assessments of web apps and networks for enterprise clients.",
+    "responsibilities": ["Plan and execute scoped penetration tests", "Exploit and document findings safely", "Write remediation-focused reports", "Present results to client teams"],
+    "required_skills": ["cybersecurity", "networking", "linux", "bash"],
+    "nice_to_have_skills": ["python", "technical-writing", "communication"],
+    "variants": [
+      {"seniority": "entry", "company": "Ironleaf Security", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 1, "salary": [40000, 55000, "PHP"]},
+      {"seniority": "senior", "company": "Ironleaf Security", "location": "Singapore", "work_mode": "hybrid", "min_years": 5, "salary": [8500, 12000, "SGD"]}
+    ]
+  },
+  {
+    "key": "devops-engineer", "category": "cloud_devops", "title": "DevOps Engineer",
+    "summary": "Make shipping safe and boring: own build pipelines, containers, and infrastructure for a SaaS product.",
+    "responsibilities": ["Maintain CI/CD pipelines", "Run workloads on Kubernetes", "Manage infrastructure as code with Terraform", "Improve observability and incident response"],
+    "required_skills": ["docker", "kubernetes", "ci-cd", "linux"],
+    "nice_to_have_skills": ["terraform", "aws", "bash", "python"],
+    "variants": [
+      {"seniority": "entry", "company": "Nimbus Harbor Cloud", "location": "Cebu City, Philippines", "work_mode": "hybrid", "min_years": 1, "salary": [40000, 55000, "PHP"]},
+      {"seniority": "mid", "company": "Nimbus Harbor Cloud", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 3, "salary": [90000, 130000, "PHP"]},
+      {"seniority": "senior", "company": "Copperfield Ventures", "location": "Remote (Worldwide)", "work_mode": "remote", "min_years": 6, "salary": [6000, 8500, "USD"]}
+    ]
+  },
+  {
+    "key": "cloud-engineer", "category": "cloud_devops", "title": "Cloud Engineer (AWS)",
+    "summary": "Design and operate AWS environments for government-service modernisation projects.",
+    "responsibilities": ["Provision AWS services with Terraform", "Design secure network layouts", "Automate backups and disaster recovery", "Document runbooks"],
+    "required_skills": ["aws", "terraform", "linux", "networking"],
+    "nice_to_have_skills": ["docker", "python", "cybersecurity"],
+    "min_education_level": "bachelor",
+    "variants": [
+      {"seniority": "mid", "company": "Tanglaw Public Services IT", "location": "Quezon City, Philippines", "work_mode": "onsite", "min_years": 2, "employment_type": "contract", "salary": [70000, 95000, "PHP"]},
+      {"seniority": "senior", "company": "Nimbus Harbor Cloud", "location": "Remote (Asia-Pacific)", "work_mode": "remote", "min_years": 5, "salary": [5000, 7000, "USD"]}
+    ]
+  },
+  {
+    "key": "sre", "category": "cloud_devops", "title": "Site Reliability Engineer",
+    "summary": "Keep a high-traffic payments platform fast and available, and make incidents rarer and shorter.",
+    "responsibilities": ["Define SLOs and alerting", "Automate operations with Python and Go", "Run Kubernetes clusters at scale", "Lead blameless post-incident reviews"],
+    "required_skills": ["linux", "kubernetes", "python", "ci-cd"],
+    "nice_to_have_skills": ["go", "terraform", "networking"],
+    "variants": [
+      {"seniority": "mid", "company": "Pacific Ledger Digital Bank", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 3, "salary": [100000, 140000, "PHP"]},
+      {"seniority": "lead", "company": "Pacific Ledger Digital Bank", "location": "Makati, Philippines", "work_mode": "hybrid", "min_years": 8, "salary": [180000, 240000, "PHP"]}
+    ]
+  },
+  {
+    "key": "it-support", "category": "it_support", "title": "IT Support Specialist",
+    "summary": "Keep 300 employees productive by resolving hardware, software, and network issues.",
+    "responsibilities": ["Resolve tickets by phone, chat, and in person", "Set up laptops and user accounts", "Troubleshoot office network issues", "Write how-to guides for common problems"],
+    "required_skills": ["customer-service", "networking", "communication"],
+    "nice_to_have_skills": ["linux", "problem-solving", "azure"],
+    "variants": [
+      {"seniority": "intern", "company": "Copperfield Manufacturing", "location": "Clark, Philippines", "work_mode": "onsite", "employment_type": "internship", "salary": [10000, 13000, "PHP"]},
+      {"seniority": "entry", "company": "Copperfield Manufacturing", "location": "Clark, Philippines", "work_mode": "onsite", "min_years": 0, "salary": [20000, 28000, "PHP"]},
+      {"seniority": "mid", "company": "Kalinaw Systems", "location": "Manila, Philippines", "work_mode": "onsite", "min_years": 2, "salary": [30000, 40000, "PHP"]}
+    ]
+  },
+  {
+    "key": "help-desk", "category": "it_support", "title": "Help Desk Technician",
+    "summary": "Be the first line of support for customers of a cloud accounting product.",
+    "responsibilities": ["Answer customer questions by chat and email", "Reproduce and escalate bugs", "Maintain the help-centre knowledge base", "Spot recurring issues and suggest fixes"],
+    "required_skills": ["customer-service", "communication", "problem-solving"],
+    "nice_to_have_skills": ["excel", "networking", "technical-writing"],
+    "variants": [
+      {"seniority": "entry", "company": "Ampersand Fintech", "location": "Iloilo City, Philippines", "work_mode": "onsite", "min_years": 0, "salary": [18000, 25000, "PHP"]},
+      {"seniority": "mid", "company": "Ampersand Fintech", "location": "Remote (Philippines)", "work_mode": "remote", "min_years": 2, "employment_type": "part_time", "salary": [15000, 22000, "PHP"]}
+    ]
+  },
+  {
+    "key": "sysadmin", "category": "it_support", "title": "Systems Administrator",
+    "summary": "Run the servers, identity systems, and backups for a multi-campus university.",
+    "responsibilities": ["Administer Linux and Windows servers", "Manage user identities and access", "Script routine tasks in Bash", "Plan and test backups"],
+    "required_skills": ["linux", "networking", "bash"],
+    "nice_to_have_skills": ["cybersecurity", "azure", "python"],
+    "variants": [
+      {"seniority": "entry", "company": "Bayside Polytechnic IT Office", "location": "Davao City, Philippines", "work_mode": "onsite", "min_years": 1, "salary": [25000, 35000, "PHP"]},
+      {"seniority": "senior", "company": "Bayside Polytechnic IT Office", "location": "Davao City, Philippines", "work_mode": "onsite", "min_years": 5, "salary": [55000, 75000, "PHP"]}
+    ]
+  }
+]
