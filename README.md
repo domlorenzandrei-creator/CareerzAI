@@ -1,4 +1,4 @@
-# CareerMatch
+# CareerzAI
 
 A backend-first, AI-powered job and career recommendation engine: hybrid matching (eligibility
 rules + weighted scoring + semantic similarity) with explainable scores, career path suggestions,
