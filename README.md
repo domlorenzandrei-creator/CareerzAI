@@ -5,9 +5,6 @@ rules + weighted scoring + semantic similarity) with explainable scores, career 
 and resume extraction. Built with FastAPI, PostgreSQL 16 + pgvector, and SQLAlchemy 2. It runs
 fully offline, with no paid APIs.
 
-> **Status:** Milestone 7 (resume upload and extraction) complete. See [CLAUDE.md](CLAUDE.md)
-> for the architecture, the schema (§6.0), security decisions (§6.5), and the milestone plan.
-
 ## Prerequisites
 
 - Docker Desktop
