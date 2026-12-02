@@ -1,7 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { FIXTURES, PASSWORD, login, navLink, register, sessionToken, storedResumeFiles, uniqueEmail } from "./helpers";
+import {
+  EXTERNAL_TARGET,
+  FIXTURES,
+  PASSWORD,
+  login,
+  navLink,
+  register,
+  sessionToken,
+  storedResumeFiles,
+  uniqueEmail,
+} from "./helpers";
 
 const fixture = (name: string) => path.join(FIXTURES, name);
 
@@ -54,7 +64,7 @@ test("deleting the account removes the data and the stored resume file", async (
   const before = storedResumeFiles().length;
   await page.getByLabel("Resume file").setInputFiles(fixture("sample-resume.pdf"));
   await expect(page.getByText("Review before applying")).toBeVisible();
-  expect(storedResumeFiles().length).toBe(before + 1);
+  if (!EXTERNAL_TARGET) expect(storedResumeFiles().length).toBe(before + 1);
 
   await navLink(page, "Browse jobs").click();
   await page.locator("article").first().getByRole("button", { name: "Save this job" }).click();
@@ -69,7 +79,7 @@ test("deleting the account removes the data and the stored resume file", async (
 
   const api = await page.request.get("/api/v1/me/saved-jobs", { headers: { Authorization: `Bearer ${token}` } });
   expect(api.status()).toBe(401);
-  expect(storedResumeFiles().length).toBe(before);
+  if (!EXTERNAL_TARGET) expect(storedResumeFiles().length).toBe(before); // file removed
   await login(page, email, PASSWORD);
   await expect(page.getByText("That email and password don't match an account.")).toBeVisible();
 });

@@ -11,12 +11,16 @@ import { defineConfig, devices } from "@playwright/test";
 //   E2E_API_PORT     default 8100        E2E_WEB_PORT  default 5800
 //   E2E_CHANNEL      installed browser to use: "msedge" (default), "chrome", or "" for
 //                    Playwright's own Chromium (run `npx playwright install chromium` first)
+//   E2E_BASE_URL     test an already-running deployment instead (e.g. the Docker stack at
+//                    http://localhost:8080); no servers are started and checks of the local
+//                    resume folder are skipped
 const apiPort = Number(process.env.E2E_API_PORT ?? 8100);
 const webPort = Number(process.env.E2E_WEB_PORT ?? 5800);
 const python =
   process.env.E2E_PYTHON ??
   (process.platform === "win32" ? "../.venv/Scripts/python.exe" : "../.venv/bin/python");
 const channel = process.env.E2E_CHANNEL ?? "msedge";
+const external = process.env.E2E_BASE_URL;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -28,27 +32,29 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   use: {
-    baseURL: `http://127.0.0.1:${webPort}`,
+    baseURL: external ?? `http://127.0.0.1:${webPort}`,
     ...devices["Desktop Chrome"],
     ...(channel ? { channel } : {}),
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  webServer: [
-    {
-      command: `"${python}" -m app.scripts.e2e_server --port ${apiPort}`,
-      cwd: "../backend",
-      url: `http://127.0.0.1:${apiPort}/api/v1/health`,
-      timeout: 120_000,
-      reuseExistingServer: false,
-      stdout: "pipe",
-    },
-    {
-      command: `npx vite --port ${webPort} --strictPort`,
-      url: `http://127.0.0.1:${webPort}`,
-      env: { API_PROXY_TARGET: `http://127.0.0.1:${apiPort}` },
-      timeout: 60_000,
-      reuseExistingServer: false,
-    },
-  ],
+  webServer: external
+    ? []
+    : [
+        {
+          command: `"${python}" -m app.scripts.e2e_server --port ${apiPort}`,
+          cwd: "../backend",
+          url: `http://127.0.0.1:${apiPort}/api/v1/health`,
+          timeout: 120_000,
+          reuseExistingServer: false,
+          stdout: "pipe",
+        },
+        {
+          command: `npx vite --port ${webPort} --strictPort`,
+          url: `http://127.0.0.1:${webPort}`,
+          env: { API_PROXY_TARGET: `http://127.0.0.1:${apiPort}` },
+          timeout: 60_000,
+          reuseExistingServer: false,
+        },
+      ],
 });

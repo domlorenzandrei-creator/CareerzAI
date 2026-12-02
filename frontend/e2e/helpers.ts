@@ -14,6 +14,9 @@ export function uniqueEmail(tag: string): string {
   return `e2e-${tag}-${Date.now()}-${counter}@example.com`;
 }
 
+/** True when testing a deployment whose files we can't see (E2E_BASE_URL). */
+export const EXTERNAL_TARGET = !!process.env.E2E_BASE_URL;
+
 export function storedResumeFiles(): string[] {
   return fs.existsSync(RESUME_DIR) ? fs.readdirSync(RESUME_DIR).filter((f) => !f.startsWith(".")) : [];
 }
