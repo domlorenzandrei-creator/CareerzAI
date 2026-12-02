@@ -4,7 +4,7 @@ import { jobsApi } from "../api/endpoints";
 import type { JobDetail, JobSkill } from "../api/types";
 import { ArrowLeftIcon, SparkIcon } from "../components/icons";
 import { JobBadges, JobMeta, SampleNotice, SaveButton, useSavedIds } from "../components/jobs";
-import { Button, Card, EmptyState, ErrorState, LinkButton, Loading } from "../components/ui";
+import { Button, Card, useDocumentTitle, EmptyState, ErrorState, LinkButton, Loading } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { EDUCATION, PROFICIENCY } from "../lib/format";
 
@@ -52,6 +52,7 @@ export function JobDetailPage() {
   const navigate = useNavigate();
   const saved = useSavedIds();
   const state = useAsync(() => jobsApi.get(jobId), [jobId]);
+  useDocumentTitle(state.data?.title ?? "Job");
 
   if (state.loading && !state.data) return <Loading />;
   if (state.error) {

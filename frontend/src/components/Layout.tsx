@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { useAuth } from "../auth/AuthContext";
@@ -15,7 +15,8 @@ import {
   UserIcon,
   XIcon,
 } from "./icons";
-import { cx, LinkButton } from "./ui";
+import { ErrorBoundary } from "./ErrorBoundary";
+import { cx, LinkButton, Loading } from "./ui";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -96,16 +97,49 @@ function GuestBanner() {
       <Link to="/register" className="font-medium text-white underline underline-offset-2">
         Create an account
       </Link>{" "}
-      to keep a profile.
+      to keep everything you've added.
     </div>
+  );
+}
+
+/** Lets keyboard users jump past the navigation (first focusable element on every page). */
+export function SkipLink() {
+  return (
+    <a
+      href="#main"
+      className="sr-only rounded-lg bg-electric-600 px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+    >
+      Skip to content
+    </a>
   );
 }
 
 export function AppLayout() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const firstRender = useRef(true);
+
+  // After client-side navigation, move focus to the new page so screen readers announce it
+  // (a full page load would do this by itself).
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    main.current?.focus({ preventScroll: true });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <div className="min-h-screen lg:pl-64">
+      <SkipLink />
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/[0.06] bg-ink-950/80 p-4 backdrop-blur-xl lg:flex">
         <Link to="/app" className="mb-8 px-2 pt-1">
           <Logo />
@@ -140,8 +174,19 @@ export function AppLayout() {
       )}
 
       <GuestBanner />
-      <main key={location.pathname} className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <Outlet />
+      <main
+        id="main"
+        ref={main}
+        tabIndex={-1}
+        key={location.pathname}
+        className="mx-auto w-full max-w-6xl px-4 py-6 outline-none sm:px-6 sm:py-8 lg:px-8"
+      >
+        {/* Keyed by path: an error on one page doesn't follow you to the next. */}
+        <ErrorBoundary key={location.pathname}>
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
     </div>
   );

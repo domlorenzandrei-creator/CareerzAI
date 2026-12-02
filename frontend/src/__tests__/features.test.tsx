@@ -156,7 +156,7 @@ describe("career paths", () => {
     summary: "Moderate fit (41/100) for Machine Learning Engineer.",
     strengths: [],
     matched_skills: [{ slug: "python", name: "Python" }],
-    skill_gaps: [{ skill: "machine-learning", name: "Machine Learning", core: true, entry: true, kind: "missing", your_level: null, expected_level: 3 }],
+    skill_gaps: [{ skill: "machine-learning", name: "Machine Learning", core: true, entry: true, kind: "missing", your_level: null, expected_level: 3, alternatives: [] }],
     stepping_stone: { slug: "data-scientist", name: "Data Scientist", fit_score: 58 },
   };
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { ApiError } from "../api/client";
 import { careersApi, profileApi, recommendationsApi, savedJobsApi } from "../api/endpoints";
 import type { Profile } from "../api/types";
@@ -7,7 +7,7 @@ import { useAuth } from "../auth/AuthContext";
 import { ArrowRightIcon, BookmarkIcon, FileIcon, RouteIcon, SparkIcon, UserIcon } from "../components/icons";
 import { NoProfile } from "../components/NoProfile";
 import { EligibilityBadge, SemanticBadge } from "../components/scoring";
-import { Card, ErrorState, LinkButton, Loading, PageHeader, ProgressBar, ScoreRing } from "../components/ui";
+import { Alert, Card, ErrorState, LinkButton, Loading, PageHeader, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { CAREER_STAGES, completeness, EDUCATION, FIT_LEVELS, profileChecklist, READINESS } from "../lib/format";
 
@@ -27,6 +27,7 @@ function Section({ title, to, linkLabel, children }: { title: string; to: string
 
 export function DashboardPage() {
   const { user } = useAuth();
+  const converted = (useLocation().state as { converted?: boolean } | null)?.converted;
   const profile = useAsync<Profile | null>(
     () => profileApi.get().catch((e) => (e instanceof ApiError && e.code === "profile_not_found" ? null : Promise.reject(e))),
     [],
@@ -60,6 +61,11 @@ export function DashboardPage() {
         actions={recs.data && <SemanticBadge semantic={recs.data.semantic} />}
       />
 
+      {converted && (
+        <Alert tone="green" className="mb-5" title="Your account is ready">
+          Everything from your guest session was kept, and it no longer expires.
+        </Alert>
+      )}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat icon={<SparkIcon />} label="Matching listings" value={recs.data ? String(recs.data.total) : "–"} hint={recs.data ? `of ${recs.data.evaluated} evaluated` : "loading"} />
         <Stat icon={<RouteIcon />} label="Top career fit" value={careers.data?.items[0] && careers.data.items[0].fit_level !== "unrated" ? `${Math.round(careers.data.items[0].fit_score)}` : "–"} hint={careers.data?.items[0]?.role.name ?? "add skills to see"} />

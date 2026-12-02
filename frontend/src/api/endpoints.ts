@@ -39,6 +39,8 @@ export const authApi = {
   login: (email: string, password: string) =>
     request<TokenResponse>("POST", "/auth/login", { body: { email, password }, auth: false }),
   guest: () => request<GuestSessionResponse>("POST", "/auth/guest", { auth: false }),
+  convertGuest: (email: string, password: string) =>
+    request<GuestSessionResponse>("POST", "/auth/guest/convert", { body: { email, password } }),
   me: () => request<User>("GET", "/me"),
   deleteAccount: () => request<void>("DELETE", "/me"),
 };

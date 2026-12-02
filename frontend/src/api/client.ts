@@ -2,6 +2,10 @@
 // Presentation components never call fetch directly; they use the functions in ./endpoints.
 
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "") + "/api/v1";
+// The slowest normal request (first recommendations call, which embeds every job) takes ~1 s;
+// anything near these limits means the API is stuck, and the user gets a clear error instead.
+const REQUEST_TIMEOUT_MS = 30_000;
+const UPLOAD_TIMEOUT_MS = 120_000;
 
 type Query = Record<string, string | number | boolean | (string | number)[] | null | undefined>;
 
@@ -98,8 +102,12 @@ export async function request<T>(
         ...authHeaders(auth),
       },
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "TimeoutError") {
+      throw new ApiError(0, "timeout", "The server took too long to answer. Please try again.");
+    }
     throw new ApiError(0, "network_error", "Can't reach the CareerMatch API. Is the backend running?");
   }
   if (!response.ok) {
@@ -126,6 +134,9 @@ export function upload<T>(
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress?.(event.loaded / event.total);
     };
+    xhr.timeout = UPLOAD_TIMEOUT_MS;
+    xhr.ontimeout = () =>
+      reject(new ApiError(0, "timeout", "The upload took too long. Please try again."));
     xhr.onerror = () =>
       reject(new ApiError(0, "network_error", "Upload failed: can't reach the CareerMatch API."));
     xhr.onload = async () => {
@@ -147,7 +158,10 @@ export function upload<T>(
 
 /** Authenticated file download, saved under a fixed name. */
 export async function download(path: string, filename: string): Promise<void> {
-  const response = await fetch(buildUrl(path), { headers: authHeaders(true) });
+  const response = await fetch(buildUrl(path), {
+    headers: authHeaders(true),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
   if (!response.ok) {
     const error = await toApiError(response);
     handleUnauthorized(error, true);

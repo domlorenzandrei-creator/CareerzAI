@@ -5,7 +5,7 @@ import type { CareerRecommendationDetail, CareerRole } from "../api/types";
 import { ArrowLeftIcon, BriefcaseIcon, CheckIcon } from "../components/icons";
 import { isProfileMissing } from "../components/NoProfile";
 import { ScoreBreakdown } from "../components/scoring";
-import { Alert, Badge, Button, Card, EmptyState, ErrorState, LinkButton, Loading, ProgressBar, ScoreRing } from "../components/ui";
+import { Alert, Badge, Button, Card, useDocumentTitle, EmptyState, ErrorState, LinkButton, Loading, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { CATEGORIES, FIT_LEVELS, PROFICIENCY, READINESS } from "../lib/format";
 
@@ -35,8 +35,13 @@ function RoleInfo({ role }: { role: CareerRole }) {
           <h2 className="font-semibold text-white">Core skills (typical entry level)</h2>
           <ul className="mt-3 space-y-1.5 text-sm">
             {role.core_skills.map((s) => (
-              <li key={s.slug} className="flex justify-between text-slate-300">
-                {s.name}
+              <li key={s.slug} className="flex justify-between gap-3 text-slate-300">
+                <span>
+                  {s.name}
+                  {s.alternatives.length > 0 && (
+                    <span className="text-xs text-slate-500"> or {s.alternatives.map((a) => a.name).join(", ")}</span>
+                  )}
+                </span>
                 <span className="text-xs text-slate-500">{PROFICIENCY[s.level]}</span>
               </li>
             ))}
@@ -88,6 +93,7 @@ export function CareerDetailPage() {
   const { slug = "" } = useParams();
   const navigate = useNavigate();
   const state = useAsync(() => load(slug), [slug]);
+  useDocumentTitle(state.data?.kind === "personal" ? state.data.data.role.name : state.data?.data.name ?? "Career");
 
   if (state.loading && !state.data) return <Loading />;
   if (state.error) {
@@ -199,7 +205,11 @@ export function CareerDetailPage() {
                 <ul className="mt-3 space-y-2 text-sm">
                   {rec.skill_gaps.map((g) => (
                     <li key={g.skill} className="flex items-center justify-between gap-2">
-                      <span className="text-slate-200">{g.name}{g.entry && <span className="ml-1.5 text-[10px] text-violet-300 uppercase">start here</span>}</span>
+                      <span className="text-slate-200">
+                        {g.name}
+                        {g.alternatives.length > 0 && <span className="text-xs text-slate-500"> or {g.alternatives.map((a) => a.name).join(", ")}</span>}
+                        {g.entry && <span className="ml-1.5 text-[10px] text-violet-300 uppercase">start here</span>}
+                      </span>
                       <span className="text-xs text-slate-500">
                         {g.core ? "core" : "supporting"}{g.kind === "below_level" && ` · ${g.your_level}→${g.expected_level}`}
                       </span>

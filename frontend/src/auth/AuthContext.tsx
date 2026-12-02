@@ -14,6 +14,8 @@ interface AuthState {
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string) => Promise<void>;
   startGuest: () => Promise<void>;
+  /** Registers the current guest in place: same account, all data kept. */
+  convertGuest: (email: string, password: string) => Promise<void>;
   logout: (notice?: string) => void;
   clearNotice: () => void;
 }
@@ -104,6 +106,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       startGuest: async () => {
         const guest = await authApi.guest();
         begin(guest.access_token, guest.expires_at, guest.user);
+      },
+      convertGuest: async (email, password) => {
+        const converted = await authApi.convertGuest(email, password);
+        begin(converted.access_token, converted.expires_at, converted.user);
       },
       logout: (reason?: string) => logout(reason),
       clearNotice: () => setNotice(null),

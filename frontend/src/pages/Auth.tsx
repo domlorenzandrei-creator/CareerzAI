@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { ApiError, errorMessage } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { Logo } from "../components/Layout";
-import { Alert, Button, Field } from "../components/ui";
+import { Alert, Button, Field, useDocumentTitle } from "../components/ui";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -62,6 +62,7 @@ function useRedirectTarget(): string {
 }
 
 export function LoginPage() {
+  useDocumentTitle("Sign in");
   const { user, login, notice, clearNotice } = useAuth();
   const navigate = useNavigate();
   const target = useRedirectTarget();
@@ -129,8 +130,10 @@ export function LoginPage() {
 }
 
 export function RegisterPage() {
-  const { user, register } = useAuth();
+  useDocumentTitle("Create account");
+  const { user, register, convertGuest } = useAuth();
   const navigate = useNavigate();
+  const isGuest = !!user?.is_guest;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -158,8 +161,14 @@ export function RegisterPage() {
     setBusy(true);
     setError(null);
     try {
-      await register(email.trim(), password);
-      navigate("/app/profile", { replace: true });
+      if (isGuest) {
+        // Keep everything the guest already did: same account, now with credentials.
+        await convertGuest(email.trim(), password);
+        navigate("/app", { replace: true, state: { converted: true } });
+      } else {
+        await register(email.trim(), password);
+        navigate("/app/profile", { replace: true });
+      }
     } catch (err) {
       setError(
         err instanceof ApiError && err.code === "email_taken"
@@ -172,20 +181,25 @@ export function RegisterPage() {
 
   return (
     <AuthShell
-      title="Create your account"
+      title={isGuest ? "Keep your guest data" : "Create your account"}
       subtitle={
-        <>
-          Already registered?{" "}
-          <Link to="/login" className="font-medium text-electric-300 hover:text-electric-400">
-            Sign in
-          </Link>
-        </>
+        isGuest ? (
+          "Add an email and password to turn this guest session into a permanent account."
+        ) : (
+          <>
+            Already registered?{" "}
+            <Link to="/login" className="font-medium text-electric-300 hover:text-electric-400">
+              Sign in
+            </Link>
+          </>
+        )
       }
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
-        {user?.is_guest && (
+        {isGuest && (
           <Alert tone="blue">
-            You're in a guest session. A new account starts empty: guest data isn't transferred.
+            Your profile, skills, resume, saved jobs and feedback stay exactly as they are, and the
+            24-hour expiry is removed.
           </Alert>
         )}
         {error && <Alert tone="red">{error}</Alert>}
@@ -205,7 +219,7 @@ export function RegisterPage() {
           )}
         </Field>
         <Button type="submit" className="w-full" loading={busy}>
-          Create account
+          {isGuest ? "Create account and keep my data" : "Create account"}
         </Button>
       </form>
       {!user && <GuestButton />}

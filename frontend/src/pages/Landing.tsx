@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { errorMessage } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
@@ -45,6 +45,9 @@ const STEPS = [
 export function LandingPage() {
   const { user, startGuest } = useAuth();
   const navigate = useNavigate();
+  useEffect(() => {
+    document.title = "CareerMatch · explainable job and career matching";
+  }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

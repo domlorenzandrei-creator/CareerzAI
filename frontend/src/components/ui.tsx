@@ -70,6 +70,13 @@ export function Card({ className, children }: { className?: string; children: Re
   return <div className={cx("card p-5 sm:p-6", className)}>{children}</div>;
 }
 
+/** Sets the browser tab title (also what screen readers announce on navigation). */
+export function useDocumentTitle(title: string | undefined) {
+  useEffect(() => {
+    if (title) document.title = `${title} · CareerMatch`;
+  }, [title]);
+}
+
 export function PageHeader({
   title,
   description,
@@ -79,6 +86,7 @@ export function PageHeader({
   description?: ReactNode;
   actions?: ReactNode;
 }) {
+  useDocumentTitle(title);
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>

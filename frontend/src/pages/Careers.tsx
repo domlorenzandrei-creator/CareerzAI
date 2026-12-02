@@ -4,6 +4,7 @@ import { careersApi } from "../api/endpoints";
 import type { CareerRecommendationSummary, CareerRoleSummary, FitLevel, JobCategory } from "../api/types";
 import { RouteIcon } from "../components/icons";
 import { isProfileMissing } from "../components/NoProfile";
+import { SemanticBadge } from "../components/scoring";
 import { Alert, Badge, Card, ErrorState, LinkButton, Loading, PageHeader, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { CATEGORIES, FIT_LEVELS, READINESS } from "../lib/format";
@@ -15,6 +16,13 @@ const FIT_TONE: Record<FitLevel, "green" | "blue" | "violet" | "neutral"> = {
   low: "neutral",
   unrated: "neutral",
 };
+
+function gapList(item: CareerRecommendationSummary): string {
+  const core = item.skill_gaps.filter((g) => g.core);
+  return (core.length ? core : item.skill_gaps)
+    .map((g) => (g.alternatives.length ? `${g.name} (or ${g.alternatives.map((a) => a.name).join(", ")})` : g.name))
+    .join(", ");
+}
 
 export function CareerRecommendationCard({ item }: { item: CareerRecommendationSummary }) {
   const href = `/app/careers/${item.role.slug}`;
@@ -51,7 +59,7 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
       )}
       {item.skill_gaps.length > 0 && (
         <p className="mt-2 text-xs text-slate-400">
-          To learn: {item.skill_gaps.filter((g) => g.core).map((g) => g.name).join(", ") || item.skill_gaps.map((g) => g.name).join(", ")}
+          To learn: {gapList(item)}
         </p>
       )}
       {item.stepping_stone && (
@@ -96,6 +104,7 @@ export function CareersPage() {
       <PageHeader
         title="Career paths"
         description="Careers ranked by how much your current profile overlaps with what each one typically asks for, with the skills to learn next."
+        actions={recs.data && <SemanticBadge semantic={recs.data.semantic} />}
       />
       {noProfile ? (
         <>

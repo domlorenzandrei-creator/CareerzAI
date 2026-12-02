@@ -5,7 +5,7 @@ import { ArrowLeftIcon } from "../components/icons";
 import { JobBadges, JobMeta, SaveButton } from "../components/jobs";
 import { isProfileMissing, NoProfile } from "../components/NoProfile";
 import { EligibilityBadge, FeedbackControls, ScoreBreakdown, SemanticBadge } from "../components/scoring";
-import { Alert, Button, Card, EmptyState, ErrorState, LinkButton, Loading, ProgressBar, ScoreRing } from "../components/ui";
+import { Alert, Button, Card, useDocumentTitle, EmptyState, ErrorState, LinkButton, Loading, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { JobDetailView } from "./JobDetail";
 
@@ -13,6 +13,7 @@ export function RecommendationDetailPage() {
   const { jobId = "" } = useParams();
   const navigate = useNavigate();
   const state = useAsync(() => recommendationsApi.get(jobId), [jobId]);
+  useDocumentTitle(state.data ? `Match: ${state.data.job.title}` : "Match");
 
   if (state.loading && !state.data) return <Loading label="Computing your match…" />;
   if (state.error) {

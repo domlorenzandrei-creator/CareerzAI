@@ -271,7 +271,7 @@ export interface CareerRoleSummary {
   category: JobCategory;
   summary: string;
   entry_friendly: boolean;
-  core_skills: (SkillRef & { level: number })[];
+  core_skills: (SkillRef & { level: number; alternatives: SkillRef[] })[];
 }
 
 export interface CareerRole extends CareerRoleSummary {
@@ -299,6 +299,8 @@ export interface CareerSkillGap {
   kind: "missing" | "below_level";
   your_level: number | null;
   expected_level: number | null;
+  /** Learning any one of these closes the gap too. */
+  alternatives: SkillRef[];
 }
 
 interface CareerFitFields {
@@ -331,6 +333,7 @@ export interface CareerRecommendationDetail extends CareerFitFields {
     completed: boolean;
   }[];
   next_steps: string[];
+  semantic: SemanticStatus;
   scoring_version: string;
   disclaimer: string;
 }
@@ -342,6 +345,7 @@ export interface CareerRecommendationPage {
   offset: number;
   evaluated: number;
   data_completeness: number;
+  semantic: SemanticStatus;
   scoring_version: string;
   disclaimer: string;
 }
