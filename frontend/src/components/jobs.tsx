@@ -149,6 +149,7 @@ export function SaveButton({
         loading={busy}
         aria-pressed={saved}
         title={saved ? "Remove from saved jobs" : "Save this job"}
+        aria-label={saved ? "Remove from saved jobs" : "Save this job"}
       >
         <BookmarkIcon className={cx("h-4 w-4", saved && "fill-violet-400 text-violet-300")} />
         {!compact && (saved ? "Saved" : "Save")}

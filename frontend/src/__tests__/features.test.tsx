@@ -96,7 +96,7 @@ describe("job recommendations", () => {
     expect(await screen.findByText("Junior Backend Engineer")).toBeInTheDocument();
     expect(screen.getByText(/not a prediction or probability/)).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: /No$/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Not relevant: hide it from my matches" }));
     await userEvent.selectOptions(screen.getByLabelText("Reason (optional)"), "too_junior");
     await userEvent.click(screen.getByRole("button", { name: "Hide this match" }));
 
@@ -113,8 +113,8 @@ describe("job recommendations", () => {
       { method: "PUT", path: `/me/saved-jobs/${JOB.id}`, status: 201, body: { job: JOB, saved_at: "", available: true } },
     ]);
     renderApp(<RecommendationsPage />, { path: "/app/recommendations", route: "/app/recommendations" });
-    await userEvent.click(await screen.findByRole("button", { name: /Save$/ }));
-    expect(await screen.findByRole("button", { name: /Saved/ })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(await screen.findByRole("button", { name: "Save this job" }));
+    expect(await screen.findByRole("button", { name: "Remove from saved jobs" })).toHaveAttribute("aria-pressed", "true");
     expect(calls.some((c) => c.method === "PUT" && c.url.endsWith(`/me/saved-jobs/${JOB.id}`))).toBe(true);
   });
 

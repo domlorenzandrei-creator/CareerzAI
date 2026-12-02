@@ -147,6 +147,7 @@ export function FeedbackControls({
         aria-pressed={relevant}
         disabled={busy}
         title="Mark as relevant"
+        aria-label="Mark as relevant"
         onClick={() => run(() => (relevant ? recommendationsApi.clearFeedback(jobId).then(() => null) : recommendationsApi.setFeedback(jobId, "relevant")))}
       >
         <ThumbUpIcon className={cx("h-4 w-4", relevant && "text-emerald-300")} /> {relevant ? "Relevant" : "Yes"}
@@ -157,6 +158,7 @@ export function FeedbackControls({
         aria-pressed={dismissed}
         disabled={busy}
         title={dismissed ? "Show this match again" : "Not relevant: hide it from my matches"}
+        aria-label={dismissed ? "Hidden: show this match again" : "Not relevant: hide it from my matches"}
         onClick={() => (dismissed ? run(() => recommendationsApi.clearFeedback(jobId).then(() => null)) : setChoosing(true))}
       >
         <ThumbDownIcon className={cx("h-4 w-4", dismissed && "text-rose-300")} /> {dismissed ? "Hidden · undo" : "No"}
