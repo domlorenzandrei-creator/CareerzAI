@@ -312,9 +312,12 @@ function Row({
   onToggle,
   children,
   confidence,
+  unchanged = false,
 }: {
   label: string;
   current: string | null;
+  /** The suggested value equals what the profile already has. */
+  unchanged?: boolean;
   checked: boolean;
   onToggle: (v: boolean) => void;
   children: ReactNode;
@@ -332,7 +335,12 @@ function Row({
       <div className="mt-3">{children}</div>
       <p className="mt-2 text-xs text-slate-500">
         Currently in your profile: <span className="text-slate-400">{current || "not set"}</span>
-        {checked && <span className="text-electric-300"> · will be replaced</span>}
+        {checked &&
+          (unchanged ? (
+            <span className="text-slate-400"> · same as now, nothing changes</span>
+          ) : (
+            <span className="text-electric-300"> · will be replaced</span>
+          ))}
       </p>
     </div>
   );
@@ -368,14 +376,24 @@ function ReviewForm({
 
   const yearsInvalid = years.apply && (years.value.trim() === "" || Number.isNaN(Number(years.value)) || Number(years.value) < 0 || Number(years.value) > 60);
   const selectedSkills = Object.entries(skills).filter(([slug, v]) => v.apply && !owned.has(slug));
+  // Values identical to the profile are neither sent nor counted as changes.
+  const same = {
+    title: !!profile && profile.current_title === title.value.trim(),
+    education:
+      !!profile &&
+      profile.education_level === education.value.level &&
+      (profile.field_of_study ?? "") === education.value.field.trim(),
+    years: !!profile && profile.years_experience === Number(years.value),
+    summary: !!profile && profile.summary === summary.value.trim(),
+  };
   const update: ProfileWrite = {};
-  if (title.apply && title.value.trim()) update.current_title = title.value.trim();
-  if (education.apply) {
+  if (title.apply && title.value.trim() && !same.title) update.current_title = title.value.trim();
+  if (education.apply && !same.education) {
     update.education_level = education.value.level;
     if (education.value.field.trim()) update.field_of_study = education.value.field.trim();
   }
-  if (years.apply && !yearsInvalid) update.years_experience = Number(years.value);
-  if (summary.apply && summary.value.trim()) update.summary = summary.value.trim();
+  if (years.apply && !yearsInvalid && !same.years) update.years_experience = Number(years.value);
+  if (summary.apply && summary.value.trim() && !same.summary) update.summary = summary.value.trim();
   const changeCount = Object.keys(update).length + selectedSkills.length;
 
   async function apply() {
@@ -430,7 +448,7 @@ function ReviewForm({
             </div>
           )}
           {s.job_titles.length > 0 && (
-            <Row label="Current title" current={profile?.current_title ?? null} checked={title.apply} onToggle={(apply) => setTitle({ ...title, apply })}>
+            <Row label="Current title" current={profile?.current_title ?? null} unchanged={same.title} checked={title.apply} onToggle={(apply) => setTitle({ ...title, apply })}>
               <select className="input" value={title.value} onChange={(e) => setTitle({ ...title, value: e.target.value })} aria-label="Job title">
                 {s.job_titles.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
@@ -439,6 +457,7 @@ function ReviewForm({
           {s.education && (
             <Row
               label="Education"
+              unchanged={same.education}
               confidence={s.education.confidence}
               current={profile?.education_level ? `${EDUCATION[profile.education_level]}${profile.field_of_study ? `, ${profile.field_of_study}` : ""}` : null}
               checked={education.apply}
@@ -456,6 +475,7 @@ function ReviewForm({
           {s.years_experience && (
             <Row
               label="Years of experience"
+              unchanged={same.years}
               confidence={s.years_experience.confidence}
               current={profile ? String(profile.years_experience) : null}
               checked={years.apply}
@@ -469,7 +489,7 @@ function ReviewForm({
             </Row>
           )}
           {s.summary && (
-            <Row label="Summary" confidence={s.summary.confidence} current={profile?.summary ? `${profile.summary.slice(0, 80)}${profile.summary.length > 80 ? "…" : ""}` : null} checked={summary.apply} onToggle={(apply) => setSummary({ ...summary, apply })}>
+            <Row label="Summary" unchanged={same.summary} confidence={s.summary.confidence} current={profile?.summary ? `${profile.summary.slice(0, 80)}${profile.summary.length > 80 ? "…" : ""}` : null} checked={summary.apply} onToggle={(apply) => setSummary({ ...summary, apply })}>
               <textarea className="input" rows={4} maxLength={5000} aria-label="Summary" value={summary.value} onChange={(e) => setSummary({ ...summary, value: e.target.value })} />
             </Row>
           )}

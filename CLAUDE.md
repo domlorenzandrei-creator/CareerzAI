@@ -36,7 +36,7 @@ resume-worthy portfolio project for a future backend engineer.
 
 | Item | Status |
 |---|---|
-| Git repo | `main`; M0–M7 committed (`cf2c326`, message says "through M6" but includes M7); M8 + M9 uncommitted until the developer asks |
+| Git repo | `main` = M0–M7 (`cf2c326`; its message says "through M6" but it includes M7, kept as is because it's published). `m8-m9` = M8+M9 (`8d4c419`). `m10-polish` = M10 commits (local, not pushed) |
 | `docker-compose.yml` | ✅ Postgres 16 + pgvector (`pgvector/pgvector:pg16`), container `careermatch-db` |
 | Database | ✅ Running and healthy on **host port 55432**; `vector` extension 0.8.7 already enabled |
 | `.env` / `.env.example` | ✅ `POSTGRES_PASSWORD`, `DATABASE_URL` (driver: `postgresql+psycopg`, i.e. psycopg 3) |
@@ -51,14 +51,15 @@ resume-worthy portfolio project for a future backend engineer.
 | Job catalogue (M4) | ✅ public `GET /jobs` (filters, full-text search, sort, pagination) + `GET /jobs/{id}`; admin-only `/admin/jobs` create/update/list; 62 sample jobs seeded in dev DB; migration `2346e151eb72` |
 | Recommendations (M5) | ✅ rule-based engine `rules-v1` (eligibility / compatibility / potential + explanations); `GET /me/recommendations`, `GET /me/recommendations/{job_id}` |
 | Semantic matching (M6) | ✅ local all-MiniLM-L6-v2 (offline, lazy background load), pgvector storage with hash-based refresh, `semantic` component; 62 sample jobs embedded in dev DB |
-| Career paths (M8) | ✅ 15 curated roles in `backend/data/career_roles.json` (validated on load, no DB table); pure engine `career-v1`; public `/career-roles`, personal `/me/career-recommendations` |
+| Career paths (M8, M10) | ✅ 15 curated roles in `backend/data/career_roles.json` (validated on load, no DB table); pure engine `career-v2` (skill alternatives + semantic component); public `/career-roles`, personal `/me/career-recommendations` |
+| Hardening (M10) | ✅ auth rate limiting, guest → account conversion, security headers, JSON 500s, query-budget tests, Playwright e2e suite, production-style Docker stack |
 | Saved jobs + feedback (M9 backend) | ✅ `/me/saved-jobs`, `/me/recommendations/{job_id}/feedback`; migration `a7b5bbfd0b3b`; CORS setting |
 | Resumes (M7) | ✅ PDF/DOCX upload/replace to private local storage, layered validation, local text extraction, rule-based suggestions, explicit apply, delete, account deletion (`DELETE /me`), orphan sweeper; migration `9d8f997d59d3` |
-| Tests | ✅ backend 718 passing (+2 opt-in real-model tests); ruff clean; `alembic check` clean; DBs at head `a7b5bbfd0b3b`. Frontend 27 Vitest tests; ESLint + `tsc` clean; build OK |
+| Tests | ✅ see §10 Milestone 10 for the final counts (backend pytest, frontend Vitest, Playwright e2e); ruff, ESLint, `tsc`, `alembic check` clean; DBs at head `a7b5bbfd0b3b` |
 | Test database | ✅ `careermatch_test` auto-created and migrated; each test runs in a rolled-back transaction |
 | Frontend (M9) | ✅ `frontend/`: React 19.3 + TS 6.0 + Vite 8.4 + Tailwind 4.3 + React Router 8.5; all screens wired to the real API; verified live in a real browser (see §6.8) |
 
-**Current milestone:** Milestones 8 and 9 ✅ complete (2026-12-02). Next: Milestone 10 (awaiting approval).
+**Current milestone:** Milestone 10 ✅ complete (2026-12-02). This was the last planned milestone.
 
 ---
 
@@ -77,7 +78,7 @@ resume-worthy portfolio project for a future backend engineer.
 | Password hashing | Argon2 (`argon2-cffi`) | Never store or log plain passwords |
 | Embeddings | `sentence-transformers` + `all-MiniLM-L6-v2` (local, 384-d, CPU) | Optional `[semantic]` extra; lazy background load; rules-only fallback (see §6.3) |
 | Resume parsing | `pypdf` (PDF), `python-docx` (DOCX) | Rule-based extraction, no LLM |
-| Testing | pytest, httpx (FastAPI `TestClient`), pytest-cov | |
+| Testing | pytest, httpx (FastAPI `TestClient`), pytest-cov; Playwright (`@playwright/test`) for e2e | e2e uses the installed Edge by default (no browser download) |
 | Lint/format | ruff | `ruff check` + `ruff format` |
 | Frontend | React 19 + TypeScript 6 (strict) + Vite 8 + Tailwind CSS 4 + React Router 8 | In `frontend/`. TypeScript is pinned to 6.0.x because typescript-eslint doesn't support TS 7 yet. Tests: Vitest + Testing Library + jsdom; lint: ESLint 10 + typescript-eslint + react-hooks |
 | Infra | Docker Compose | DB now; backend container optional later |
@@ -145,7 +146,12 @@ alembic -c backend/alembic.ini current
 
 # Frontend (Milestone 9): http://localhost:5173, proxies /api to :8000
 cd frontend; npm install; npm run dev     # EACCES on 5173? `npm run dev -- --port 5700` (Windows reserved ports)
-npm test; npm run lint; npm run build     # Vitest, ESLint, tsc + production build
+npm test; npm run lint; npm run build     # Vitest, ESLint, tsc (app + node configs) + production build
+npm run e2e                               # Playwright: own API (:8100, careermatch_e2e) + Vite (:5800)
+
+# Production-style stack (separate project + volumes; never touches the dev DB) → http://localhost:8080
+docker compose -p careermatch-prod -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+docker compose -p careermatch-prod -f docker-compose.yml -f docker-compose.prod.yml down   # (no -v)
 ```
 
 - **Windows note:** Hyper-V/Docker can reserve port ranges that include 5173
@@ -236,14 +242,20 @@ careermatch/
 │   │   │   ├── schema_types.py     # reusable Pydantic field types (ShortText, Currency, HttpsUrl, …)
 │   │   │   ├── facts.py            # CandidateFacts, JobFacts: plain engine inputs (no ORM)
 │   │   │   └── embeddings/         # Embedder protocol, lazy SentenceTransformerEmbedder, provider (M6)
-│   │   └── scripts/                # seed_skills/seed_jobs/embed_jobs, purge_guests, make_admin, cleanup_resume_files
+│   │   └── scripts/                # seed_skills/seed_jobs/embed_jobs, purge_guests, make_admin, cleanup_resume_files, e2e_server
 │   ├── data/                       # skills.json (M3), jobs.json (M4 templates), career_roles.json (M8)
 │   └── tests/
 │       ├── conftest.py             # test DB, client, auth helpers
 │       ├── unit/                   # pure logic (no DB)
 │       └── integration/            # API + DB
+├── docs/                           # API.md (endpoint overview), PORTFOLIO.md (interview notes), screenshots/
+├── docker-compose.prod.yml         # production-style stack (M10)
 └── frontend/                       # React + TS + Vite + Tailwind (M9)
-    ├── vite.config.ts              # /api dev proxy → :8000, Vitest config
+    ├── vite.config.ts              # /api dev proxy → API_PROXY_TARGET (default :8000), Vitest config
+    ├── playwright.config.ts        # e2e: starts its own API + Vite, or E2E_BASE_URL
+    ├── e2e/                        # Playwright specs, helpers, synthetic resume fixtures
+    ├── nginx/                      # production nginx config + security headers/CSP
+    ├── Dockerfile                  # build → nginx image
     └── src/
         ├── api/                    # client.ts (fetch, token, errors), endpoints.ts, types.ts
         ├── auth/                   # AuthContext (session, expiry, 401 → sign-out), storage, RequireAuth
@@ -569,8 +581,26 @@ PUT /me/resume (multipart "file")
   - The 422 handler drops `input` from validation errors, so rejected passwords are never echoed.
   - Logs carry user ids only, never emails, passwords, hashes, or tokens (tested).
   - Registration returns 409 `email_taken` for duplicates. This is a deliberate usability
-    trade-off: it does reveal that an email is registered (mitigate with rate limiting, M10).
-  - No refresh tokens or logout/revocation yet (stateless JWT); see the M10 backlog.
+    trade-off: it does reveal that an email is registered (rate limiting, below, slows enumeration).
+  - No refresh tokens or revocation (stateless JWT, 60 min). Decided in M10: not worth the
+    revocation storage for a demo; the frontend signs out cleanly at expiry.
+- **M10 hardening:**
+  - **Rate limiting** (`core/rate_limit.py`): in-memory sliding windows per client IP: login
+    10/min, register + guest conversion 20/h, guest creation 30/h → 429 `rate_limited` +
+    `Retry-After`. Single-process only (documented). Tests: off by default via an autouse
+    fixture, on with the `rate_limited` fixture. Behind nginx, uvicorn runs with
+    `--proxy-headers` so the real client IP is used.
+  - **Guest conversion:** `POST /auth/guest/convert` (CurrentUser, guests only, else 409
+    `not_a_guest`) sets email + password + `is_guest=false` + `expires_at=NULL` in one
+    commit on the same row, so all data is kept. It returns a new token.
+  - **`SecurityHeadersMiddleware`:** nosniff, `X-Frame-Options: DENY`, `no-referrer`, COOP,
+    `default-src 'none'` CSP on API responses (not `/docs`), and `Cache-Control: no-store` on
+    `/me*` and `/auth*`.
+  - **Unhandled exceptions** → JSON 500 `internal_error` (type and path logged, no details in
+    the response).
+  - **Token storage:** kept in localStorage (decision documented in README). Mitigated by the
+    nginx CSP (`script-src 'self'`, `connect-src 'self'`) and short-lived tokens.
+  - **Dependency audit (M10):** pip-audit and npm audit reported no known vulnerabilities.
 - **Every user-owned table has a non-null `user_id` FK.**
 - **Every repository method for user-owned data takes `user_id` as a required argument** and
   filters by it. There are no "get by id" helpers for user data that skip the owner check.
@@ -590,7 +620,8 @@ PUT /me/resume (multipart "file")
 ```
 backend/data/career_roles.json ──► career_paths/catalog.py (pydantic: CareerCatalog, cached)
                                         │ to_facts()
-CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure; career-v1)
+CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure; career-v2)
+career_paths/semantic.py (profile vector + cached role vectors) ──┘ similarities
                                         │
                                         ▼ schemas.py → /me/career-recommendations[/{slug}]
 ```
@@ -603,7 +634,10 @@ CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure
 - **Role fields:**
   - `slug`, `name`, `category` (a `JobCategory`, which links to job listings), `aliases`
     (for target-role matching), `summary`, `responsibilities`.
-  - `core_skills` with `level` (proficiency typically expected for a first job),
+  - `core_skills` with `level` (proficiency typically expected for a first job) and optional
+    `alternatives` (M10: any one satisfies the requirement, e.g. Python *or* Java/Go/C#/Node.js
+    for Backend Developer, AWS/Azure/GCP for Cloud Engineer, React/Vue/Angular for frontend; an
+    alternative may not also be core or recommended),
     `recommended_skills`, `entry_skills` (a subset of core: learn these first),
     `transferable_skills`.
   - `field_keywords`, `entry_friendly`, `related_roles`, `stepping_stones` (required when not
@@ -616,12 +650,24 @@ CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure
 
   | Component | student | fresh | shifter | experienced |
   |---|---|---|---|---|
-  | core_skills (credit = min(1, have/level), missing 0) | .40 | .40 | .35 | .35 |
-  | recommended_skills (share held) | .10 | .10 | .10 | .15 |
-  | interest (target role = 1, route into a target = .6, related = .5, other = 0; unknown if no target matches the catalogue) | .25 | .25 | .25 | .15 |
-  | education (field keywords incl. PH abbreviations BSIT/BSCS…: 1, else .4) | .25 | .20 | .05 | .05 |
-  | experience (current title = role 1, related .7, experienced elsewhere .3, else unknown) | 0 | .05 | .05 | .25 |
-  | transferable (3 held = full credit) | 0 | 0 | .20 | .05 |
+  | core_skills (credit = min(1, best held option/level), missing 0) | .36 | .36 | .315 | .315 |
+  | recommended_skills (share held) | .09 | .09 | .09 | .135 |
+  | interest (target role = 1, route into a target = .6, related = .5, other = 0; unknown if no target matches the catalogue) | .225 | .225 | .225 | .135 |
+  | education (field keywords incl. PH abbreviations BSIT/BSCS…: 1, else .4) | .225 | .18 | .045 | .045 |
+  | experience (current title = role 1, related .7, experienced elsewhere .3, else unknown) | 0 | .045 | .045 | .225 |
+  | transferable (3 held = full credit) | 0 | 0 | .18 | .045 |
+  | semantic (M10: cosine 0.40 → 0 … 0.75 → 1, calibrated on 5 personas with the real model) | .10 | .10 | .10 | .10 |
+
+  - **Rule weights** are the `career-v1` weights × 0.9 (`_RULE_WEIGHTS`). Rules-only scores are
+    therefore identical to v1 when the model is unavailable (tested per stage).
+  - **`data_completeness`** excludes the semantic weight when semantic matching is unavailable
+    system-wide; it isn't the profile's fault.
+  - **Role vectors** aren't stored in the DB. `career_paths/semantic.py` embeds the 15 role texts
+    once per process and model (an in-memory cache keyed by content hash). The profile vector
+    is the stored one shared with job matching. Responses carry `semantic.status` like jobs do.
+  - **Plans are personalised:** a held alternative replaces the default skill in plan steps (a
+    Java developer sees "Java" in the first step). Gaps for missing groups list the
+    alternatives.
 
   - **Shifters:** an unrelated previous title is *unknown*, not a penalty.
   - **No usable data:** `fit_level = "unrated"` with a "not enough information" summary.
@@ -668,7 +714,7 @@ CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure
 - **Isolation:** every query filters by the token's `user_id`, so another user's bookmark or
   feedback answers 404. Account deletion and guest purge remove both (FK CASCADE, tested).
 
-### 6.8 Frontend (Milestone 9)
+### 6.8 Frontend (Milestone 9; M10 updates at the end)
 
 - **Dev setup:** `vite.config.ts` proxies `/api` → `http://127.0.0.1:8000`, so the browser sees one
   origin.
@@ -711,6 +757,27 @@ CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure
     Both scripts were one-off and live outside the repo.
 - **ESLint:** `eslint-plugin-react-refresh` was removed because its warnings only concern HMR
   for files that export helpers next to components.
+- **M10:**
+  - **Code splitting:** route-level `React.lazy` (initial JS 113.7 → 94.9 kB gzipped).
+  - **Timeouts:** 30 s requests, 120 s uploads → `timeout` errors.
+  - **Error boundary:** per page, keyed by path.
+  - **Accessibility:** skip link; focus moves to `<main>` on navigation; Escape closes the mobile
+    menu; `useDocumentTitle`; descriptive `aria-label`s on save and feedback buttons.
+  - **Saved jobs:** "show more" paging.
+  - **Guest conversion:** registering while a guest calls `/auth/guest/convert`.
+  - **Resume review:** values already in the profile show "same as now" and aren't sent or
+    counted.
+  - **TypeScript:** `tsconfig.node.json` type-checks the configs and e2e with Node types; app code
+    has no Node globals.
+- **E2E (Playwright, `frontend/e2e/`):** 16 specs. `webServer` runs
+  `python -m app.scripts.e2e_server` and Vite.
+  - `e2e_server` derives `<db>_e2e` from `DATABASE_URL` (and refuses any other name), then
+    creates, migrates and seeds it, deletes all users, uses `var/e2e-resumes`, and disables rate
+    limits.
+  - Selectors are role/label based; nav links are scoped to `navigation "Main"`.
+  - Search-param checkboxes update inside a React transition: assert with `toBeChecked()`, not
+    `check()`.
+  - Fixtures are synthetic ("Alex Sample", example.com).
 
 ---
 
@@ -761,7 +828,12 @@ CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure
   in `tests/integration/test_models.py`), so they can't pass for the wrong reason.
 - Never run downgrades or destructive migration tests against the dev DB.
 - **Isolation tests**: required for every user-owned endpoint (see §6.5).
-- Tests use the `HashingEmbedder` (no model download).
+- Tests use the `FakeEmbedder` (`tests/fakes.py`, deterministic hashing; no model download).
+- **Query budgets** (`test_query_budget.py`): max SQL statements per endpoint, and list cost
+  that doesn't grow with page size (N+1 guard). Raise a budget only with a reason.
+- **Rate limiting** is off in tests unless the `rate_limited` fixture is used.
+- **End-to-end:** `cd frontend; npm run e2e` (needs the Docker DB and the venv). Never point
+  it at the dev DB; `e2e_server` only accepts `*_e2e` databases.
 - Target ≥ 80% coverage on `app/modules/*/service.py` and `recommendations/engine/`.
 - A milestone is **not done** until its tests pass locally. Report real test output, never a claimed result.
 
@@ -914,13 +986,26 @@ Each milestone ends with tests passing, docs updated, a short report, and a **st
   including file removal on account deletion. 21/21 headless-Edge UI checks, with screenshots
   reviewed for layout on desktop and mobile.
 
-### Milestone 10: Polish and portfolio readiness
-- README with architecture diagram, screenshots, design decisions; API examples.
-- Optional: backend Dockerfile + compose service; GitHub Actions CI (free) running ruff + pytest;
-  scheduling the guest purge; trigram index (`pg_trgm`) if location/company substring filters get slow;
-  rate limiting on `/auth/*` (login brute force, guest-creation
-  spam, register enumeration); refresh tokens / revocation if sessions need to outlive 60 min.
-- **Done when:** a fresh clone can be set up by following the README alone.
+### Milestone 10: Polish and portfolio readiness ✅ (2026-12-02)
+- **Security/reliability:** auth rate limiting, guest → account conversion, security headers,
+  JSON 500s, request timeouts, error boundary; pip-audit and npm audit clean.
+- **Career paths `career-v2`:** skill alternatives (fixes language-locked scoring) and a semantic
+  component (rules-only scores unchanged); dataset updated.
+- **Performance:** query-budget tests (no N+1 found); frontend code splitting (−17 % initial JS).
+- **Frontend polish:** accessibility (skip link, focus, titles, labels), saved-jobs paging,
+  resume "same as now", career alternatives, semantic badge.
+- **Testing:** Playwright e2e suite (16 specs, isolated `_e2e` database, repeatable; also runnable
+  against the Docker stack via `E2E_BASE_URL`).
+- **Deployment:** API + nginx Dockerfiles, `docker-compose.prod.yml` (separate project, no
+  published DB port, health checks, strict CSP). Verified live, including that rate limiting
+  sees real client IPs through nginx.
+- **Docs:** README rewritten (architecture diagram, screenshots, honest ML statement, env table),
+  `docs/API.md`, `docs/PORTFOLIO.md`, `.env.example`, this file.
+- **Deferred on purpose:** refresh tokens; Redis; CI workflow; pg_trgm (not needed at this
+  size). See the README "Future improvements".
+- **Final results (2026-12-02):** backend 764 passed, 2 skipped (both opt-in real-model tests
+  also pass with `CAREERMATCH_REAL_MODEL=1`); frontend 33 Vitest tests; Playwright 16/16; ruff,
+  format, ESLint, `tsc`, `alembic check` clean; production build OK; pip-audit and npm audit clean.
 
 ---
 

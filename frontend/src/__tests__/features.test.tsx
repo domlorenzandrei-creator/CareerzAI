@@ -262,6 +262,33 @@ describe("resume review", () => {
     expect(JSON.stringify(post.body)).not.toContain("ada@example.com");
   });
 
+  it("doesn't count or send values the profile already has (regression)", async () => {
+    signIn();
+    const same = {
+      ...PROFILE,
+      current_title: "Backend Developer",
+      education_level: "bachelor",
+      field_of_study: "Computer Science",
+    } as Profile;
+    const calls = mockApi([
+      { path: "/me", body: {} },
+      { path: "/me/resume", body: RESUME },
+      { path: "/me/profile", body: same },
+      { path: "/me/resume/extraction", body: REVIEW },
+      {
+        method: "POST",
+        path: "/me/resume/apply",
+        body: { profile_created: false, applied_fields: [], skills_added: ["sql"], skills_already_present: [], profile: same },
+      },
+    ]);
+    renderApp(<ResumePage />, { path: "/app/resume", route: "/app/resume" });
+    expect(await screen.findAllByText(/same as now, nothing changes/)).toHaveLength(2);
+    expect(screen.getByText("1 change will be applied to your profile.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Apply selected" }));
+    await screen.findByText("Applied to your profile");
+    expect(calls.find((c) => c.method === "POST")!.body).toEqual({ skills: [{ skill: "sql", proficiency: 3 }] });
+  });
+
   it("explains scanned PDFs instead of showing suggestions", async () => {
     signIn();
     mockApi([
