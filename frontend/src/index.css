@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Deep navy / charcoal surfaces */
+  --color-ink-950: #05080f;
+  --color-ink-900: #070b16;
+  --color-ink-850: #0a1020;
+  --color-ink-800: #0e1528;
+  --color-ink-700: #151e36;
+  --color-ink-600: #1e2947;
+  --color-ink-500: #2b3860;
+
+  /* Electric accents */
+  --color-electric-300: #93c5fd;
+  --color-electric-400: #60a5fa;
+  --color-electric-500: #3b82f6;
+  --color-electric-600: #2563eb;
+  --color-violet-glow: #8b5cf6;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink-900 text-slate-200 antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(59 130 246 / 0.10), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, rgb(139 92 246 / 0.10), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: rgb(139 92 246 / 0.4);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-electric-400;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-ink-800/70 shadow-[0_1px_0_0_rgb(255_255_255/0.04)_inset] backdrop-blur-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-ink-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-electric-500/70 focus:outline-none focus:ring-2 focus:ring-electric-500/25 disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium tracking-wide text-slate-400 uppercase;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-electric-400 via-indigo-300 to-violet-400 bg-clip-text text-transparent;
+  }
+}

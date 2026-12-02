@@ -57,6 +57,12 @@ class Settings(BaseSettings):
     # Hard cap on any request body (multipart overhead included); checked before parsing.
     max_request_bytes: int = Field(default=6 * 1024 * 1024, gt=0)
 
+    # --- Frontend (Milestone 9) ---
+    # Browser origins allowed to call the API (JSON list in .env). Empty list = no CORS headers.
+    # The Vite dev server proxies /api, so CORS is only needed when the frontend calls the API
+    # on a different origin (e.g. VITE_API_BASE_URL=http://localhost:8000).
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
     @computed_field  # type: ignore[prop-decorator]
     @property
     def test_database_url(self) -> str:

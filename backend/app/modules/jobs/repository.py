@@ -178,3 +178,10 @@ def source_key_taken(db: Session, source_key: str, exclude_id: uuid.UUID | None 
     if exclude_id is not None:
         stmt = stmt.where(Job.id != exclude_id)
     return db.scalar(stmt) is not None
+
+
+def get_many(db: Session, job_ids: list[uuid.UUID]) -> list[Job]:
+    """Jobs by id (active or not), with skills. Order is not guaranteed."""
+    if not job_ids:
+        return []
+    return list(db.scalars(_with_skills(select(Job).where(Job.id.in_(job_ids)))))

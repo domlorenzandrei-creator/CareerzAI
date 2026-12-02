@@ -3,13 +3,15 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.modules.auth.dependencies import CurrentUser
 from app.modules.recommendations import service
 from app.modules.recommendations.schemas import (
+    FeedbackRead,
+    FeedbackWrite,
     RecommendationDetail,
     RecommendationFilters,
     RecommendationPage,
@@ -51,3 +53,30 @@ def explain_recommendation(
     job_id: uuid.UUID, current_user: CurrentUser, db: DB
 ) -> RecommendationDetail:
     return service.explain(db, current_user.id, job_id)
+
+
+@router.put(
+    "/{job_id}/feedback",
+    response_model=FeedbackRead,
+    summary="Tell us whether a recommended job is relevant to you",
+    description=(
+        "Stores your verdict on this job. 'not_relevant' hides it from your recommendation list "
+        "(see include_dismissed). Feedback never changes any score."
+    ),
+    responses={404: {"description": "Job not found or no longer active"}},
+)
+def set_feedback(
+    job_id: uuid.UUID, payload: FeedbackWrite, current_user: CurrentUser, db: DB
+) -> FeedbackRead:
+    return service.set_feedback(db, current_user.id, job_id, payload)
+
+
+@router.delete(
+    "/{job_id}/feedback",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Remove my feedback on a job (un-hides it)",
+    responses={404: {"description": "No feedback for this job"}},
+)
+def clear_feedback(job_id: uuid.UUID, current_user: CurrentUser, db: DB) -> Response:
+    service.clear_feedback(db, current_user.id, job_id)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

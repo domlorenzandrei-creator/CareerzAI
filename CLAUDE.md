@@ -36,7 +36,7 @@ resume-worthy portfolio project for a future backend engineer.
 
 | Item | Status |
 |---|---|
-| Git repo | Initialised, branch renamed to `main`, **no commits yet** |
+| Git repo | `main`; M0–M7 committed (`cf2c326`, message says "through M6" but includes M7); M8 + M9 uncommitted until the developer asks |
 | `docker-compose.yml` | ✅ Postgres 16 + pgvector (`pgvector/pgvector:pg16`), container `careermatch-db` |
 | Database | ✅ Running and healthy on **host port 55432**; `vector` extension 0.8.7 already enabled |
 | `.env` / `.env.example` | ✅ `POSTGRES_PASSWORD`, `DATABASE_URL` (driver: `postgresql+psycopg`, i.e. psycopg 3) |
@@ -51,12 +51,14 @@ resume-worthy portfolio project for a future backend engineer.
 | Job catalogue (M4) | ✅ public `GET /jobs` (filters, full-text search, sort, pagination) + `GET /jobs/{id}`; admin-only `/admin/jobs` create/update/list; 62 sample jobs seeded in dev DB; migration `2346e151eb72` |
 | Recommendations (M5) | ✅ rule-based engine `rules-v1` (eligibility / compatibility / potential + explanations); `GET /me/recommendations`, `GET /me/recommendations/{job_id}` |
 | Semantic matching (M6) | ✅ local all-MiniLM-L6-v2 (offline, lazy background load), pgvector storage with hash-based refresh, `semantic` component; 62 sample jobs embedded in dev DB |
+| Career paths (M8) | ✅ 15 curated roles in `backend/data/career_roles.json` (validated on load, no DB table); pure engine `career-v1`; public `/career-roles`, personal `/me/career-recommendations` |
+| Saved jobs + feedback (M9 backend) | ✅ `/me/saved-jobs`, `/me/recommendations/{job_id}/feedback`; migration `a7b5bbfd0b3b`; CORS setting |
 | Resumes (M7) | ✅ PDF/DOCX upload/replace to private local storage, layered validation, local text extraction, rule-based suggestions, explicit apply, delete, account deletion (`DELETE /me`), orphan sweeper; migration `9d8f997d59d3` |
-| Tests | ✅ 632 passing (+2 opt-in real-model tests); ruff clean; `alembic check` clean; DBs at head `9d8f997d59d3` |
+| Tests | ✅ backend 718 passing (+2 opt-in real-model tests); ruff clean; `alembic check` clean; DBs at head `a7b5bbfd0b3b`. Frontend 27 Vitest tests; ESLint + `tsc` clean; build OK |
 | Test database | ✅ `careermatch_test` auto-created and migrated; each test runs in a rolled-back transaction |
-| Frontend code | ❌ Not started |
+| Frontend (M9) | ✅ `frontend/`: React 19.3 + TS 6.0 + Vite 8.4 + Tailwind 4.3 + React Router 8.5; all screens wired to the real API; verified live in a real browser (see §6.8) |
 
-**Current milestone:** Milestone 7 ✅ complete (2026-12-02). Next: Milestone 8 (awaiting approval).
+**Current milestone:** Milestones 8 and 9 ✅ complete (2026-12-02). Next: Milestone 10 (awaiting approval).
 
 ---
 
@@ -77,7 +79,7 @@ resume-worthy portfolio project for a future backend engineer.
 | Resume parsing | `pypdf` (PDF), `python-docx` (DOCX) | Rule-based extraction, no LLM |
 | Testing | pytest, httpx (FastAPI `TestClient`), pytest-cov | |
 | Lint/format | ruff | `ruff check` + `ruff format` |
-| Frontend | React + TypeScript + Vite + Tailwind CSS | In `frontend/` (Node 26 / npm 11 available) |
+| Frontend | React 19 + TypeScript 6 (strict) + Vite 8 + Tailwind CSS 4 + React Router 8 | In `frontend/`. TypeScript is pinned to 6.0.x because typescript-eslint doesn't support TS 7 yet. Tests: Vitest + Testing Library + jsdom; lint: ESLint 10 + typescript-eslint + react-hooks |
 | Infra | Docker Compose | DB now; backend container optional later |
 
 Dependencies are declared in `backend/pyproject.toml` (created in Milestone 0). Pin versions
@@ -141,12 +143,14 @@ alembic -c backend/alembic.ini upgrade head
 alembic -c backend/alembic.ini revision --autogenerate -m "describe change"
 alembic -c backend/alembic.ini current
 
-# (planned: Milestone 4)
-cd backend; python -m app.scripts.seed             # exact form decided in M4
-
-# (planned: Milestone 9)
-cd frontend; npm install; npm run dev
+# Frontend (Milestone 9): http://localhost:5173, proxies /api to :8000
+cd frontend; npm install; npm run dev     # EACCES on 5173? `npm run dev -- --port 5700` (Windows reserved ports)
+npm test; npm run lint; npm run build     # Vitest, ESLint, tsc + production build
 ```
+
+- **Windows note:** Hyper-V/Docker can reserve port ranges that include 5173
+  (`netsh interface ipv4 show excludedportrange protocol=tcp`). Don't change system
+  networking: pick another port instead.
 
 ---
 
@@ -225,19 +229,29 @@ careermatch/
 │   │   │   ├── resumes/            # storage.py, files.py (validate/extract), parser.py (rules), service, router
 │   │   │   ├── recommendations/    # hybrid engine + explanations
 │   │   │   │   └── engine/         # config, components, eligibility, explain, core, results, text
-│   │   │   └── career_paths/       # role graph + path recommendations
+│   │   │   ├── career_paths/       # catalog.py (JSON → validated roles), engine.py (pure), service, router
+│   │   │   └── saved_jobs/         # bookmarks (user-owned)
 │   │   ├── shared/
 │   │   │   ├── enums.py            # CareerStage, WorkMode, …, JobSource, JobCategory, ProficiencyLevel
 │   │   │   ├── schema_types.py     # reusable Pydantic field types (ShortText, Currency, HttpsUrl, …)
 │   │   │   ├── facts.py            # CandidateFacts, JobFacts: plain engine inputs (no ORM)
 │   │   │   └── embeddings/         # Embedder protocol, lazy SentenceTransformerEmbedder, provider (M6)
 │   │   └── scripts/                # seed_skills/seed_jobs/embed_jobs, purge_guests, make_admin, cleanup_resume_files
-│   ├── data/                       # seed JSON: skills.json (M3), jobs.json (M4 templates); roles later
+│   ├── data/                       # skills.json (M3), jobs.json (M4 templates), career_roles.json (M8)
 │   └── tests/
 │       ├── conftest.py             # test DB, client, auth helpers
 │       ├── unit/                   # pure logic (no DB)
 │       └── integration/            # API + DB
-└── frontend/                       # React + TS + Vite + Tailwind
+└── frontend/                       # React + TS + Vite + Tailwind (M9)
+    ├── vite.config.ts              # /api dev proxy → :8000, Vitest config
+    └── src/
+        ├── api/                    # client.ts (fetch, token, errors), endpoints.ts, types.ts
+        ├── auth/                   # AuthContext (session, expiry, 401 → sign-out), storage, RequireAuth
+        ├── components/             # ui.tsx (kit), Layout, jobs, scoring, SkillPicker, icons
+        ├── hooks/useAsync.ts       # data loading with stale-response protection
+        ├── lib/format.ts           # labels, formatting, profile checklist
+        ├── pages/                  # one file per screen
+        └── __tests__/              # Vitest + Testing Library
 ```
 
 Each module folder contains `router.py`, `service.py`, `repository.py`, `models.py`,
@@ -282,6 +296,8 @@ jobs ──1:N── job_skills ──N:1─────────────
 | `skill_aliases` | reference | `alias` unique + lowercase → `skill_id` (CASCADE) |
 | `jobs` | reference | `category`, `work_mode`, `employment_type`, `seniority`, `min_years_experience`, `min_education_level`, **monthly** salary range (min ≤ max, currency required), `source` `sample`\|`external` (CHECK), `external_url` (required iff external, https only), `source_key` (unique, for idempotent imports), `is_active`, `search_vector` (generated tsvector, GIN index); indexes (`is_active`, x) for x in seniority, category, work_mode, created_at |
 | `job_skills` | reference | unique (`job_id`, `skill_id`); `is_required`; `min_proficiency` 1–5 |
+| `saved_jobs` | **user-owned** (M9) | unique (`user_id`, `job_id`); both FKs CASCADE; max 200 per user (service) |
+| `recommendation_feedback` | **user-owned** (M9) | unique (`user_id`, `job_id`); `verdict` relevant\|not_relevant; optional `reason` (CHECK: only with not_relevant); both FKs CASCADE |
 
 Decisions:
 - **Enums are VARCHAR + CHECK** (`app/db/types.py::str_enum`), not native PG enums. That gives the same
@@ -291,8 +307,8 @@ Decisions:
 - **Every FK column is indexed** (enforced by a unit test).
 - Emails are normalised to lowercase **by the service layer** (M2); the CHECK constraint is a safety net.
 - `updated_at` is refreshed on ORM updates only (`onupdate`), not by raw SQL.
-- Deferred to later milestones: resumes (M7), career roles/transitions (M8), embedding
-  `vector` columns (M6), education/experience history entries (M3, if needed).
+- Deferred to later milestones: education/experience history entries (if ever needed).
+- Career roles are **not** tables (decided in M8, see §6.6).
 - The pgvector migration's downgrade is intentionally a no-op (the extension pre-existed on dev).
 - Alembic autogenerate does **not** detect new CHECK constraints on existing tables. Add them by
   hand in the migration (see `5dd0bd9bb266`).
@@ -569,12 +585,132 @@ PUT /me/resume (multipart "file")
   endpoint means adding it to that allow-list on purpose.
 - Shared reference data (jobs, skills, career roles) is read-only to normal users.
 
-### 6.6 Career paths
+### 6.6 Career paths (Milestone 8)
 
-The role graph is stored in tables `career_roles` and `career_transitions` (from → to,
-typical years, key skills to add), seeded from `backend/data/`. Recommendations combine the
-user's current or target role with their skill gaps. The output is ranked paths with an
-explanation of the missing skills.
+```
+backend/data/career_roles.json ──► career_paths/catalog.py (pydantic: CareerCatalog, cached)
+                                        │ to_facts()
+CandidateFacts (profiles.service) ──► career_paths/engine.py rank()  (pure; career-v1)
+                                        │
+                                        ▼ schemas.py → /me/career-recommendations[/{slug}]
+```
+
+- **Data, not tables (deviation from the original plan):** roles are read-only, curated and
+  versioned with the code, so they're a validated JSON file (like the job templates).
+  - This means no migration and no seeding step.
+  - A typo fails loudly at load time, and a test checks every skill slug against `skills.json`.
+  - If admins ever need to edit roles at runtime, move them to tables then.
+- **Role fields:**
+  - `slug`, `name`, `category` (a `JobCategory`, which links to job listings), `aliases`
+    (for target-role matching), `summary`, `responsibilities`.
+  - `core_skills` with `level` (proficiency typically expected for a first job),
+    `recommended_skills`, `entry_skills` (a subset of core: learn these first),
+    `transferable_skills`.
+  - `field_keywords`, `entry_friendly`, `related_roles`, `stepping_stones` (required when not
+    entry-friendly).
+  - `entry_pathways`, `learning_steps` (must cover every core skill; tested),
+    `certifications`, `learning_topics`.
+- **Engine:** `components` → weighted average over **known** components (unknown = weight shared
+  out, never zero), with the same conventions as the job engine. Components and weights per stage
+  are in `engine.WEIGHTS` (sums to 1.0, tested):
+
+  | Component | student | fresh | shifter | experienced |
+  |---|---|---|---|---|
+  | core_skills (credit = min(1, have/level), missing 0) | .40 | .40 | .35 | .35 |
+  | recommended_skills (share held) | .10 | .10 | .10 | .15 |
+  | interest (target role = 1, route into a target = .6, related = .5, other = 0; unknown if no target matches the catalogue) | .25 | .25 | .25 | .15 |
+  | education (field keywords incl. PH abbreviations BSIT/BSCS…: 1, else .4) | .25 | .20 | .05 | .05 |
+  | experience (current title = role 1, related .7, experienced elsewhere .3, else unknown) | 0 | .05 | .05 | .25 |
+  | transferable (3 held = full credit) | 0 | 0 | .20 | .05 |
+
+  - **Shifters:** an unrelated previous title is *unknown*, not a penalty.
+  - **No usable data:** `fit_level = "unrated"` with a "not enough information" summary.
+- **Outputs:**
+  - `fit_score`, plus `potential_score` (core gaps closed).
+  - `fit_level` (strong ≥ 75, good ≥ 55, moderate ≥ 35, low, unrated).
+  - `readiness` (ready_now when ≥ 75 % of core skills are at level, building ≥ 40 %, early).
+  - `skill_gaps` (entry skills first, then core, then supporting), `learning_plan` (steps with
+    `have`/`completed`), `next_steps`, `strengths`, `data_completeness`.
+  - `stepping_stone`: the best-fitting stepping-stone role, when it fits better and the role isn't
+    entry-friendly (or readiness is early). It is computed in `rank()`, so `explain` also ranks the
+    whole catalogue.
+- **Guarantees (tested):**
+  - Deterministic total order (fit, potential, name, slug), independent of input order.
+  - Inputs are not mutated.
+  - Wording ban (no probability/chance/likely/odds/guarantee); the `DISCLAIMER` says no model was
+    trained.
+  - Engine import purity: no sqlalchemy/fastapi/pydantic/app.core/app.db/app.modules.
+- **API:** `GET /career-roles` (public, in `PUBLIC_ENDPOINTS`; `q`, `category`, `limit` ≤ 100,
+  `offset`), `GET /career-roles/{slug}` (slug pattern-validated; 404 `career_role_not_found`),
+  `GET /me/career-recommendations` (`category`, `limit` ≤ 50, `offset`; 404 `profile_not_found`),
+  and `GET /me/career-recommendations/{slug}`. Guests use them like registered users.
+- Skill display names come from `skills.service.names_by_slug(db)`.
+
+### 6.7 Saved jobs and recommendation feedback (Milestone 9)
+
+- **Saved jobs** (`saved_jobs` module):
+  - `PUT /me/saved-jobs/{job_id}` saves an **active** job: 201 when new, 200 if already saved
+    (idempotent). Inactive or unknown job → 404 `job_not_found`. Limit → 422
+    `too_many_saved_jobs`.
+  - `DELETE` → 204, or 404 `saved_job_not_found`.
+  - `GET` lists newest first with `available` (false once unpublished) and the sample `notice`.
+  - Jobs are fetched through `jobs.service.get_jobs_by_ids` (module boundaries respected).
+- **Feedback** (`recommendations/models.py`, `repository.py`):
+  - `PUT /me/recommendations/{job_id}/feedback` takes `{verdict, reason?}`. It upserts with
+    `ON CONFLICT`; `reason` is only allowed with not_relevant (schema + DB CHECK).
+  - `DELETE` → 204, or 404 `feedback_not_found`.
+- **Effect:** `not_relevant` jobs are filtered out of `/me/recommendations` unless
+  `include_dismissed=true`. The page reports `dismissed`. Items and details carry `saved` and
+  `feedback`.
+  - Feedback **never changes scores** (tested), and the engine is untouched.
+  - The new fields are additive. The one existing test that pinned the exact key set was extended
+    with `saved`/`feedback`.
+- **Isolation:** every query filters by the token's `user_id`, so another user's bookmark or
+  feedback answers 404. Account deletion and guest purge remove both (FK CASCADE, tested).
+
+### 6.8 Frontend (Milestone 9)
+
+- **Dev setup:** `vite.config.ts` proxies `/api` → `http://127.0.0.1:8000`, so the browser sees one
+  origin.
+  - `VITE_API_BASE_URL` (in `frontend/.env`, see `.env.example`) targets another origin; that
+    origin must be in the backend's `CORS_ORIGINS` (default localhost/127.0.0.1:5173).
+  - CORS allows only listed origins, with no credentials (bearer header, no cookies). Tested.
+- **API layer:** `src/api/client.ts` handles the base URL, `Authorization` header, JSON/multipart
+  bodies and `ApiError {status, code, fieldErrors}` (422 detail lists become field messages).
+  - Upload progress uses XHR; downloads go through a blob with a fixed filename.
+  - Network failure → `network_error`.
+  - `endpoints.ts` has one function per route; `types.ts` mirrors the Pydantic schemas (update
+    both when an API changes).
+- **Auth:**
+  - `AuthContext` stores `{token, expiresAt, user}` in `localStorage` and re-validates via `/me`
+    on load.
+  - It signs out on any authenticated 401 and on a timer at token expiry, then shows a notice on
+    the login page.
+  - `RequireAuth` guards `/app/*` and returns the user to the requested page after login.
+  - Guests are ordinary sessions with a banner.
+  - Registering while a guest starts a new, empty account (no merge).
+- **Data loading:** `useAsync(load, deps)` tags each result with its request key, so stale
+  responses are ignored and `loading` is derived (it satisfies the React Compiler lint rules).
+- **Honesty rules in the UI:**
+  - Sample listings always show a "Sample listing" badge and the `listing_notice` / page `notice`.
+  - Score disclaimers are shown on match and career pages.
+  - Unknown components are labelled "unknown"; an unrated career shows "–", not 0.
+  - Resume contact details are shown "for review only".
+  - Example personas on the profile page are saved to the user's own profile through the normal
+    API and labelled as examples.
+- **Resume review:**
+  - Each field shows *current → new* with a checkbox. Draft (medium/high-confidence) values are
+    pre-ticked; low-confidence ones are not.
+  - Skills need an explicit level, and ones already in the profile are disabled.
+  - Only ticked values are sent to `POST /me/resume/apply`.
+- **Verification:**
+  - Vitest tests cover the client, session storage, auth flows, the recommendation
+    dismiss/save flows, the score breakdown, career cards, and resume review/apply payloads.
+  - Live checks: a scripted API run of all 12 required flows through the Vite proxy (32 checks)
+    and a headless Microsoft Edge run of the main UI flows (21 checks, no console errors or 5xx).
+    Both scripts were one-off and live outside the repo.
+- **ESLint:** `eslint-plugin-react-refresh` was removed because its warnings only concern HMR
+  for files that export helpers next to components.
 
 ---
 
@@ -745,14 +881,38 @@ Each milestone ends with tests passing, docs updated, a short report, and a **st
 - Verified live: upload, download, a 7 MB request refused by the middleware, apply,
   recommendations, and account deletion (the stored file was removed).
 
-### Milestone 8: Career path recommendations
-- Role graph tables + seed data; path ranking with skill-gap explanations.
-- **Done when:** recommendations are tested for each career stage.
+### Milestone 8: Career path recommendations ✅ (2026-12-02)
+- `backend/data/career_roles.json` (15 roles), `career_paths/` (catalog, pure engine `career-v1`,
+  schemas, service, router). No migration: roles are file-backed reference data (§6.6).
+- Endpoints: public `GET /career-roles`, `GET /career-roles/{slug}`; `GET /me/career-recommendations`,
+  `GET /me/career-recommendations/{slug}`. `skills.service.names_by_slug` added.
+- Tests (61 new):
+  - Catalogue: required roles, skill slugs exist, references, alias collisions, learning plans
+    cover core skills, invalid catalogues rejected.
+  - Engine: one persona per stage, unknown ≠ 0 and unrated, monotonic skills, partial credit, gap
+    order, potential, plan completion, alias/abbreviation matching, determinism, weights, wording
+    ban, purity, immutability.
+  - API: public catalogue, filters, pagination, 404/422, auth, profile required, personas,
+    stepping stone, list/detail consistency, minimal guest profile, freshness after edits,
+    per-user results.
+  - Writing the catalogue tests found 4 learning plans that missed a core skill; those plans were
+    fixed.
 
-### Milestone 9: Frontend demonstration
-- Vite + React + TS + Tailwind in `frontend/`. Pages: landing + "try as guest", register/login,
-  profile editor, resume upload with review, recommendations with score breakdown, career paths.
-- **Done when:** the full demo flow works against the local API, and the build and type-check pass.
+### Milestone 9: Frontend + saved jobs + feedback ✅ (2026-12-02)
+- Backend support:
+  - `saved_jobs` module, `recommendation_feedback`, migration `a7b5bbfd0b3b`.
+  - `include_dismissed`/`dismissed` and `saved`/`feedback` on recommendations.
+  - `CORS_ORIGINS` setting and middleware; `jobs.service.get_jobs_by_ids`.
+- Backend tests (19 new): save/list/unsave, idempotency, inactive/unknown jobs, limit,
+  unpublished stays listed, privacy across users and guests, DB unique constraint, feedback
+  hide/unhide/change/validation, scores unchanged, account deletion cascades, CORS allow/deny.
+- Frontend (`frontend/`, §6.8):
+  - All screens: landing, auth, dashboard, profile, job matches + detail, career paths + detail,
+    browse jobs + detail, saved jobs, resume, account. 27 Vitest tests.
+  - ESLint, `tsc` and production build all clean (JS bundle 114 kB gzipped).
+- Verified live (dev DB, real semantic model): 32/32 scripted API flow checks through the proxy,
+  including file removal on account deletion. 21/21 headless-Edge UI checks, with screenshots
+  reviewed for layout on desktop and mobile.
 
 ### Milestone 10: Polish and portfolio readiness
 - README with architecture diagram, screenshots, design decisions; API examples.

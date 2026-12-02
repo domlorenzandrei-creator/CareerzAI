@@ -191,6 +191,11 @@ def get_job(db: Session, job_id: uuid.UUID, *, include_inactive: bool = False) -
     return job
 
 
+def get_jobs_by_ids(db: Session, job_ids: list[uuid.UUID]) -> dict[uuid.UUID, Job]:
+    """Active and inactive jobs by id (e.g. for a user's saved jobs, which may be unpublished)."""
+    return {job.id: job for job in repository.get_many(db, job_ids)}
+
+
 # --- admin writes ----------------------------------------------------------------------------
 
 

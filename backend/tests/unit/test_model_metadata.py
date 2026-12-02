@@ -23,6 +23,8 @@ def test_expected_tables_registered() -> None:
         "job_embeddings",
         "profile_embeddings",
         "resumes",
+        "saved_jobs",
+        "recommendation_feedback",
     }
 
 

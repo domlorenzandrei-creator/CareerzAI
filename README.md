@@ -5,13 +5,19 @@ rules + weighted scoring + semantic similarity) with explainable scores, career 
 and resume extraction. Built with FastAPI, PostgreSQL 16 + pgvector, and SQLAlchemy 2. It runs
 fully offline, with no paid APIs.
 
-> **Status:** Milestone 7 (resume upload and extraction) complete. See [CLAUDE.md](CLAUDE.md)
-> for the architecture, the schema (§6.0), security decisions (§6.5), and the milestone plan.
+> **Status:** Milestones 8 (career path recommendations) and 9 (React frontend) complete. See
+> [CLAUDE.md](CLAUDE.md) for the architecture, the schema (§6.0), security decisions (§6.5), and
+> the milestone plan.
+
+**What you can do in the app:** try it as a guest with one click, build a profile (or start from
+a resume), get ranked job matches with a full score breakdown, discover career paths with a
+learning plan, save jobs, tell the app which matches aren't relevant, and delete everything.
 
 ## Prerequisites
 
 - Docker Desktop
 - Python 3.13+ (developed and verified on 3.15)
+- Node.js 20+ and npm (developed on Node 26 / npm 11), for the frontend
 
 ## Setup (Windows PowerShell)
 
@@ -36,11 +42,25 @@ python -m app.scripts.seed_jobs      # skill vocabulary + 62 sample jobs (+ thei
 # The language model is used offline. If it isn't cached on this machine yet, download it once:
 #   $env:EMBEDDING_ALLOW_DOWNLOAD="true"; python -m app.scripts.embed_jobs
 
-# 5. Run the API
+# 5. Run the API (terminal 1)
 uvicorn app.main:app --reload --app-dir backend
+
+# 6. Run the frontend (terminal 2)
+cd frontend
+npm install
+npm run dev                          # http://localhost:5173
 ```
 
-Open <http://localhost:8000/docs> for interactive API docs.
+- **App:** <http://localhost:5173>. The Vite dev server proxies `/api` to the API on port 8000, so
+  the browser sees one origin and no CORS setup is needed. Click **Try the demo** for a guest
+  session.
+- **API docs:** <http://localhost:8000/docs>.
+- **Port 5173 refused (`EACCES`) on Windows?** Hyper-V/Docker can reserve port ranges
+  (`netsh interface ipv4 show excludedportrange protocol=tcp`). Use another port:
+  `npm run dev -- --port 5700`. The proxy still works; CORS only matters if you also set
+  `VITE_API_BASE_URL` (then add the new origin to `CORS_ORIGINS` in `.env`).
+- **Production build:** `npm run build` writes static files to `frontend/dist/`
+  (`npm run preview` serves them with the same `/api` proxy).
 
 | Endpoint | Purpose |
 |---|---|
@@ -65,8 +85,17 @@ Open <http://localhost:8000/docs> for interactive API docs.
 | `POST /api/v1/me/resume/apply` | Apply the values I approved to my profile 🔒 |
 | `DELETE /api/v1/me/resume` | Delete my resume (file and extracted data) 🔒 |
 | `DELETE /api/v1/me` | Delete my account and **all** my data, including the resume file 🔒 |
-| `GET /api/v1/me/recommendations` | Jobs ranked for my profile (`limit`, `offset`, `include_ineligible`, `min_score`, `category`, `work_mode`) 🔒 |
+| `GET /api/v1/me/recommendations` | Jobs ranked for my profile (`limit`, `offset`, `include_ineligible`, `include_dismissed`, `min_score`, `category`, `work_mode`); each item has `saved` and `feedback` 🔒 |
 | `GET /api/v1/me/recommendations/{job_id}` | Full score breakdown, gaps and suggestions for one job 🔒 |
+| `PUT /api/v1/me/recommendations/{job_id}/feedback` | `{"verdict": "relevant" or "not_relevant", "reason"?}`; `not_relevant` hides the job from my list 🔒 |
+| `DELETE /api/v1/me/recommendations/{job_id}/feedback` | Remove my feedback (un-hides the job) 🔒 |
+| `GET /api/v1/me/saved-jobs` | My saved jobs, newest first (`limit`, `offset`) 🔒 |
+| `PUT /api/v1/me/saved-jobs/{job_id}` | Save a job (201 new, 200 if already saved) 🔒 |
+| `DELETE /api/v1/me/saved-jobs/{job_id}` | Un-save a job 🔒 |
+| `GET /api/v1/career-roles` | Browse the career catalogue (`q`, `category`, `limit`, `offset`; public) |
+| `GET /api/v1/career-roles/{slug}` | A career: responsibilities, skills, ways in, learning steps, certifications (public) |
+| `GET /api/v1/me/career-recommendations` | Careers ranked by fit for my profile (`category`, `limit`, `offset`) 🔒 |
+| `GET /api/v1/me/career-recommendations/{slug}` | Fit breakdown, strengths, skill gaps, learning plan and next steps for one career 🔒 |
 | `GET /api/v1/jobs` | Browse/search active listings (public; see filters below) |
 | `GET /api/v1/jobs/{id}` | Listing details (public) |
 | `GET /api/v1/admin/jobs` | All listings incl. unpublished, same filters + `is_active` 🛡️ |
@@ -117,6 +146,81 @@ Strong match: 84/100 compatibility with this listing. A stretch: Missing 1 of 4 
 Potential: 93/100 (after learning PostgreSQL and the nice-to-have skills). Rules-only score: 81.5.
 Suggestions: Learn PostgreSQL: required for this role. · Add a desired salary …
 ```
+
+### Career path recommendations
+
+`GET /me/career-recommendations` compares your profile with **15 curated careers**: backend,
+Python, API, frontend and full-stack development, data analysis, data engineering, data science,
+ML engineering, AI application development, cybersecurity, cloud, DevOps, IT support and systems
+administration. The catalogue lives in [`backend/data/career_roles.json`](backend/data/career_roles.json),
+separate from the algorithm. Each role lists core skills with the level typically expected for a
+first job, supporting and transferable skills, related roles, realistic ways in, learning steps,
+certifications and topics.
+
+The **career-fit score (0–100)** is a transparent, rule-based weighted average. It uses no LLM
+and no trained model:
+
+| Component | What it measures | student | fresh grad | shifter | experienced |
+|---|---|---|---|---|---|
+| Core skills | each core skill: at the expected level = 1, below = your level ÷ expected, missing = 0 | .40 | .40 | .35 | .35 |
+| Supporting skills | share of the role's supporting skills you have | .10 | .10 | .10 | .15 |
+| Your direction | your target roles: this career 1.0, a common route into it 0.6, a related career 0.5 | .25 | .25 | .25 | .15 |
+| Field of study | typical for the career 1.0, otherwise 0.4 (never a blocker) | .25 | .20 | .05 | .05 |
+| Related experience | current title is this career 1.0, a related one 0.7 | 0 | .05 | .05 | .25 |
+| Transferable skills | e.g. customer service → IT support (3 of them = full credit) | 0 | 0 | .20 | .05 |
+
+- **Missing information is unknown, never zero:** the component is left out and its weight is
+  shared among the others. With no usable data at all, the career is shown as *not enough data*.
+- **Potential** is the score with your core skill gaps closed.
+- **Readiness** is *ready now* (at least 75 % of core skills at entry level), *building* (at least
+  40 %) or *early stage*.
+- **Realistic first steps:** careers that are rarely an entry point (e.g. ML engineer, DevOps)
+  list *stepping stones*. If one of them fits you better, it is suggested as a first move.
+- **Every result includes** strengths, skill gaps (foundation skills first), a learning plan
+  showing the steps you've already covered, and next steps.
+- It is a planning aid, **not** a hiring prediction.
+
+### Saved jobs and feedback
+
+- **Saved jobs:** bookmark any active listing. It stays in your list, marked *no longer listed*, if
+  an admin later unpublishes it.
+- **Feedback:** mark a recommended job *relevant* or *not relevant*, with an optional reason.
+  - *Not relevant* hides the job from your matches (`include_dismissed=true` shows it again).
+  - Feedback is stored for you only and **never changes any score**; nothing is retrained.
+- Both are private to you and deleted with your account.
+
+### Frontend
+
+React 19 + TypeScript (strict) + Vite + Tailwind CSS 4, in [`frontend/`](frontend). It has a dark
+"modern tech" design with responsive layouts. Dependencies are deliberately few: React Router for
+routing, and no UI kit or data-fetching library.
+
+| Screen | Route | Highlights |
+|---|---|---|
+| Landing | `/` | Value proposition, one-click guest demo, sign-up |
+| Sign in / register | `/login`, `/register` | Inline validation, clear API errors, guest option |
+| Dashboard | `/app` | Stats, top matches, top careers, profile strength |
+| Profile | `/app/profile` | Create (blank or from an example persona) and edit; skills autocomplete with levels; completeness checklist |
+| Job matches | `/app/recommendations[/:jobId]` | Eligibility, compatibility/potential, strengths, gaps, save, relevant / not relevant, full breakdown |
+| Career paths | `/app/careers[/:slug]` | Fit, readiness, learning plan, stepping stones, career details |
+| Browse jobs | `/app/jobs[/:jobId]` | Full-text search and filters kept in the URL, pagination |
+| Saved jobs | `/app/saved` | Bookmarks, availability |
+| Resume | `/app/resume` | Upload with progress, review (current → new values), selective apply, download, delete |
+| Account | `/app/account` | Sign out, delete account and all data |
+
+- **API access** goes through one client, [`src/api/client.ts`](frontend/src/api/client.ts), which
+  handles the base URL, bearer token and error decoding.
+  - Typed endpoint functions are in `src/api/endpoints.ts`.
+  - Types mirroring the OpenAPI schemas are in `src/api/types.ts`.
+  - Components never call `fetch`.
+- **Sessions:** the access token is kept in `localStorage`, so a reload keeps you signed in.
+  - Any 401, or the token's expiry time, signs you out with a notice.
+  - Trade-off: scripts on the same origin could read the token. That's acceptable here because
+    the app renders no untrusted HTML and tokens are short-lived.
+- **Everything shown is real API data.**
+  - The example personas on the profile page are saved to *your* profile through the normal API,
+    and are fully editable.
+  - Sample job listings are always labelled as synthetic.
 
 ### Semantic matching
 
@@ -270,7 +374,7 @@ their data) are removed with `python -m app.scripts.purge_guests`.
 
 ## Database schema
 
-Ten tables, all with UUID primary keys and `created_at`/`updated_at` timestamps:
+Twelve tables, all with UUID primary keys and `created_at`/`updated_at` timestamps:
 
 - `users`: registered accounts or temporary guests (the database enforces one or the other)
 - `candidate_profiles` and `profile_skills`: a user's career profile and skills (user-owned, deleted with the user)
@@ -280,6 +384,11 @@ Ten tables, all with UUID primary keys and `created_at`/`updated_at` timestamps:
   jobs) with a content fingerprint; never exposed through the API
 - `resumes`: one per user, with file metadata, extraction status and the suggestions. The file
   itself lives in private storage; extracted raw text isn't stored.
+- `saved_jobs` and `recommendation_feedback`: a user's bookmarks and match verdicts (user-owned,
+  one row per user and job, deleted with the user or the job)
+
+Career roles are not a table. They are versioned reference data in `backend/data/career_roles.json`,
+validated when loaded.
 
 Migrations live in `backend/alembic/versions/`. After changing a model:
 
@@ -297,7 +406,31 @@ pytest backend -m "not integration"  # unit tests only, no database needed
 pytest backend --cov=app             # with coverage
 $env:CAREERMATCH_REAL_MODEL="1"; pytest backend -k real_model -s   # opt-in: real cached model
 ruff check backend; ruff format backend
+
+cd frontend
+npm test                             # Vitest + Testing Library (API mocked at the fetch boundary)
+npm run lint                         # ESLint (typescript-eslint, react-hooks)
+npm run build                        # type-check + production build
 ```
 
 Integration tests use a separate `careermatch_test` database on the same Docker server. It is
 created and migrated automatically; your development data is never touched.
+
+## Known limitations
+
+- **Sample data:** the job catalogue is synthetic, so matching is shown on demo listings only. The
+  career catalogue is hand-curated (15 roles) and reflects common paths, not labour-market
+  statistics.
+- **Rules, not learning:** career fit and job scores come from transparent rules and a fixed local
+  embedding model. Feedback hides matches but doesn't change scoring.
+- **Career fit doesn't use semantic similarity** (only job matching does). Related wording in your
+  summary doesn't count toward a career unless it appears in your skills, target roles or titles.
+- **Sessions:**
+  - There are no refresh tokens: registered sessions end after 60 minutes.
+  - Guest data isn't carried over when a guest registers.
+- **Other gaps:** English only, no OCR for scanned resumes, and no rate limiting yet (see the M10
+  backlog).
+- **No browser end-to-end tests in the repo:**
+  - The main flows were checked by a one-off script driving a real browser against the running
+    stack. That script isn't part of the repository.
+  - API and component behaviour are covered by the backend and frontend test suites.
