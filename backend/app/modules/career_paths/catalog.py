@@ -28,6 +28,8 @@ class _Strict(BaseModel):
 class CoreSkillEntry(_Strict):
     skill: Slug
     level: int = Field(ge=1, le=5)
+    # Skills that satisfy the same requirement (e.g. Java or Go instead of Python).
+    alternatives: list[Slug] = Field(default_factory=list, max_length=10)
 
 
 class LearningStepEntry(_Strict):
@@ -59,11 +61,12 @@ class CareerRoleEntry(_Strict):
     @model_validator(mode="after")
     def _consistent(self) -> "CareerRoleEntry":
         core = [c.skill for c in self.core_skills]
-        if len(core) != len(set(core)) or len(self.recommended_skills) != len(
+        options = [s for c in self.core_skills for s in (c.skill, *c.alternatives)]
+        if len(options) != len(set(options)) or len(self.recommended_skills) != len(
             set(self.recommended_skills)
         ):
             raise ValueError(f"{self.slug}: duplicate skill")
-        if set(core) & set(self.recommended_skills):
+        if set(options) & set(self.recommended_skills):
             raise ValueError(f"{self.slug}: a skill is both core and recommended")
         if not set(self.entry_skills) <= set(core):
             raise ValueError(f"{self.slug}: entry_skills must be core skills")
@@ -72,7 +75,7 @@ class CareerRoleEntry(_Strict):
         return self
 
     def all_skill_slugs(self) -> set[str]:
-        slugs = {c.skill for c in self.core_skills}
+        slugs = {s for c in self.core_skills for s in (c.skill, *c.alternatives)}
         slugs |= {*self.recommended_skills, *self.transferable_skills}
         slugs |= {s for step in self.learning_steps for s in step.skills}
         return slugs
@@ -83,7 +86,9 @@ class CareerRoleEntry(_Strict):
             name=self.name,
             category=self.category.value,
             aliases=tuple(self.aliases),
-            core_skills=tuple(RoleSkill(c.skill, c.level) for c in self.core_skills),
+            core_skills=tuple(
+                RoleSkill(c.skill, c.level, tuple(c.alternatives)) for c in self.core_skills
+            ),
             recommended_skills=tuple(self.recommended_skills),
             entry_skills=tuple(self.entry_skills),
             transferable_skills=tuple(self.transferable_skills),

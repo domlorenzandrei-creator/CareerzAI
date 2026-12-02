@@ -64,7 +64,9 @@ def test_list_roles_is_public_sorted_and_paginated(client: TestClient, vocabular
     names = [i["name"] for i in body["items"]]
     assert names == sorted(names)
     backend = next(i for i in body["items"] if i["slug"] == "backend-developer")
-    assert {"slug": "python", "name": "Python", "level": 3} in backend["core_skills"]
+    python = next(c for c in backend["core_skills"] if c["slug"] == "python")
+    assert (python["name"], python["level"]) == ("Python", 3)
+    assert {"slug": "java", "name": "Java"} in python["alternatives"]  # any backend language
 
     page = client.get(ROLES, params={"limit": 5, "offset": 5}).json()
     assert [i["name"] for i in page["items"]] == names[5:10]

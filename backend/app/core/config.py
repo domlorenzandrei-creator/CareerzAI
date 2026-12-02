@@ -57,6 +57,12 @@ class Settings(BaseSettings):
     # Hard cap on any request body (multipart overhead included); checked before parsing.
     max_request_bytes: int = Field(default=6 * 1024 * 1024, gt=0)
 
+    # --- Abuse protection (per client IP, in-memory; see app/core/rate_limit.py) ---
+    rate_limit_enabled: bool = True
+    rate_limit_login_per_minute: int = Field(default=10, gt=0)
+    rate_limit_register_per_hour: int = Field(default=20, gt=0)
+    rate_limit_guest_per_hour: int = Field(default=30, gt=0)
+
     # --- Frontend (Milestone 9) ---
     # Browser origins allowed to call the API (JSON list in .env). Empty list = no CORS headers.
     # The Vite dev server proxies /api, so CORS is only needed when the frontend calls the API

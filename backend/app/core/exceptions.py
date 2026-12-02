@@ -79,6 +79,20 @@ class UnprocessableError(AppError):
     default_detail = "Request could not be processed"
 
 
+class TooManyRequestsError(AppError):
+    status_code = status.HTTP_429_TOO_MANY_REQUESTS
+    code = "rate_limited"
+    default_detail = "Too many attempts. Please wait a moment and try again."
+
+    def __init__(self, detail: str | None = None, *, retry_after: int = 60) -> None:
+        super().__init__(detail)
+        self.retry_after = retry_after
+
+    @property
+    def headers(self) -> dict[str, str]:
+        return {"Retry-After": str(self.retry_after)}
+
+
 async def app_error_handler(_: Request, exc: AppError) -> JSONResponse:
     return JSONResponse(
         status_code=exc.status_code,
@@ -103,6 +117,22 @@ async def validation_error_handler(_: Request, exc: RequestValidationError) -> J
     )
 
 
+async def unhandled_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Last resort: a JSON 500 in the API's usual shape, with no internal details.
+
+    The traceback goes to the server log (exception type and path only in the message; never
+    request bodies, which may hold passwords or resume data).
+    """
+    logger.error(
+        "Unhandled %s on %s %s", type(exc).__name__, request.method, request.url.path, exc_info=exc
+    )
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": "Something went wrong on our side.", "code": "internal_error"},
+    )
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(AppError, app_error_handler)  # type: ignore[arg-type]
+    app.add_exception_handler(Exception, unhandled_error_handler)
     app.add_exception_handler(RequestValidationError, validation_error_handler)  # type: ignore[arg-type]

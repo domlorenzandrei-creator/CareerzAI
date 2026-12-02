@@ -12,6 +12,7 @@ from app.modules.career_paths.engine import (
     CareerEvaluation,
     Component,
 )
+from app.modules.career_paths.semantic import CareerSemanticResult
 from app.shared.enums import JobCategory
 
 SUMMARY_STRENGTHS = 3
@@ -40,6 +41,9 @@ class SkillRef(BaseModel):
 
 class CoreSkillRead(SkillRef):
     level: int = Field(description="Proficiency (1–5) typically expected for a first job")
+    alternatives: list[SkillRef] = Field(
+        default_factory=list, description="Any one of these satisfies the requirement too"
+    )
 
 
 class RoleRef(BaseModel):
@@ -74,7 +78,12 @@ class CareerRoleSummary(BaseModel):
             "summary": role.summary,
             "entry_friendly": role.entry_friendly,
             "core_skills": [
-                CoreSkillRead(slug=c.skill, name=names.get(c.skill, c.skill), level=c.level)
+                CoreSkillRead(
+                    slug=c.skill,
+                    name=names.get(c.skill, c.skill),
+                    level=c.level,
+                    alternatives=[_ref(a, names) for a in c.alternatives],
+                )
                 for c in role.core_skills
             ],
         }
@@ -148,6 +157,21 @@ class CareerSkillGapRead(BaseModel):
     kind: Literal["missing", "below_level"]
     your_level: int | None
     expected_level: int | None
+    alternatives: list[SkillRef] = Field(
+        default_factory=list, description="Learning any one of these closes the gap too"
+    )
+
+
+class CareerSemanticRead(BaseModel):
+    """Whether semantic similarity took part in career fit. Never contains vectors or text."""
+
+    status: Literal["available", "warming_up", "unavailable", "disabled", "no_profile_text"]
+    model: str | None
+    detail: str
+
+    @classmethod
+    def from_result(cls, result: CareerSemanticResult) -> "CareerSemanticRead":
+        return cls(status=result.status, model=result.model, detail=result.detail)
 
 
 class CareerComponentRead(BaseModel):
@@ -231,6 +255,7 @@ class _CareerFitFields(BaseModel):
                     kind=g.kind,
                     your_level=g.your_level,
                     expected_level=g.expected_level,
+                    alternatives=[_ref(a, names) for a in g.alternatives],
                 )
                 for g in ev.skill_gaps[:max_gaps]
             ],
@@ -261,15 +286,21 @@ class CareerRecommendationDetail(_CareerFitFields):
     components: list[CareerComponentRead]
     learning_plan: list[PlanStepRead]
     next_steps: list[str]
+    semantic: CareerSemanticRead
     scoring_version: str = CAREER_SCORING_VERSION
     disclaimer: str = DISCLAIMER
 
     @classmethod
     def build(
-        cls, role: CareerRoleRead, ev: CareerEvaluation, names: Mapping[str, str]
+        cls,
+        role: CareerRoleRead,
+        ev: CareerEvaluation,
+        names: Mapping[str, str],
+        semantic: CareerSemanticRead,
     ) -> "CareerRecommendationDetail":
         return cls(
             role=role,
+            semantic=semantic,
             **cls._fields(ev, names, max_strengths=None, max_gaps=None),
             data_completeness=round(ev.data_completeness, 3),
             components=[CareerComponentRead.from_engine(c) for c in ev.components],
@@ -296,5 +327,6 @@ class CareerRecommendationPage(BaseModel):
     data_completeness: float = Field(
         description="0–1 share of the scoring weight your profile could fill"
     )
+    semantic: CareerSemanticRead
     scoring_version: str = CAREER_SCORING_VERSION
     disclaimer: str = DISCLAIMER

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-02",
-  "notes": "Curated career-role reference data for CareerMatch. Skill entries use slugs from skills.json. 'level' is the proficiency (1-5) typically expected for a first job in the role. Hand-written for this project; not derived from any trained model or labour-market dataset.",
+  "version": "2026-12-03",
+  "notes": "Curated career-role reference data for CareerMatch. Skill entries use slugs from skills.json. 'level' is the proficiency (1-5) typically expected for a first job in the role; 'alternatives' are skills that satisfy the same requirement (any one of them counts). Hand-written for this project; not derived from any trained model or labour-market dataset.",
   "roles": [
     {
       "slug": "backend-developer",
@@ -15,13 +15,13 @@
         "Monitor, debug and improve services running in production"
       ],
       "core_skills": [
-        {"skill": "python", "level": 3},
+        {"skill": "python", "level": 3, "alternatives": ["java", "csharp", "go", "nodejs", "php", "ruby", "kotlin"]},
         {"skill": "sql", "level": 3},
         {"skill": "rest-api", "level": 3},
         {"skill": "git", "level": 2},
-        {"skill": "postgresql", "level": 2}
+        {"skill": "postgresql", "level": 2, "alternatives": ["mysql"]}
       ],
-      "recommended_skills": ["fastapi", "django", "docker", "testing", "redis", "linux", "sqlalchemy", "ci-cd"],
+      "recommended_skills": ["fastapi", "django", "spring-boot", "express", "docker", "testing", "redis", "linux", "ci-cd"],
       "entry_skills": ["python", "sql", "git", "rest-api"],
       "transferable_skills": ["problem-solving", "technical-writing", "teamwork"],
       "field_keywords": ["computer science", "software", "information technology", "computer engineering", "information systems"],
@@ -30,7 +30,7 @@
       "stepping_stones": [],
       "entry_pathways": ["Backend or software engineering internship", "Junior Backend Developer", "QA or support engineer moving into development"],
       "learning_steps": [
-        {"title": "Learn one backend language well", "skills": ["python", "git"], "detail": "Write small command-line programs, then larger projects tracked in Git."},
+        {"title": "Learn one backend language well", "skills": ["python", "git"], "detail": "Python, Java, C#, Go, Node.js or similar: write small programs, then larger projects tracked in Git."},
         {"title": "Understand databases and SQL", "skills": ["sql", "postgresql"], "detail": "Design tables, write joins and aggregations, and learn indexes and transactions."},
         {"title": "Build a REST API", "skills": ["rest-api", "fastapi"], "detail": "Create a CRUD API with validation, authentication and error handling."},
         {"title": "Test and containerise it", "skills": ["testing", "docker"], "detail": "Add automated tests and run the API and its database with Docker."},
@@ -89,11 +89,11 @@
       ],
       "core_skills": [
         {"skill": "rest-api", "level": 3},
-        {"skill": "python", "level": 2},
+        {"skill": "python", "level": 2, "alternatives": ["java", "csharp", "go", "nodejs", "php", "ruby", "kotlin"]},
         {"skill": "sql", "level": 2},
         {"skill": "git", "level": 2}
       ],
-      "recommended_skills": ["graphql", "fastapi", "nodejs", "express", "microservices", "testing", "docker", "technical-writing"],
+      "recommended_skills": ["graphql", "fastapi", "express", "microservices", "testing", "docker", "technical-writing"],
       "entry_skills": ["rest-api", "python", "git"],
       "transferable_skills": ["technical-writing", "communication", "problem-solving"],
       "field_keywords": ["computer science", "software", "information technology", "information systems"],
@@ -127,10 +127,10 @@
         {"skill": "html", "level": 3},
         {"skill": "css", "level": 3},
         {"skill": "javascript", "level": 3},
-        {"skill": "react", "level": 2},
+        {"skill": "react", "level": 2, "alternatives": ["vue", "angular"]},
         {"skill": "git", "level": 2}
       ],
-      "recommended_skills": ["typescript", "tailwind", "nextjs", "testing", "figma", "ui-ux-design", "rest-api", "vue"],
+      "recommended_skills": ["typescript", "tailwind", "nextjs", "testing", "figma", "ui-ux-design", "rest-api"],
       "entry_skills": ["html", "css", "javascript", "git"],
       "transferable_skills": ["ui-ux-design", "figma", "communication"],
       "field_keywords": ["computer science", "information technology", "multimedia", "design", "software"],
@@ -162,7 +162,7 @@
       ],
       "core_skills": [
         {"skill": "javascript", "level": 3},
-        {"skill": "react", "level": 2},
+        {"skill": "react", "level": 2, "alternatives": ["vue", "angular"]},
         {"skill": "sql", "level": 2},
         {"skill": "rest-api", "level": 2},
         {"skill": "html", "level": 2},
@@ -203,10 +203,10 @@
         {"skill": "sql", "level": 3},
         {"skill": "excel", "level": 3},
         {"skill": "data-analysis", "level": 3},
-        {"skill": "data-visualization", "level": 2},
+        {"skill": "data-visualization", "level": 2, "alternatives": ["power-bi", "tableau"]},
         {"skill": "statistics", "level": 2}
       ],
-      "recommended_skills": ["python", "pandas", "power-bi", "tableau", "communication", "r"],
+      "recommended_skills": ["python", "pandas", "communication", "r"],
       "entry_skills": ["excel", "sql", "data-analysis"],
       "transferable_skills": ["excel", "communication", "problem-solving", "sales", "digital-marketing", "project-management"],
       "field_keywords": ["statistics", "mathematics", "economics", "business", "accountancy", "finance", "information systems", "computer science", "data"],
@@ -239,7 +239,7 @@
       "core_skills": [
         {"skill": "sql", "level": 3},
         {"skill": "python", "level": 3},
-        {"skill": "postgresql", "level": 2},
+        {"skill": "postgresql", "level": 2, "alternatives": ["mysql"]},
         {"skill": "git", "level": 2},
         {"skill": "linux", "level": 2}
       ],
@@ -347,13 +347,13 @@
         "Design APIs and user flows around AI features"
       ],
       "core_skills": [
-        {"skill": "python", "level": 3},
+        {"skill": "python", "level": 3, "alternatives": ["typescript", "javascript"]},
         {"skill": "rest-api", "level": 3},
         {"skill": "nlp", "level": 2},
         {"skill": "git", "level": 2},
         {"skill": "machine-learning", "level": 2}
       ],
-      "recommended_skills": ["fastapi", "postgresql", "docker", "deep-learning", "javascript", "react", "testing", "cybersecurity"],
+      "recommended_skills": ["fastapi", "postgresql", "docker", "deep-learning", "react", "testing", "cybersecurity"],
       "entry_skills": ["python", "rest-api", "git"],
       "transferable_skills": ["technical-writing", "product-management", "problem-solving"],
       "field_keywords": ["computer science", "artificial intelligence", "software", "information technology", "data"],
@@ -421,11 +421,11 @@
       "core_skills": [
         {"skill": "linux", "level": 3},
         {"skill": "networking", "level": 2},
-        {"skill": "aws", "level": 2},
+        {"skill": "aws", "level": 2, "alternatives": ["azure", "gcp"]},
         {"skill": "bash", "level": 2},
         {"skill": "git", "level": 2}
       ],
-      "recommended_skills": ["azure", "gcp", "terraform", "docker", "kubernetes", "python", "ci-cd", "cybersecurity"],
+      "recommended_skills": ["terraform", "docker", "kubernetes", "python", "ci-cd", "cybersecurity"],
       "entry_skills": ["linux", "networking", "aws"],
       "transferable_skills": ["customer-service", "problem-solving", "technical-writing"],
       "field_keywords": ["computer science", "information technology", "computer engineering", "networking", "electronics"],

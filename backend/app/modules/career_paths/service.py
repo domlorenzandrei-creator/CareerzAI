@@ -8,7 +8,7 @@ import uuid
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import NotFoundError
-from app.modules.career_paths import engine
+from app.modules.career_paths import engine, semantic
 from app.modules.career_paths.catalog import CareerRoleEntry, get_catalog, get_role_facts
 from app.modules.career_paths.schemas import (
     CareerRecommendationDetail,
@@ -17,6 +17,7 @@ from app.modules.career_paths.schemas import (
     CareerRecommendationSummary,
     CareerRoleRead,
     CareerRoleSummary,
+    CareerSemanticRead,
     RoleFilters,
     RolePage,
 )
@@ -66,13 +67,15 @@ def get_role(db: Session, slug: str) -> CareerRoleRead:
 def _ranked(db: Session, user_id: uuid.UUID):
     candidate = profiles_service.get_candidate_facts(db, user_id)  # 404 if no profile
     names = skills_service.names_by_slug(db)
-    return engine.rank(candidate, get_role_facts(), names), names
+    sem = semantic.compute(db, user_id, names)
+    ranked = engine.rank(candidate, get_role_facts(), names, sem.similarities)
+    return ranked, names, CareerSemanticRead.from_result(sem)
 
 
 def recommend(
     db: Session, user_id: uuid.UUID, filters: CareerRecommendationFilters
 ) -> CareerRecommendationPage:
-    ranked, names = _ranked(db, user_id)
+    ranked, names, sem = _ranked(db, user_id)
     catalog = get_catalog()
     selected = [
         (role, ev)
@@ -93,6 +96,7 @@ def recommend(
         offset=filters.offset,
         evaluated=len(ranked),
         data_completeness=round(max((ev.data_completeness for _, ev in ranked), default=0), 3),
+        semantic=sem,
     )
 
 
@@ -101,8 +105,8 @@ def explain(db: Session, user_id: uuid.UUID, slug: str) -> CareerRecommendationD
     if role is None:
         raise _role_not_found()
     # The whole catalogue is ranked so a better-fitting stepping stone can be attached.
-    ranked, names = _ranked(db, user_id)
+    ranked, names, sem = _ranked(db, user_id)
     evaluation = next(ev for r, ev in ranked if r.slug == slug)
     return CareerRecommendationDetail.build(
-        CareerRoleRead.build(role, names, _role_names()), evaluation, names
+        CareerRoleRead.build(role, names, _role_names()), evaluation, names, sem
     )
