@@ -24,7 +24,7 @@ export function storedResumeFiles(): string[] {
 export async function startGuest(page: Page) {
   await page.goto("/");
   await page.getByRole("button", { name: /Try the demo/ }).click();
-  await expect(page.getByRole("heading", { name: "Welcome to the CareerMatch demo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome to the CareerzAI demo" })).toBeVisible();
 }
 
 export async function register(page: Page, email: string, password = PASSWORD) {

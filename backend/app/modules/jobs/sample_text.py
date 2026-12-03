@@ -10,7 +10,7 @@ from app.shared.enums import SeniorityLevel
 RESPONSIBILITIES_HEADING = "What you'll do:"
 
 SAMPLE_FOOTER = (
-    "This is a sample listing generated for the CareerMatch demo. It is not a real job opening."
+    "This is a sample listing generated for the CareerzAI demo. It is not a real job opening."
 )
 SENIORITY_TEXT = {
     SeniorityLevel.INTERN: "Internship for current students: you'll be paired with a mentor and "

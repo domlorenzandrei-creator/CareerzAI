@@ -23,7 +23,7 @@ class Settings(BaseSettings):
         extra="ignore",  # .env also holds docker-compose-only values (e.g. POSTGRES_PASSWORD)
     )
 
-    app_name: str = "CareerMatch API"
+    app_name: str = "CareerzAI API"
     environment: Literal["development", "test", "production"] = "development"
     api_v1_prefix: str = "/api/v1"
 

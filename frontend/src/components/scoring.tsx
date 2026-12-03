@@ -22,7 +22,7 @@ export function ScoreBreakdown({ components, total }: { components: ScoreCompone
   const sorted = [...components].sort((a, b) => b.contribution - a.contribution || a.label.localeCompare(b.label));
   return (
     <div>
-      <div className="hidden grid-cols-[1fr_6rem_4.5rem] gap-3 px-1 pb-2 text-[11px] tracking-wide text-slate-500 uppercase sm:grid">
+      <div className="hidden grid-cols-[1fr_6rem_4.5rem] gap-3 px-1 pb-2 text-[11px] tracking-wide text-zinc-500 uppercase sm:grid">
         <span>Component</span>
         <span className="text-right">Weight</span>
         <span className="text-right">Points</span>
@@ -33,7 +33,7 @@ export function ScoreBreakdown({ components, total }: { components: ScoreCompone
             <div className="grid grid-cols-[1fr_auto] items-center gap-3 sm:grid-cols-[1fr_6rem_4.5rem]">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-slate-100">{c.label}</span>
+                  <span className="text-sm font-medium text-zinc-100">{c.label}</span>
                   {c.status === "unknown" && <Badge>unknown</Badge>}
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
@@ -42,13 +42,13 @@ export function ScoreBreakdown({ components, total }: { components: ScoreCompone
                   )}
                 </div>
               </div>
-              <span className="hidden text-right font-mono text-xs text-slate-400 sm:block" title="Configured weight → after redistributing unknown components">
+              <span className="hidden text-right font-mono text-xs text-zinc-400 sm:block" title="Configured weight → after redistributing unknown components">
                 {(c.weight * 100).toFixed(0)}% → {(c.effective_weight * 100).toFixed(1)}%
               </span>
-              <span className="text-right font-mono text-sm text-slate-200">+{c.contribution.toFixed(1)}</span>
+              <span className="text-right font-mono text-sm text-zinc-200">+{c.contribution.toFixed(1)}</span>
             </div>
             {c.reasons.length > 0 && (
-              <ul className="mt-1.5 space-y-0.5 text-xs text-slate-400">
+              <ul className="mt-1.5 space-y-0.5 text-xs text-zinc-400">
                 {c.reasons.map((r) => <li key={r}>{r}</li>)}
               </ul>
             )}
@@ -56,10 +56,10 @@ export function ScoreBreakdown({ components, total }: { components: ScoreCompone
         ))}
       </ul>
       <div className="flex justify-between border-t border-white/10 px-1 pt-3 text-sm">
-        <span className="text-slate-400">Total</span>
+        <span className="text-zinc-400">Total</span>
         <span className="font-mono font-semibold text-white">{total.toFixed(1)} / 100</span>
       </div>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="mt-2 text-xs text-zinc-500">
         Unknown components (missing profile data) are left out, and their weight is shared among the rest; they
         never count as zero.
       </p>
@@ -140,7 +140,7 @@ export function FeedbackControls({
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-xs text-slate-500">Relevant to you?</span>
+      <span className="mr-1 text-xs text-zinc-500">Relevant to you?</span>
       <Button
         size="sm"
         variant={relevant ? "secondary" : "ghost"}

@@ -1,7 +1,7 @@
-# CareerMatch
+# CareerzAI
 
 **Explainable job and career matching: a FastAPI + PostgreSQL backend with a React frontend.**
-CareerMatch compares a candidate's skills, experience and goals with job listings and career
+CareerzAI compares a candidate's skills, experience and goals with job listings and career
 paths, and shows exactly *why* each one fits, what's missing, and how to close the gap. It runs
 fully offline: no paid APIs and no external LLM.
 

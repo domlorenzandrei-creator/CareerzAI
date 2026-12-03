@@ -9,10 +9,10 @@ import { Alert, Badge, Card, ErrorState, LinkButton, Loading, PageHeader, Progre
 import { useAsync } from "../hooks/useAsync";
 import { CATEGORIES, FIT_LEVELS, READINESS } from "../lib/format";
 
-const FIT_TONE: Record<FitLevel, "green" | "blue" | "violet" | "neutral"> = {
+const FIT_TONE: Record<FitLevel, "green" | "strong" | "neutral"> = {
   strong: "green",
-  good: "blue",
-  moderate: "violet",
+  good: "strong",
+  moderate: "neutral",
   low: "neutral",
   unrated: "neutral",
 };
@@ -28,7 +28,7 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
   const href = `/app/careers/${item.role.slug}`;
   const unrated = item.fit_level === "unrated";
   return (
-    <article className="card flex flex-col p-5 transition hover:border-violet-400/30">
+    <article className="card flex flex-col p-5 transition hover:border-ink-500">
       <div className="flex items-start gap-4">
         <ScoreRing score={unrated ? null : item.fit_score} label={unrated ? "Not enough data" : `Career fit ${Math.round(item.fit_score)} out of 100`} />
         <div className="min-w-0 flex-1">
@@ -36,15 +36,15 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
             <Badge tone={FIT_TONE[item.fit_level]}>{FIT_LEVELS[item.fit_level]}</Badge>
             {!unrated && <Badge title={READINESS[item.readiness].hint}>{READINESS[item.readiness].label}</Badge>}
           </div>
-          <h3 className="mt-2 text-base font-semibold text-white">
-            <Link to={href} className="hover:text-violet-300">{item.role.name}</Link>
-          </h3>
-          <p className="text-xs text-slate-500">{CATEGORIES[item.role.category]}</p>
+          <h2 className="mt-2 text-base font-semibold text-white">
+            <Link to={href} className="hover:text-zinc-50">{item.role.name}</Link>
+          </h2>
+          <p className="text-xs text-zinc-500">{CATEGORIES[item.role.category]}</p>
         </div>
       </div>
-      <p className="mt-3 text-sm text-slate-300">{item.summary}</p>
+      <p className="mt-3 text-sm text-zinc-300">{item.summary}</p>
       <div className="mt-3">
-        <div className="flex justify-between text-xs text-slate-400">
+        <div className="flex justify-between text-xs text-zinc-400">
           <span>Core skills at entry level</span>
           <span>{item.core_skills_met} / {item.core_skills_total}</span>
         </div>
@@ -58,16 +58,16 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
         </div>
       )}
       {item.skill_gaps.length > 0 && (
-        <p className="mt-2 text-xs text-slate-400">
+        <p className="mt-2 text-xs text-zinc-400">
           To learn: {gapList(item)}
         </p>
       )}
       {item.stepping_stone && (
-        <p className="mt-2 text-xs text-violet-300">
+        <p className="mt-2 text-xs text-zinc-300">
           Common first step: <Link className="underline underline-offset-2" to={`/app/careers/${item.stepping_stone.slug}`}>{item.stepping_stone.name}</Link> (fit {Math.round(item.stepping_stone.fit_score)})
         </p>
       )}
-      <div className="mt-auto flex items-center justify-between pt-4 text-xs text-slate-500">
+      <div className="mt-auto flex items-center justify-between pt-4 text-xs text-zinc-500">
         <span>Potential {Math.round(item.potential_score)}/100</span>
         <LinkButton to={href} size="sm" variant="secondary">Explore path</LinkButton>
       </div>
@@ -77,13 +77,13 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
 
 function RoleCard({ role }: { role: CareerRoleSummary }) {
   return (
-    <Link to={`/app/careers/${role.slug}`} className="card block p-5 transition hover:border-violet-400/30">
+    <Link to={`/app/careers/${role.slug}`} className="card block p-5 transition hover:border-ink-500">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold text-white">{role.name}</h3>
-        <Badge tone="blue">{CATEGORIES[role.category]}</Badge>
+        <h2 className="font-semibold text-white">{role.name}</h2>
+        <Badge tone="neutral">{CATEGORIES[role.category]}</Badge>
       </div>
-      <p className="mt-2 text-sm text-slate-400">{role.summary}</p>
-      <p className="mt-3 text-xs text-slate-500">Core: {role.core_skills.map((s) => s.name).join(", ")}</p>
+      <p className="mt-2 text-sm text-zinc-400">{role.summary}</p>
+      <p className="mt-3 text-xs text-zinc-500">Core: {role.core_skills.map((s) => s.name).join(", ")}</p>
     </Link>
   );
 }
@@ -108,7 +108,7 @@ export function CareersPage() {
       />
       {noProfile ? (
         <>
-          <Alert tone="blue" className="mb-5" title="Personal career fit needs a profile">
+          <Alert tone="info" className="mb-5" title="Personal career fit needs a profile">
             Browse the career catalogue below, or{" "}
             <Link to="/app/profile" className="underline underline-offset-2">create your profile</Link> to see your fit,
             strengths and skill gaps for each career.
@@ -128,7 +128,7 @@ export function CareersPage() {
                 type="button"
                 aria-pressed={category === value}
                 onClick={() => setCategory(value as JobCategory | "")}
-                className={`rounded-full border px-3 py-1 text-xs transition ${category === value ? "border-violet-400/60 bg-violet-500/15 text-white" : "border-white/10 text-slate-400 hover:text-slate-200"}`}
+                className={`rounded-full border px-3 py-1 text-xs transition ${category === value ? "border-zinc-400 bg-white/[0.05] text-white" : "border-white/10 text-zinc-400 hover:text-zinc-200"}`}
               >
                 {label}
               </button>
@@ -150,9 +150,9 @@ export function CareersPage() {
                 {recs.data?.items.map((item) => <CareerRecommendationCard key={item.role.slug} item={item} />)}
               </div>
               {recs.data && recs.data.items.length === 0 && (
-                <Card className="text-center text-sm text-slate-400"><RouteIcon className="mx-auto mb-2 h-6 w-6" />No careers in this field.</Card>
+                <Card className="text-center text-sm text-zinc-400"><RouteIcon className="mx-auto mb-2 h-6 w-6" />No careers in this field.</Card>
               )}
-              {recs.data && <p className="mt-6 text-xs text-slate-500">{recs.data.disclaimer}</p>}
+              {recs.data && <p className="mt-6 text-xs text-zinc-500">{recs.data.disclaimer}</p>}
             </>
           )}
         </>

@@ -25,9 +25,9 @@ function RoleInfo({ role }: { role: CareerRole }) {
     <div className="space-y-6">
       <Card>
         <h2 className="font-semibold text-white">What the work involves</h2>
-        <ul className="mt-3 space-y-1.5 text-sm text-slate-300">{role.responsibilities.map((r) => <li key={r}>• {r}</li>)}</ul>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">{role.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>
         {role.also_known_as.length > 0 && (
-          <p className="mt-4 text-xs text-slate-500">Also known as: {role.also_known_as.join(", ")}</p>
+          <p className="mt-4 text-xs text-zinc-500">Also known as: {role.also_known_as.join(", ")}</p>
         )}
       </Card>
       <div className="grid gap-6 md:grid-cols-2">
@@ -35,36 +35,36 @@ function RoleInfo({ role }: { role: CareerRole }) {
           <h2 className="font-semibold text-white">Core skills (typical entry level)</h2>
           <ul className="mt-3 space-y-1.5 text-sm">
             {role.core_skills.map((s) => (
-              <li key={s.slug} className="flex justify-between gap-3 text-slate-300">
+              <li key={s.slug} className="flex justify-between gap-3 text-zinc-300">
                 <span>
                   {s.name}
                   {s.alternatives.length > 0 && (
-                    <span className="text-xs text-slate-500"> or {s.alternatives.map((a) => a.name).join(", ")}</span>
+                    <span className="text-xs text-zinc-500"> or {s.alternatives.map((a) => a.name).join(", ")}</span>
                   )}
                 </span>
-                <span className="text-xs text-slate-500">{PROFICIENCY[s.level]}</span>
+                <span className="text-xs text-zinc-500">{PROFICIENCY[s.level]}</span>
               </li>
             ))}
           </ul>
           <h3 className="label mt-5">Supporting skills</h3>
-          <p className="text-sm text-slate-400">{role.recommended_skills.map((s) => s.name).join(", ")}</p>
+          <p className="text-sm text-zinc-400">{role.recommended_skills.map((s) => s.name).join(", ")}</p>
           {role.transferable_skills.length > 0 && (
             <>
               <h3 className="label mt-4">Transferable from other fields</h3>
-              <p className="text-sm text-slate-400">{role.transferable_skills.map((s) => s.name).join(", ")}</p>
+              <p className="text-sm text-zinc-400">{role.transferable_skills.map((s) => s.name).join(", ")}</p>
             </>
           )}
         </Card>
         <Card>
           <h2 className="font-semibold text-white">Ways in</h2>
-          <ul className="mt-3 space-y-1.5 text-sm text-slate-300">{role.entry_pathways.map((p) => <li key={p}>• {p}</li>)}</ul>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">{role.entry_pathways.map((p) => <li key={p}>{p}</li>)}</ul>
           {!role.entry_friendly && (
             <p className="mt-3 text-xs text-amber-200/90">Usually reached after experience in a related role.</p>
           )}
           {role.certifications.length > 0 && (
             <>
               <h3 className="label mt-5">Certifications to consider</h3>
-              <ul className="space-y-1 text-sm text-slate-400">{role.certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+              <ul className="space-y-1 text-sm text-zinc-400">{role.certifications.map((c) => <li key={c}>{c}</li>)}</ul>
             </>
           )}
           {role.learning_topics.length > 0 && (
@@ -79,7 +79,7 @@ function RoleInfo({ role }: { role: CareerRole }) {
         <h2 className="font-semibold text-white">Related careers</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {role.related_roles.map((r) => (
-            <Link key={r.slug} to={`/app/careers/${r.slug}`} className="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-slate-300 transition hover:border-violet-400/40 hover:text-white">
+            <Link key={r.slug} to={`/app/careers/${r.slug}`} className="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-zinc-300 transition hover:border-ink-500 hover:text-white">
               {r.name}
             </Link>
           ))}
@@ -117,23 +117,23 @@ export function CareerDetailPage() {
             <div className="flex gap-5">
               <div className="text-center">
                 <ScoreRing score={rec.fit_level === "unrated" ? null : rec.fit_score} size={88} />
-                <p className="mt-1 text-[11px] tracking-wide text-slate-500 uppercase">Career fit</p>
+                <p className="mt-1 text-[11px] tracking-wide text-zinc-500 uppercase">Career fit</p>
               </div>
               <div className="text-center">
                 <ScoreRing score={rec.potential_score} size={88} />
-                <p className="mt-1 text-[11px] tracking-wide text-slate-500 uppercase">Potential</p>
+                <p className="mt-1 text-[11px] tracking-wide text-zinc-500 uppercase">Potential</p>
               </div>
             </div>
           )}
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap gap-1.5">
-              <Badge tone="blue">{CATEGORIES[role.category]}</Badge>
-              {rec && <Badge tone="violet">{FIT_LEVELS[rec.fit_level]}</Badge>}
+              <Badge tone="neutral">{CATEGORIES[role.category]}</Badge>
+              {rec && <Badge tone="strong">{FIT_LEVELS[rec.fit_level]}</Badge>}
               {rec && rec.fit_level !== "unrated" && <Badge title={READINESS[rec.readiness].hint}>{READINESS[rec.readiness].label}</Badge>}
             </div>
             <h1 className="mt-2 text-2xl font-semibold text-white">{role.name}</h1>
-            <p className="mt-2 text-sm text-slate-300">{rec ? rec.summary : role.summary}</p>
-            {rec && <p className="mt-1 text-sm text-slate-500">{role.summary}</p>}
+            <p className="mt-2 text-sm text-zinc-300">{rec ? rec.summary : role.summary}</p>
+            {rec && <p className="mt-1 text-sm text-zinc-500">{role.summary}</p>}
           </div>
           <LinkButton to={`/app/jobs?category=${role.category}`} variant="secondary" size="sm" className="shrink-0">
             <BriefcaseIcon className="h-4 w-4" /> Related listings
@@ -142,7 +142,7 @@ export function CareerDetailPage() {
       </Card>
 
       {!rec && (
-        <Alert tone="blue" className="mt-4">
+        <Alert tone="info" className="mt-4">
           <Link to="/app/profile" className="underline underline-offset-2">Create your profile</Link> to see your fit,
           skill gaps and a personal learning plan for this career.
         </Alert>
@@ -156,19 +156,23 @@ export function CareerDetailPage() {
               <ol className="mt-4 space-y-3">
                 {rec.learning_plan.map((step, i) => (
                   <li key={step.title} className={`flex gap-3 rounded-xl border p-3.5 ${step.completed ? "border-emerald-400/20 bg-emerald-500/[0.04]" : "border-white/[0.07]"}`}>
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${step.completed ? "bg-emerald-500/20 text-emerald-300" : "bg-white/[0.06] text-slate-300"}`}>
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${step.completed ? "bg-emerald-500/20 text-emerald-300" : "bg-white/[0.06] text-zinc-300"}`}>
                       {step.completed ? <CheckIcon className="h-4 w-4" /> : i + 1}
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-white">{step.title}</p>
-                      <p className="mt-0.5 text-xs text-slate-400">{step.detail}</p>
+                      <p className="mt-0.5 text-xs text-zinc-400">{step.detail}</p>
                       <div className="mt-2 flex flex-wrap gap-1">
                         {step.skills.map((s) => (
-                          <span key={s.slug} className={`rounded-md px-2 py-0.5 text-xs ${step.have.includes(s.slug) ? "bg-emerald-500/10 text-emerald-200" : "bg-white/[0.05] text-slate-300"}`}>
-                            {step.have.includes(s.slug) && "✓ "}{s.name}
+                          <span key={s.slug} className={`rounded-md px-2 py-0.5 text-xs ${step.have.includes(s.slug) ? "bg-emerald-500/10 text-emerald-200" : "bg-white/[0.05] text-zinc-300"}`}>
+                            {step.have.includes(s.slug) && <><CheckIcon className="mr-1 inline h-3 w-3" aria-hidden="true" /><span className="sr-only">Held: </span></>}{s.name}
                           </span>
                         ))}
                       </div>
+                      <p className="mt-1.5 text-[11px] text-zinc-500">
+                        {step.have.length} of {step.skills.length} skills held
+                        {step.completed && " · done: you hold the core skills for this step"}
+                      </p>
                     </div>
                   </li>
                 ))}
@@ -176,41 +180,41 @@ export function CareerDetailPage() {
             </Card>
             <Card>
               <h2 className="font-semibold text-white">How your fit was calculated</h2>
-              <p className="mt-1 mb-4 text-xs text-slate-500">Rule-based scoring ({rec.scoring_version}); weights depend on your career stage.</p>
+              <p className="mt-1 mb-4 text-xs text-zinc-500">Rule-based scoring ({rec.scoring_version}); weights depend on your career stage.</p>
               <ScoreBreakdown components={rec.components} total={rec.fit_score} />
             </Card>
           </div>
           <aside className="space-y-4">
             {rec.stepping_stone && (
-              <Alert tone="blue" title="A realistic first step">
+              <Alert tone="info" title="A realistic first step">
                 <Link to={`/app/careers/${rec.stepping_stone.slug}`} className="underline underline-offset-2">{rec.stepping_stone.name}</Link>{" "}
                 fits you better right now ({Math.round(rec.stepping_stone.fit_score)}/100) and is a common way into {role.name}.
               </Alert>
             )}
             <Card>
               <h2 className="font-semibold text-white">Next steps</h2>
-              <ul className="mt-2 space-y-2 text-sm text-slate-300">{rec.next_steps.map((s) => <li key={s}>→ {s}</li>)}</ul>
+              <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-zinc-300">{rec.next_steps.map((s) => <li key={s}>{s}</li>)}</ul>
             </Card>
             {rec.strengths.length > 0 && (
               <Card>
                 <h2 className="font-semibold text-emerald-300">Strengths</h2>
-                <ul className="mt-2 space-y-1.5 text-sm text-slate-300">{rec.strengths.map((s) => <li key={s}>• {s}</li>)}</ul>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">{rec.strengths.map((s) => <li key={s}>{s}</li>)}</ul>
               </Card>
             )}
             <Card>
               <h2 className="font-semibold text-amber-200">Skill gaps</h2>
               {rec.skill_gaps.length === 0 ? (
-                <p className="mt-2 text-sm text-slate-400">You have every core and supporting skill listed.</p>
+                <p className="mt-2 text-sm text-zinc-400">You have every core and supporting skill listed.</p>
               ) : (
                 <ul className="mt-3 space-y-2 text-sm">
                   {rec.skill_gaps.map((g) => (
                     <li key={g.skill} className="flex items-center justify-between gap-2">
-                      <span className="text-slate-200">
+                      <span className="text-zinc-200">
                         {g.name}
-                        {g.alternatives.length > 0 && <span className="text-xs text-slate-500"> or {g.alternatives.map((a) => a.name).join(", ")}</span>}
-                        {g.entry && <span className="ml-1.5 text-[10px] text-violet-300 uppercase">start here</span>}
+                        {g.alternatives.length > 0 && <span className="text-xs text-zinc-500"> or {g.alternatives.map((a) => a.name).join(", ")}</span>}
+                        {g.entry && <span className="ml-1.5 text-[10px] text-zinc-300 uppercase">start here</span>}
                       </span>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-zinc-500">
                         {g.core ? "core" : "supporting"}{g.kind === "below_level" && ` · ${g.your_level}→${g.expected_level}`}
                       </span>
                     </li>
@@ -221,11 +225,11 @@ export function CareerDetailPage() {
             <Card>
               <div className="flex items-baseline justify-between text-sm">
                 <h2 className="font-semibold text-white">Data completeness</h2>
-                <span className="text-slate-300">{Math.round(rec.data_completeness * 100)}%</span>
+                <span className="text-zinc-300">{Math.round(rec.data_completeness * 100)}%</span>
               </div>
               <ProgressBar value={rec.data_completeness * 100} className="mt-2" />
             </Card>
-            <p className="text-xs text-slate-500">{rec.disclaimer}</p>
+            <p className="text-xs text-zinc-500">{rec.disclaimer}</p>
           </aside>
         </div>
       )}

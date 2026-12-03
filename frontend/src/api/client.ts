@@ -108,7 +108,7 @@ export async function request<T>(
     if (err instanceof DOMException && err.name === "TimeoutError") {
       throw new ApiError(0, "timeout", "The server took too long to answer. Please try again.");
     }
-    throw new ApiError(0, "network_error", "Can't reach the CareerMatch API. Is the backend running?");
+    throw new ApiError(0, "network_error", "Can't reach the CareerzAI API. Is the backend running?");
   }
   if (!response.ok) {
     const error = await toApiError(response);
@@ -138,7 +138,7 @@ export function upload<T>(
     xhr.ontimeout = () =>
       reject(new ApiError(0, "timeout", "The upload took too long. Please try again."));
     xhr.onerror = () =>
-      reject(new ApiError(0, "network_error", "Upload failed: can't reach the CareerMatch API."));
+      reject(new ApiError(0, "network_error", "Upload failed: can't reach the CareerzAI API."));
     xhr.onload = async () => {
       const response = new Response(xhr.responseText || null, {
         status: xhr.status,

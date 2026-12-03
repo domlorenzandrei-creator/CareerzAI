@@ -2,7 +2,7 @@ import { useNavigate, useParams } from "react-router";
 import { ApiError } from "../api/client";
 import { jobsApi } from "../api/endpoints";
 import type { JobDetail, JobSkill } from "../api/types";
-import { ArrowLeftIcon, SparkIcon } from "../components/icons";
+import { ArrowLeftIcon, GitMergeIcon } from "../components/icons";
 import { JobBadges, JobMeta, SampleNotice, SaveButton, useSavedIds } from "../components/jobs";
 import { Button, Card, useDocumentTitle, EmptyState, ErrorState, LinkButton, Loading } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
@@ -15,9 +15,9 @@ function SkillList({ title, skills }: { title: string; skills: JobSkill[] }) {
       <h3 className="label">{title}</h3>
       <ul className="flex flex-wrap gap-1.5">
         {skills.map(({ skill, min_proficiency }) => (
-          <li key={skill.id} className="rounded-md bg-white/[0.05] px-2.5 py-1 text-xs text-slate-200">
+          <li key={skill.id} className="rounded-md bg-white/[0.05] px-2.5 py-1 text-xs text-zinc-200">
             {skill.name}
-            {min_proficiency && <span className="ml-1 text-slate-500">· {PROFICIENCY[min_proficiency]}+</span>}
+            {min_proficiency && <span className="ml-1 text-zinc-500">· {PROFICIENCY[min_proficiency]}+</span>}
           </li>
         ))}
       </ul>
@@ -33,13 +33,13 @@ export function JobDetailView({ job }: { job: JobDetail }) {
         <SkillList title="Required skills" skills={job.required_skills} />
         <SkillList title="Nice to have" skills={job.nice_to_have_skills} />
       </div>
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-400">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-400">
         <span>Experience: {job.min_years_experience ? `${job.min_years_experience}+ years` : "none required"}</span>
         <span>Education: {job.min_education_level ? EDUCATION[job.min_education_level] : "not specified"}</span>
       </div>
-      <div className="text-sm leading-relaxed whitespace-pre-line text-slate-300">{job.description}</div>
+      <div className="text-sm leading-relaxed whitespace-pre-line text-zinc-300">{job.description}</div>
       {job.external_url && (
-        <a href={job.external_url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-electric-300 hover:text-electric-400">
+        <a href={job.external_url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-zinc-100 hover:text-zinc-50">
           View the original posting ↗
         </a>
       )}
@@ -83,7 +83,7 @@ export function JobDetailPage() {
           <div className="flex shrink-0 gap-2">
             <SaveButton jobId={job.id} saved={saved.ids.has(job.id)} onChange={(s) => saved.set(job.id, s)} />
             <LinkButton to={`/app/recommendations/${job.id}`} size="sm">
-              <SparkIcon className="h-4 w-4" /> My match
+              <GitMergeIcon className="h-4 w-4" /> My match
             </LinkButton>
           </div>
         </div>

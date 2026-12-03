@@ -1,6 +1,6 @@
 {
   "version": "2026-12-03",
-  "notes": "Curated career-role reference data for CareerMatch. Skill entries use slugs from skills.json. 'level' is the proficiency (1-5) typically expected for a first job in the role; 'alternatives' are skills that satisfy the same requirement (any one of them counts). Hand-written for this project; not derived from any trained model or labour-market dataset.",
+  "notes": "Curated career-role reference data for CareerzAI. Skill entries use slugs from skills.json. 'level' is the proficiency (1-5) typically expected for a first job in the role; 'alternatives' are skills that satisfy the same requirement (any one of them counts). Hand-written for this project; not derived from any trained model or labour-market dataset.",
   "roles": [
     {
       "slug": "backend-developer",

@@ -35,15 +35,15 @@ export function AccountPage() {
         <Card>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs text-slate-500 uppercase">Signed in as</p>
+              <p className="text-xs text-zinc-500 uppercase">Signed in as</p>
               <p className="mt-1 text-lg font-medium text-white">{user.is_guest ? "Guest" : user.email}</p>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-zinc-400">
                 {user.is_guest
                   ? `Temporary session, deleted ${user.expires_at ? `after ${new Date(user.expires_at).toLocaleString()}` : "within 24 hours"}.`
                   : `Member since ${shortDate(user.created_at)}.`}
               </p>
             </div>
-            <Badge tone={user.is_guest ? "violet" : "green"}>{user.is_guest ? "Guest" : "Registered"}</Badge>
+            <Badge tone={user.is_guest ? "strong" : "green"}>{user.is_guest ? "Guest" : "Registered"}</Badge>
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button variant="secondary" onClick={() => { logout(); navigate("/"); }}>
@@ -55,7 +55,7 @@ export function AccountPage() {
 
         <Card className="border-rose-500/20">
           <h2 className="font-semibold text-rose-200">Delete {user.is_guest ? "this guest session" : "account"}</h2>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-zinc-400">
             Permanently deletes your account, profile, skills, saved jobs, feedback, uploaded resume file and its
             extracted data. This can't be undone.
           </p>

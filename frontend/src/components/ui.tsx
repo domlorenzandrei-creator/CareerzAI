@@ -13,21 +13,20 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, string> = {
-  primary:
-    "bg-gradient-to-r from-electric-500 to-violet-glow text-white shadow-lg shadow-electric-600/20 hover:brightness-110",
-  secondary: "border border-white/10 bg-white/[0.04] text-slate-100 hover:bg-white/[0.08]",
-  ghost: "text-slate-300 hover:bg-white/[0.06] hover:text-white",
+  primary: "bg-zinc-50 text-ink-900 hover:bg-zinc-200",
+  secondary: "border border-ink-600 bg-transparent text-zinc-100 hover:border-ink-500 hover:bg-white/[0.04]",
+  ghost: "text-zinc-300 hover:bg-white/[0.05] hover:text-zinc-50",
   danger: "border border-rose-500/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20",
 };
 const SIZES: Record<Size, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5",
+  sm: "h-8 px-3 text-xs gap-1.5 max-sm:h-10",
   md: "h-10 px-4 text-sm gap-2",
   lg: "h-12 px-6 text-base gap-2",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra?: string) {
   return cx(
-    "inline-flex items-center justify-center rounded-lg font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
     VARIANTS[variant],
     SIZES[size],
     extra,
@@ -73,7 +72,7 @@ export function Card({ className, children }: { className?: string; children: Re
 /** Sets the browser tab title (also what screen readers announce on navigation). */
 export function useDocumentTitle(title: string | undefined) {
   useEffect(() => {
-    if (title) document.title = `${title} · CareerMatch`;
+    if (title) document.title = `${title} · CareerzAI`;
   }, [title]);
 }
 
@@ -91,19 +90,21 @@ export function PageHeader({
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</h1>
-        {description && <p className="mt-1.5 max-w-2xl text-sm text-slate-400">{description}</p>}
+        {description && <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   );
 }
 
-type Tone = "neutral" | "blue" | "violet" | "green" | "amber" | "red";
+// Tones name a role, not a hue: "strong" and "neutral" are the zinc ranks; green, amber and red
+// carry meaning (eligible, caution, failure) and never decorate.
+type Tone = "neutral" | "strong" | "info" | "green" | "amber" | "red";
 const TONES: Record<Tone, string> = {
-  neutral: "border-white/10 bg-white/[0.05] text-slate-300",
-  blue: "border-electric-500/30 bg-electric-500/10 text-electric-300",
-  violet: "border-violet-400/30 bg-violet-500/10 text-violet-300",
-  green: "border-emerald-400/30 bg-emerald-500/10 text-emerald-300",
+  neutral: "border-ink-600 text-zinc-400",
+  strong: "border-ink-500 bg-white/[0.04] text-zinc-100",
+  info: "border-ink-600 bg-ink-800 text-zinc-300",
+  green: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   amber: "border-amber-400/30 bg-amber-500/10 text-amber-200",
   red: "border-rose-400/30 bg-rose-500/10 text-rose-300",
 };
@@ -112,7 +113,7 @@ export function Badge({ tone = "neutral", children, title }: { tone?: Tone; chil
   return (
     <span
       title={title}
-      className={cx("inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap", TONES[tone])}
+      className={cx("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap", TONES[tone])}
     >
       {children}
     </span>
@@ -120,19 +121,19 @@ export function Badge({ tone = "neutral", children, title }: { tone?: Tone; chil
 }
 
 export function Alert({
-  tone = "blue",
+  tone = "info",
   title,
   children,
   className,
 }: {
-  tone?: "blue" | "amber" | "red" | "green";
+  tone?: "info" | "amber" | "red" | "green";
   title?: string;
   children?: ReactNode;
   className?: string;
 }) {
   const Icon = tone === "red" || tone === "amber" ? AlertIcon : tone === "green" ? CheckIcon : InfoIcon;
   return (
-    <div role={tone === "red" ? "alert" : "status"} className={cx("flex gap-3 rounded-xl border p-3.5 text-sm", TONES[tone], className)}>
+    <div role={tone === "red" ? "alert" : "status"} className={cx("flex gap-3 rounded-lg border p-3.5 text-sm", TONES[tone], className)}>
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0">
         {title && <p className="font-medium">{title}</p>}
@@ -155,7 +156,7 @@ export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
 
 export function Loading({ label = "Loading…" }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-3 py-16 text-sm text-slate-400" role="status">
+    <div className="flex items-center justify-center gap-3 py-16 text-sm text-zinc-400" role="status">
       <Spinner /> {label}
     </div>
   );
@@ -165,7 +166,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   return (
     <Card className="flex flex-col items-center gap-3 py-10 text-center">
       <AlertIcon className="h-7 w-7 text-rose-300" />
-      <p className="max-w-md text-sm text-slate-300">{errorMessage(error)}</p>
+      <p className="max-w-md text-sm text-zinc-300">{errorMessage(error)}</p>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry}>
           Try again
@@ -188,9 +189,9 @@ export function EmptyState({
 }) {
   return (
     <Card className="flex flex-col items-center gap-3 py-12 text-center">
-      {icon && <div className="text-3xl text-electric-400">{icon}</div>}
+      {icon && <div className="text-3xl text-zinc-400">{icon}</div>}
       <h2 className="text-lg font-semibold text-white">{title}</h2>
-      {children && <div className="max-w-md text-sm text-slate-400">{children}</div>}
+      {children && <div className="max-w-md text-sm text-zinc-400">{children}</div>}
       {action}
     </Card>
   );
@@ -198,11 +199,12 @@ export function EmptyState({
 
 // --- data display ----------------------------------------------------------------------------
 
+/** Fit ramp: emerald only for a strong fit; below that the zinc ranks step down. */
 export function scoreTone(score: number): string {
-  if (score >= 75) return "#34d399";
-  if (score >= 55) return "#60a5fa";
-  if (score >= 35) return "#a78bfa";
-  return "#94a3b8";
+  if (score >= 75) return "#10b981";
+  if (score >= 55) return "#e4e4e7";
+  if (score >= 35) return "#a1a1aa";
+  return "#71717a";
 }
 
 export function ScoreRing({ score, size = 64, label }: { score: number | null; size?: number; label?: string }) {
@@ -212,22 +214,22 @@ export function ScoreRing({ score, size = 64, label }: { score: number | null; s
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label ?? `Score ${score === null ? "not available" : Math.round(value)} out of 100`}>
       <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
-        <circle cx="32" cy="32" r={r} stroke="rgb(255 255 255 / 0.08)" strokeWidth="6" fill="none" />
+        <circle cx="32" cy="32" r={r} stroke="#27272a" strokeWidth="5" fill="none" />
         {score !== null && (
           <circle
             cx="32"
             cy="32"
             r={r}
             stroke={scoreTone(value)}
-            strokeWidth="6"
+            strokeWidth="5"
             fill="none"
-            strokeLinecap="round"
+            strokeLinecap="butt"
             strokeDasharray={c}
             strokeDashoffset={c * (1 - Math.min(100, value) / 100)}
           />
         )}
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-white">
+      <span className="absolute inset-0 flex items-center justify-center font-mono text-sm font-medium text-zinc-50 tabular-nums">
         {score === null ? "–" : Math.round(value)}
       </span>
     </div>
@@ -237,9 +239,9 @@ export function ScoreRing({ score, size = 64, label }: { score: number | null; s
 export function ProgressBar({ value, className, color }: { value: number; className?: string; color?: string }) {
   const pct = Math.max(0, Math.min(100, value));
   return (
-    <div className={cx("h-1.5 overflow-hidden rounded-full bg-white/[0.07]", className)} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+    <div className={cx("h-1.5 overflow-hidden rounded-full bg-ink-600", className)} role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
       <div
-        className="h-full rounded-full bg-gradient-to-r from-electric-500 to-violet-glow transition-all duration-500"
+        className="h-full rounded-full bg-zinc-200 transition-[width] duration-500 ease-out"
         style={{ width: `${pct}%`, ...(color ? { background: color } : {}) }}
       />
     </div>
@@ -269,7 +271,7 @@ export function Field({
       {error ? (
         <p className="mt-1 text-xs text-rose-300">{error}</p>
       ) : (
-        hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>
+        hint && <p className="mt-1 text-xs text-zinc-500">{hint}</p>
       )}
     </div>
   );
@@ -312,14 +314,14 @@ export function ConfirmDialog({
         e.preventDefault();
         onCancel();
       }}
-      className="fixed inset-0 m-auto w-[min(28rem,calc(100%-2rem))] rounded-2xl border border-white/10 bg-ink-800 p-0 text-slate-200 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="fixed inset-0 m-auto w-[min(28rem,calc(100%-2rem))] rounded-lg border border-ink-600 bg-ink-800 p-0 text-zinc-200 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.6)] backdrop:bg-black/70"
       aria-labelledby="confirm-title"
     >
       <div className="p-6">
         <h2 id="confirm-title" className="text-lg font-semibold text-white">
           {title}
         </h2>
-        <div className="mt-2 text-sm text-slate-400">{children}</div>
+        <div className="mt-2 text-sm text-zinc-400">{children}</div>
         <div className="mt-6 flex justify-end gap-2">
           <Button variant="ghost" onClick={onCancel} disabled={busy}>
             Cancel

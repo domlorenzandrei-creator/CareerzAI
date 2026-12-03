@@ -1,4 +1,4 @@
-# CareerMatch API reference
+# CareerzAI API reference
 
 The live, always-current reference is the OpenAPI documentation the API serves itself:
 <http://localhost:8000/docs> (Swagger UI) and <http://localhost:8000/redoc>. This page is a

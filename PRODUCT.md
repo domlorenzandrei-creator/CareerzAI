@@ -15,7 +15,7 @@ Two audiences, weighted equally:
 
 ## Product Purpose
 
-CareerMatch is an AI-powered job and career recommendation engine. It ranks jobs for a candidate, recommends next career roles with skill gaps, and extracts profile information from an uploaded PDF/DOCX resume. It is a backend-first, resume-worthy portfolio project; the React frontend demonstrates the FastAPI backend. Success means the scores are understandable and the product is credible both as a tool and as a demo.
+CareerzAI is an AI-powered job and career recommendation engine. It ranks jobs for a candidate, recommends next career roles with skill gaps, and extracts profile information from an uploaded PDF/DOCX resume. It is a backend-first, resume-worthy portfolio project; the React frontend demonstrates the FastAPI backend. Success means the scores are understandable and the product is credible both as a tool and as a demo.
 
 ## Positioning
 
@@ -38,7 +38,7 @@ Explainable, honest scoring. Every score has a per-component breakdown and plain
 
 ## Brand Commitments
 
-- Name: CareerMatch. No fixed logo, palette, or typography; none were declared binding.
+- Name: CareerzAI. No fixed logo, palette, or typography; none were declared binding.
 - Voice follows the existing honesty rules: plain English, no hiring-probability words ("probability", "chance", "likely", "odds", "guarantee").
 
 ## Evidence on Hand

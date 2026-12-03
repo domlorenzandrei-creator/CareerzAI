@@ -2,20 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { errorMessage } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
-import {
-  ArrowRightIcon,
-  FileIcon,
-  LayersIcon,
-  RouteIcon,
-  ShieldIcon,
-  SparkIcon,
-} from "../components/icons";
+import { ArrowRightIcon, FileIcon, GitMergeIcon, LayersIcon, RouteIcon } from "../components/icons";
 import { Logo, PublicHeader } from "../components/Layout";
-import { Alert, Button, LinkButton } from "../components/ui";
+import { Alert, Button, LinkButton, scoreTone } from "../components/ui";
 
 const FEATURES = [
   {
-    icon: SparkIcon,
+    icon: GitMergeIcon,
     title: "Hybrid job matching",
     text: "Hard eligibility rules, a career-stage-aware weighted score and local semantic similarity, combined into one ranked list.",
   },
@@ -42,11 +35,26 @@ const STEPS = [
   ["Plan your path", "Compare career fits, close the skill gaps that matter, and track listings you like."],
 ];
 
+const PRINCIPLES = [
+  [
+    "Honest by design",
+    "Scores describe how well a profile matches what a listing or career asks for. They are never a prediction or probability of being hired.",
+  ],
+  [
+    "Sample data, clearly labelled",
+    "The demo catalogue contains synthetic listings from fictional companies. They are not real openings and can't be applied to.",
+  ],
+  [
+    "Your data stays yours",
+    "Strict per-user isolation, private resume storage, and one-click account deletion that removes everything, including files.",
+  ],
+];
+
 export function LandingPage() {
   const { user, startGuest } = useAuth();
   const navigate = useNavigate();
   useEffect(() => {
-    document.title = "CareerMatch · explainable job and career matching";
+    document.title = "CareerzAI · explainable job and career matching";
   }, []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,21 +77,17 @@ export function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-ink-900">
       <PublicHeader />
 
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-6 sm:pt-28">
+      <main>
+        <section className="mx-auto max-w-6xl px-4 pt-20 pb-20 sm:px-6 sm:pt-28">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-electric-500/30 bg-electric-500/10 px-3 py-1 text-xs font-medium text-electric-300">
-              <ShieldIcon className="h-3.5 w-3.5" /> Runs fully offline · no paid AI services
-            </span>
-            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-              Job and career matching <span className="gradient-text">you can actually explain</span>
+            <h1 className="text-4xl font-semibold tracking-[-0.035em] text-zinc-50 sm:text-6xl sm:leading-[1.05]">
+              Job and career matching <span className="text-zinc-400">you can actually explain</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base text-slate-400 sm:text-lg">
-              CareerMatch compares your skills, experience and goals with job listings and career paths, then shows
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+              CareerzAI compares your skills, experience and goals with job listings and career paths, then shows
               exactly why each one fits, what's missing, and how to close the gap. Built for students, fresh
               graduates, career shifters and experienced professionals.
             </p>
@@ -102,75 +106,59 @@ export function LandingPage() {
                 {error}
               </Alert>
             )}
-            <p className="mt-4 text-xs text-slate-500">
-              Demo sessions are temporary and deleted after 24 hours.
+            <p className="mt-8 font-mono text-xs tracking-wider text-zinc-400 uppercase">
+              Runs fully offline · no paid AI services
             </p>
+            <p className="mt-2 text-xs text-zinc-500">Demo sessions are temporary and deleted after 24 hours.</p>
           </div>
 
           <div className="mx-auto mt-16 max-w-4xl">
             <ExplainedScorePreview />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="card p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-electric-500/20 to-violet-500/20 text-electric-300 ring-1 ring-white/10">
-                <Icon className="h-5 w-5" />
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6" aria-label="Features">
+          <div className="grid gap-x-16 gap-y-12 sm:grid-cols-2">
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="border-t border-zinc-800 pt-6">
+                <Icon className="h-5 w-5 text-zinc-300" />
+                <h2 className="mt-4 text-base font-medium text-zinc-50">{title}</h2>
+                <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-zinc-400">{text}</p>
               </div>
-              <h3 className="mt-4 font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm text-slate-400">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="text-center text-2xl font-semibold text-white sm:text-3xl">How it works</h2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {STEPS.map(([title, text], i) => (
-            <li key={title} className="card p-6">
-              <span className="font-mono text-sm text-violet-300">0{i + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm text-slate-400">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="card grid gap-6 p-6 sm:p-8 md:grid-cols-3">
-          <div>
-            <h3 className="font-semibold text-white">Honest by design</h3>
-            <p className="mt-2 text-sm text-slate-400">
-              Scores describe how well a profile matches what a listing or career asks for. They are never a
-              prediction or probability of being hired.
-            </p>
+            ))}
           </div>
-          <div>
-            <h3 className="font-semibold text-white">Sample data, clearly labelled</h3>
-            <p className="mt-2 text-sm text-slate-400">
-              The demo catalogue contains synthetic listings from fictional companies. They are not real
-              openings and can't be applied to.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-white">Your data stays yours</h3>
-            <p className="mt-2 text-sm text-slate-400">
-              Strict per-user isolation, private resume storage, and one-click account deletion that removes
-              everything, including files.
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <footer className="border-t border-white/[0.06] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
+        <section className="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6">
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">How it works</h2>
+          <ol className="mt-10 grid divide-y divide-zinc-800 border-y border-zinc-800 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="py-8 md:px-8 md:first:pl-0 md:last:pr-0">
+                <span className="font-mono text-xs text-zinc-500 tabular-nums">0{i + 1}</span>
+                <h3 className="mt-3 text-lg font-medium text-zinc-50">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 pt-4 pb-24 sm:px-6" aria-label="Principles">
+          <div className="grid gap-x-12 gap-y-10 md:grid-cols-3">
+            {PRINCIPLES.map(([title, text]) => (
+              <div key={title} className="border-t border-zinc-800 pt-6">
+                <h2 className="text-base font-medium text-zinc-50">{title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-zinc-800 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:px-6">
           <Logo />
           <p>FastAPI · PostgreSQL + pgvector · React · a portfolio project</p>
-          <Link to="/login" className="hover:text-slate-300">
+          <Link to="/login" className="hover:text-zinc-200">
             Sign in
           </Link>
         </div>
@@ -188,32 +176,34 @@ function ExplainedScorePreview() {
     ["Experience", 0.67, "+5.4"],
   ] as const;
   return (
-    <div className="card relative overflow-hidden p-5 sm:p-6" aria-label="Example of an explained score">
-      <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
-      <div className="relative flex flex-col gap-6 md:flex-row md:items-center">
-        <div className="md:w-1/3">
-          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">Example breakdown</p>
-          <p className="mt-1 text-lg font-semibold text-white">Junior Backend Engineer</p>
-          <p className="mt-3 text-5xl font-semibold text-white">
-            78<span className="text-xl text-slate-500">/100</span>
+    <figure className="rounded-lg border border-zinc-800 bg-ink-800" aria-label="Example of an explained score">
+      <figcaption className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3 sm:px-6">
+        <span className="text-sm font-medium text-zinc-100">Junior Backend Engineer</span>
+        <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">Example breakdown</span>
+      </figcaption>
+      <div className="grid gap-8 p-5 sm:p-6 md:grid-cols-[12rem_1fr] md:items-center">
+        <div>
+          <p className="font-semibold tracking-tight text-zinc-50 tabular-nums">
+            <span className="text-6xl">78</span>
+            <span className="ml-1 text-xl text-zinc-500">/100</span>
           </p>
-          <p className="mt-1 text-sm text-emerald-300">Eligible · good match</p>
+          <p className="mt-2 text-sm text-emerald-400">Eligible · good match</p>
         </div>
-        <div className="flex-1 space-y-3">
+        <div className="space-y-4">
           {rows.map(([label, value, points]) => (
             <div key={label}>
-              <div className="flex justify-between text-xs">
-                <span className="text-slate-300">{label}</span>
-                <span className="font-mono text-slate-400">{points}</span>
+              <div className="flex items-baseline justify-between text-sm">
+                <span className="text-zinc-300">{label}</span>
+                <span className="font-mono text-zinc-200 tabular-nums">{points}</span>
               </div>
-              <div className="mt-1.5 h-1.5 rounded-full bg-white/[0.07]">
-                <div className="h-full rounded-full bg-gradient-to-r from-electric-500 to-violet-glow" style={{ width: `${value * 100}%` }} />
+              <div className="mt-2 h-1.5 rounded-full bg-zinc-800">
+                <div className="h-full rounded-full" style={{ width: `${value * 100}%`, background: scoreTone(value * 100) }} />
               </div>
             </div>
           ))}
-          <p className="pt-1 text-xs text-slate-500">Missing: PostgreSQL · Next step: learn it to reach 89/100 potential</p>
+          <p className="pt-1 text-xs text-zinc-500">Missing: PostgreSQL · Next step: learn it to reach 89/100 potential</p>
         </div>
       </div>
-    </div>
+    </figure>
   );
 }

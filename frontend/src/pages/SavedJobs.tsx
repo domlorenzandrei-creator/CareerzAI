@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { errorMessage } from "../api/client";
 import { savedJobsApi } from "../api/endpoints";
-import { BookmarkIcon, SparkIcon } from "../components/icons";
+import { BookmarkIcon, GitMergeIcon } from "../components/icons";
 import { JobCard, SampleNotice, SaveButton } from "../components/jobs";
 import { Alert, Badge, Button, EmptyState, ErrorState, LinkButton, Loading, PageHeader } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
@@ -41,7 +41,7 @@ export function SavedJobsPage() {
           title="No saved jobs yet"
           action={
             <div className="flex gap-2">
-              <LinkButton to="/app/recommendations"><SparkIcon className="h-4 w-4" /> See my matches</LinkButton>
+              <LinkButton to="/app/recommendations"><GitMergeIcon className="h-4 w-4" /> See my matches</LinkButton>
               <LinkButton to="/app/jobs" variant="secondary">Browse jobs</LinkButton>
             </div>
           }
@@ -51,7 +51,7 @@ export function SavedJobsPage() {
       ) : (
         <div className="space-y-3">
           {page.notice && <SampleNotice text={page.notice} />}
-          <p className="text-xs text-slate-500">{page.total} saved{page.items.length < page.total && ` · showing ${page.items.length}`}</p>
+          <p className="text-xs text-zinc-500">{page.total} saved{page.items.length < page.total && ` · showing ${page.items.length}`}</p>
           {page.items.map(({ job, saved_at, available }) => (
             <JobCard
               key={job.id}
@@ -67,7 +67,7 @@ export function SavedJobsPage() {
                 />
               }
               footer={
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
                   <span>Saved {shortDate(saved_at)}</span>
                   {available ? (
                     <LinkButton to={`/app/recommendations/${job.id}`} size="sm" variant="secondary">See my match</LinkButton>

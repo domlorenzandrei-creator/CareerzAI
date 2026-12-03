@@ -25,7 +25,7 @@ export function SampleNotice({ text }: { text?: string | null }) {
 
 export function JobMeta({ job }: { job: JobBasics }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-400">
       <span className="inline-flex items-center gap-1">
         <BriefcaseIcon className="h-3.5 w-3.5" /> {job.company_name}
       </span>
@@ -37,7 +37,7 @@ export function JobMeta({ job }: { job: JobBasics }) {
       <span>{WORK_MODES[job.work_mode]}</span>
       <span>{EMPLOYMENT_TYPES[job.employment_type]}</span>
       <span>{SENIORITY[job.seniority]}</span>
-      <span className="text-slate-300">{salary(job.salary_min, job.salary_max, job.salary_currency)}</span>
+      <span className="text-zinc-300">{salary(job.salary_min, job.salary_max, job.salary_currency)}</span>
     </div>
   );
 }
@@ -45,7 +45,7 @@ export function JobMeta({ job }: { job: JobBasics }) {
 export function JobBadges({ job }: { job: JobBasics }) {
   return (
     <div className="flex flex-wrap gap-1.5">
-      <Badge tone="blue">{CATEGORIES[job.category]}</Badge>
+      <Badge tone="neutral">{CATEGORIES[job.category]}</Badge>
       {job.is_sample ? (
         <Badge tone="amber" title={job.listing_notice}>Sample listing</Badge>
       ) : (
@@ -57,23 +57,23 @@ export function JobBadges({ job }: { job: JobBasics }) {
 
 export function JobCard({ job, to, aside, footer }: { job: JobSummary; to: string; aside?: ReactNode; footer?: ReactNode }) {
   return (
-    <article className="card group p-5 transition hover:border-electric-500/30">
+    <article className="card group p-5 transition hover:border-ink-500">
       <div className="flex gap-4">
         <div className="min-w-0 flex-1">
           <JobBadges job={job} />
-          <h3 className="mt-2 text-base font-semibold text-white">
-            <Link to={to} className="hover:text-electric-300">
+          <h2 className="mt-2 text-base font-semibold text-white">
+            <Link to={to} className="hover:text-zinc-50">
               {job.title}
             </Link>
-          </h3>
+          </h2>
           <div className="mt-1.5">
             <JobMeta job={job} />
           </div>
-          <p className="mt-3 line-clamp-2 text-sm text-slate-400">{job.description_snippet}</p>
+          <p className="mt-3 line-clamp-2 text-sm text-zinc-400">{job.description_snippet}</p>
           {job.required_skills.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {job.required_skills.map((s) => (
-                <span key={s} className="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs text-slate-300">{s}</span>
+                <span key={s} className="rounded-md bg-white/[0.05] px-2 py-0.5 text-xs text-zinc-300">{s}</span>
               ))}
             </div>
           )}
@@ -151,7 +151,7 @@ export function SaveButton({
         title={saved ? "Remove from saved jobs" : "Save this job"}
         aria-label={saved ? "Remove from saved jobs" : "Save this job"}
       >
-        <BookmarkIcon className={cx("h-4 w-4", saved && "fill-violet-400 text-violet-300")} />
+        <BookmarkIcon className={cx("h-4 w-4", saved && "fill-zinc-100 text-zinc-300")} />
         {!compact && (saved ? "Saved" : "Save")}
       </Button>
       {error && <span className="max-w-40 text-right text-xs text-rose-300">{error}</span>}

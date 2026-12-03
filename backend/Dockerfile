@@ -1,4 +1,4 @@
-# CareerMatch API image (see docker-compose.prod.yml).
+# CareerzAI API image (see docker-compose.prod.yml).
 #
 # Build args:
 #   INSTALL_SEMANTIC=true  also install sentence-transformers + CPU-only torch (adds ~1 GB).

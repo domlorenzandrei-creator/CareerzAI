@@ -17,7 +17,7 @@ colors:
   text-primary: "#ffffff"
   text-body: "#e2e8f0"
   text-muted: "#94a3b8"
-  text-subtle: "#64748b"
+  text-subtle: "#7a889f"
   score-strong: "#34d399"
   score-good: "#60a5fa"
   score-moderate: "#a78bfa"
@@ -59,7 +59,7 @@ rounded:
   full: "9999px"
 components:
   button-primary:
-    backgroundColor: "{colors.electric-500}"
+    backgroundColor: "{colors.electric-600}"
     textColor: "{colors.text-primary}"
     rounded: "{rounded.lg}"
     height: "40px"
@@ -117,7 +117,7 @@ A near-black navy ground, one blue-to-violet brand pair, and semantic hues reser
 - **Ink 800 / 700** (#0e1528 / #151e36): card surface at 70% opacity (800); dialog surface, secondary fills (700).
 - **Ink 600 / 500** (#1e2947 / #2b3860): reserved for stronger dividers and emphasis fills.
 - **White / Slate 200** (#ffffff / #e2e8f0): headings and key values (white); body copy (200).
-- **Slate 400 / 500** (#94a3b8 / #64748b): descriptions and labels (400); hints and disabled-adjacent text (500).
+- **Slate 400 / 500** (#94a3b8 / #7a889f): descriptions and labels (400); hints and disabled-adjacent text (500).
 
 ### Semantic
 - **Score tones:** strong ≥ 75 emerald (#34d399), good ≥ 55 blue (#60a5fa), moderate ≥ 35 violet (#a78bfa), low slate (#94a3b8). A score of unknown is shown as "–" with no ring fill.
@@ -173,7 +173,7 @@ Gently rounded, with radius scaling by container size. Controls (buttons, inputs
 
 ### Buttons
 - **Shape:** 8px radius; heights 32 / 40 / 48px (`sm` / `md` / `lg`); medium weight.
-- **Primary:** blue-to-violet gradient (#3b82f6 → #8b5cf6), white text, brand glow; hover brightens 10%.
+- **Primary:** blue-to-violet gradient (#2563eb → #7c3aed; white text 5:1+), white text, brand glow; hover brightens 10%.
 - **Secondary:** hairline border, white 4% fill, slate-100 text; hover 8% fill.
 - **Ghost:** no fill, slate-300 text; hover 6% fill and white text.
 - **Danger:** rose 10% fill, rose 30% border, rose-200 text.

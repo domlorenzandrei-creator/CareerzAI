@@ -37,11 +37,11 @@ export function RecommendationDetailPage() {
           <div className="flex gap-5">
             <div className="text-center">
               <ScoreRing score={r.compatibility_score} size={88} />
-              <p className="mt-1 text-[11px] tracking-wide text-slate-500 uppercase">Compatibility</p>
+              <p className="mt-1 text-[11px] tracking-wide text-zinc-500 uppercase">Compatibility</p>
             </div>
             <div className="text-center">
               <ScoreRing score={r.potential_score} size={88} />
-              <p className="mt-1 text-[11px] tracking-wide text-slate-500 uppercase">Potential</p>
+              <p className="mt-1 text-[11px] tracking-wide text-zinc-500 uppercase">Potential</p>
             </div>
           </div>
           <div className="min-w-0 flex-1">
@@ -52,7 +52,7 @@ export function RecommendationDetailPage() {
             </div>
             <h1 className="mt-2 text-2xl font-semibold text-white">{r.job.title}</h1>
             <div className="mt-1.5"><JobMeta job={r.job} /></div>
-            <p className="mt-3 text-sm text-slate-300">{r.summary}</p>
+            <p className="mt-3 text-sm text-zinc-300">{r.summary}</p>
           </div>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.05] pt-4">
@@ -65,7 +65,7 @@ export function RecommendationDetailPage() {
         <div className="space-y-6">
           <Card>
             <h2 className="font-semibold text-white">Score breakdown</h2>
-            <p className="mt-1 mb-4 text-xs text-slate-500">Scoring version {r.scoring_version}. Weights depend on your career stage.</p>
+            <p className="mt-1 mb-4 text-xs text-zinc-500">Scoring version {r.scoring_version}. Weights depend on your career stage.</p>
             <ScoreBreakdown components={r.components} total={r.compatibility_score} />
           </Card>
           <Card>
@@ -78,29 +78,29 @@ export function RecommendationDetailPage() {
           <Card>
             <h2 className="font-semibold text-white">Eligibility</h2>
             {r.eligibility.reasons.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-400">You meet every hard requirement of this listing.</p>
+              <p className="mt-2 text-sm text-zinc-400">You meet every hard requirement of this listing.</p>
             ) : (
-              <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
-                {r.eligibility.reasons.map((reason) => <li key={reason.code + reason.message}>• {reason.message}</li>)}
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">
+                {r.eligibility.reasons.map((reason) => <li key={reason.code + reason.message}>{reason.message}</li>)}
               </ul>
             )}
           </Card>
           {r.strengths.length > 0 && (
             <Card>
               <h2 className="font-semibold text-emerald-300">Strengths</h2>
-              <ul className="mt-2 space-y-1.5 text-sm text-slate-300">{r.strengths.map((s) => <li key={s}>• {s}</li>)}</ul>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">{r.strengths.map((s) => <li key={s}>{s}</li>)}</ul>
             </Card>
           )}
           <Card>
             <h2 className="font-semibold text-amber-200">Skill gaps</h2>
             {r.skill_gaps.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-400">No skill gaps for this listing.</p>
+              <p className="mt-2 text-sm text-zinc-400">No skill gaps for this listing.</p>
             ) : (
               <ul className="mt-3 space-y-2 text-sm">
                 {r.skill_gaps.map((g) => (
                   <li key={g.skill} className="flex items-center justify-between gap-2">
-                    <span className="text-slate-200">{g.name}</span>
-                    <span className="text-xs text-slate-500">
+                    <span className="text-zinc-200">{g.name}</span>
+                    <span className="text-xs text-zinc-500">
                       {g.required ? "required" : "nice to have"} · {g.kind === "missing" ? "missing" : `level ${g.your_level} of ${g.expected_level}`}
                     </span>
                   </li>
@@ -111,18 +111,18 @@ export function RecommendationDetailPage() {
           {r.suggestions.length > 0 && (
             <Card>
               <h2 className="font-semibold text-white">Suggestions</h2>
-              <ul className="mt-2 space-y-1.5 text-sm text-slate-300">{r.suggestions.map((s) => <li key={s}>→ {s}</li>)}</ul>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-zinc-300">{r.suggestions.map((s) => <li key={s}>{s}</li>)}</ul>
             </Card>
           )}
           <Card>
             <div className="flex items-baseline justify-between text-sm">
               <h2 className="font-semibold text-white">Data completeness</h2>
-              <span className="text-slate-300">{Math.round(r.data_completeness * 100)}%</span>
+              <span className="text-zinc-300">{Math.round(r.data_completeness * 100)}%</span>
             </div>
             <ProgressBar value={r.data_completeness * 100} className="mt-2" />
-            <p className="mt-2 text-xs text-slate-500">Share of the score backed by information in your profile.</p>
+            <p className="mt-2 text-xs text-zinc-500">Share of the score backed by information in your profile.</p>
           </Card>
-          <Alert tone="blue">{r.disclaimer}</Alert>
+          <Alert tone="info">{r.disclaimer}</Alert>
         </aside>
       </div>
     </>

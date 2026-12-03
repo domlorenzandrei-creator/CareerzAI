@@ -37,7 +37,7 @@
       "refersTo": "button-primary",
       "description": "Gradient call to action; one per view.",
       "html": "<button class=\"ds-btn-primary\">Save profile</button>",
-      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 16px; border:0; border-radius:8px; font:500 14px Inter, system-ui, sans-serif; color:#fff; background:linear-gradient(to right,#3b82f6,#8b5cf6); box-shadow:0 10px 15px -3px rgb(37 99 235 / .2); cursor:pointer; transition:filter .15s; } .ds-btn-primary:hover { filter:brightness(1.1); } .ds-btn-primary:focus-visible { outline:2px solid #60a5fa; outline-offset:2px; }"
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 16px; border:0; border-radius:8px; font:500 14px Inter, system-ui, sans-serif; color:#fff; background:linear-gradient(to right,#2563eb,#7c3aed); box-shadow:0 10px 15px -3px rgb(37 99 235 / .2); cursor:pointer; transition:filter .15s; } .ds-btn-primary:hover { filter:brightness(1.1); } .ds-btn-primary:focus-visible { outline:2px solid #60a5fa; outline-offset:2px; }"
     },
     {
       "name": "Secondary Button",
@@ -53,7 +53,7 @@
       "refersTo": "input",
       "description": "Dark well with a blue focus ring.",
       "html": "<label class=\"ds-label\" for=\"ds-i\">Current title</label><input id=\"ds-i\" class=\"ds-input\" placeholder=\"e.g. Junior developer\">",
-      "css": ".ds-label { display:block; margin-bottom:6px; font:500 12px Inter, system-ui, sans-serif; letter-spacing:.025em; text-transform:uppercase; color:#94a3b8; } .ds-input { width:100%; box-sizing:border-box; padding:8px 12px; border:1px solid rgb(255 255 255 / .1); border-radius:8px; background:rgb(5 8 15 / .6); color:#f1f5f9; font:14px Inter, system-ui, sans-serif; transition:border-color .15s, box-shadow .15s; } .ds-input::placeholder { color:#64748b; } .ds-input:focus { outline:none; border-color:rgb(59 130 246 / .7); box-shadow:0 0 0 2px rgb(59 130 246 / .25); }"
+      "css": ".ds-label { display:block; margin-bottom:6px; font:500 12px Inter, system-ui, sans-serif; letter-spacing:.025em; text-transform:uppercase; color:#94a3b8; } .ds-input { width:100%; box-sizing:border-box; padding:8px 12px; border:1px solid rgb(255 255 255 / .1); border-radius:8px; background:rgb(5 8 15 / .6); color:#f1f5f9; font:14px Inter, system-ui, sans-serif; transition:border-color .15s, box-shadow .15s; } .ds-input::placeholder { color:#7a889f; } .ds-input:focus { outline:none; border-color:rgb(59 130 246 / .7); box-shadow:0 0 0 2px rgb(59 130 246 / .25); }"
     },
     {
       "name": "Nav Item",

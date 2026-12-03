@@ -5,7 +5,7 @@ test("career paths are ranked and explained for the profile", async ({ page }) =
   await startGuest(page);
   await createExampleProfile(page);
   await navLink(page, "Career paths").click();
-  await expect(page.locator("article h3").first()).toHaveText("Backend Developer");
+  await expect(page.locator("article h2").first()).toHaveText("Backend Developer");
   await expect(page.getByText(/not a prediction or probability of being hired/)).toBeVisible();
 
   await page.getByRole("link", { name: "Machine Learning Engineer" }).first().click();

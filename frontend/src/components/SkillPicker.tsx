@@ -98,11 +98,11 @@ export function SkillPicker({
               }}
               className={cx(
                 "flex cursor-pointer items-center justify-between rounded-md px-3 py-2 text-sm",
-                i === active ? "bg-electric-500/15 text-white" : "text-slate-300 hover:bg-white/5",
+                i === active ? "bg-white/[0.07] text-white" : "text-zinc-300 hover:bg-white/5",
               )}
             >
               {skill.name}
-              {skill.category && <span className="text-xs text-slate-500">{skill.category.replace(/_/g, " ")}</span>}
+              {skill.category && <span className="text-xs text-zinc-500">{skill.category.replace(/_/g, " ")}</span>}
             </li>
           ))}
         </ul>
@@ -137,11 +137,11 @@ export function TagInput({
   return (
     <div className="input flex flex-wrap items-center gap-1.5 py-1.5">
       {value.map((tag) => (
-        <span key={tag} className="inline-flex items-center gap-1 rounded-md bg-electric-500/15 px-2 py-0.5 text-xs text-electric-200">
+        <span key={tag} className="inline-flex items-center gap-1 rounded-md bg-white/[0.07] px-2 py-0.5 text-xs text-zinc-100">
           {tag}
           <button
             type="button"
-            className="text-electric-300 hover:text-white"
+            className="-mr-1 inline-flex h-6 w-6 items-center justify-center rounded text-zinc-100 hover:text-white"
             aria-label={`Remove ${tag}`}
             onClick={() => onChange(value.filter((v) => v !== tag))}
           >
@@ -151,7 +151,7 @@ export function TagInput({
       ))}
       <input
         id={id}
-        className="min-w-[8rem] flex-1 bg-transparent py-0.5 text-sm outline-none placeholder:text-slate-500"
+        className="min-w-[8rem] flex-1 bg-transparent py-0.5 text-sm outline-none placeholder:text-zinc-500"
         placeholder={value.length >= max ? `Up to ${max}` : placeholder}
         disabled={value.length >= max}
         value={draft}

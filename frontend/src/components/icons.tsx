@@ -31,8 +31,8 @@ export const UserIcon = (p: IconProps) => (
 export const BriefcaseIcon = (p: IconProps) => (
   <Icon {...p}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" /><path d="M3 13h18" /></Icon>
 );
-export const SparkIcon = (p: IconProps) => (
-  <Icon {...p}><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 17l.7 1.8L21.5 19.5l-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z" /></Icon>
+export const GitMergeIcon = (p: IconProps) => (
+  <Icon {...p}><circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M6 21V9a9 9 0 009 9" /></Icon>
 );
 export const RouteIcon = (p: IconProps) => (
   <Icon {...p}><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h8a3 3 0 000-6H8a3 3 0 010-6h8" /></Icon>

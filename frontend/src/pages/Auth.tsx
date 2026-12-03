@@ -17,7 +17,7 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: Rea
         </Link>
         <div className="card p-6 sm:p-8">
           <h1 className="text-2xl font-semibold text-white">{title}</h1>
-          <p className="mt-1.5 text-sm text-slate-400">{subtitle}</p>
+          <p className="mt-1.5 text-sm text-zinc-400">{subtitle}</p>
           <div className="mt-6">{children}</div>
         </div>
       </div>
@@ -49,7 +49,7 @@ function GuestButton() {
       >
         Continue as a guest
       </Button>
-      <p className="mt-2 text-xs text-slate-500">No sign-up. Guest data is deleted after 24 hours.</p>
+      <p className="mt-2 text-xs text-zinc-500">No sign-up. Guest data is deleted after 24 hours.</p>
       {error && <Alert tone="red" className="mt-3 text-left">{error}</Alert>}
     </div>
   );
@@ -101,7 +101,7 @@ export function LoginPage() {
       subtitle={
         <>
           New here?{" "}
-          <Link to="/register" className="font-medium text-electric-300 hover:text-electric-400">
+          <Link to="/register" className="font-medium text-zinc-100 hover:text-zinc-50">
             Create an account
           </Link>
         </>
@@ -188,7 +188,7 @@ export function RegisterPage() {
         ) : (
           <>
             Already registered?{" "}
-            <Link to="/login" className="font-medium text-electric-300 hover:text-electric-400">
+            <Link to="/login" className="font-medium text-zinc-100 hover:text-zinc-50">
               Sign in
             </Link>
           </>
@@ -197,7 +197,7 @@ export function RegisterPage() {
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
         {isGuest && (
-          <Alert tone="blue">
+          <Alert tone="info">
             Your profile, skills, resume, saved jobs and feedback stay exactly as they are, and the
             24-hour expiry is removed.
           </Alert>

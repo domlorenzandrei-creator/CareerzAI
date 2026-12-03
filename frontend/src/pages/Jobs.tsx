@@ -59,7 +59,7 @@ function Chips<T extends string>({
               aria-pressed={on}
               onClick={() => onToggle(value)}
               className={`rounded-full border px-3 py-1 text-xs transition ${
-                on ? "border-electric-500/60 bg-electric-500/15 text-white" : "border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200"
+                on ? "border-zinc-400 bg-white/[0.07] text-white" : "border-white/10 text-zinc-400 hover:border-white/20 hover:text-zinc-200"
               }`}
             >
               {options[value]}
@@ -123,7 +123,7 @@ export function JobsPage() {
         <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
           <form onSubmit={submitSearch} className="card space-y-3 p-4">
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-500" />
               <input className="input pl-9" placeholder='python api -senior' value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jobs" maxLength={200} />
             </div>
             <input className="input" placeholder="Location contains…" value={location} onChange={(e) => setLocation(e.target.value)} aria-label="Location" maxLength={100} />
@@ -156,7 +156,7 @@ export function JobsPage() {
 
         <section className="min-w-0 space-y-4" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-400">{page ? `${page.total} listing${page.total === 1 ? "" : "s"}` : " "}</p>
+            <p className="text-sm text-zinc-400">{page ? `${page.total} listing${page.total === 1 ? "" : "s"}` : " "}</p>
             <select
               className="input w-auto py-1.5"
               aria-label="Sort"
@@ -193,7 +193,7 @@ export function JobsPage() {
               <Button variant="secondary" size="sm" disabled={page.offset === 0} onClick={() => goTo(Math.max(0, page.offset - PAGE_SIZE))}>
                 Previous
               </Button>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-zinc-500">
                 {page.offset + 1}–{Math.min(page.offset + PAGE_SIZE, page.total)} of {page.total}
               </span>
               <Button variant="secondary" size="sm" disabled={page.offset + PAGE_SIZE >= page.total} onClick={() => goTo(page.offset + PAGE_SIZE)}>

@@ -45,7 +45,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=__version__,
-        description="Backend for CareerMatch, a job and career recommendation engine.",
+        description="Backend for CareerzAI, a job and career recommendation engine.",
         lifespan=lifespan,
     )
     register_exception_handlers(app)

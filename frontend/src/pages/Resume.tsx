@@ -121,18 +121,18 @@ export function ResumePage() {
           )}
           {progress !== null && (
             <Card>
-              <p className="text-sm text-slate-300">{progress < 1 ? "Uploading…" : "Extracting text and looking for skills…"}</p>
+              <p className="text-sm text-zinc-300">{progress < 1 ? "Uploading…" : "Extracting text and looking for skills…"}</p>
               <ProgressBar value={progress * 100} className="mt-2" />
             </Card>
           )}
           {uploadError && <Alert tone="red" title="Upload problem">{uploadError}</Alert>}
           <Card>
             <h2 className="text-sm font-semibold text-white">What happens to your file</h2>
-            <ul className="mt-2 space-y-1.5 text-xs text-slate-400">
-              <li>• Stored privately under a random name; only you can download it.</li>
-              <li>• Raw text isn't stored, only the suggestions below.</li>
-              <li>• No OCR: scanned or image-only PDFs give no suggestions.</li>
-              <li>• Deleting the resume or your account removes the file.</li>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-xs text-zinc-400">
+              <li>Stored privately under a random name; only you can download it.</li>
+              <li>Raw text isn't stored, only the suggestions below.</li>
+              <li>No OCR: scanned or image-only PDFs give no suggestions.</li>
+              <li>Deleting the resume or your account removes the file.</li>
             </ul>
           </Card>
         </div>
@@ -141,8 +141,8 @@ export function ResumePage() {
           {applied && <ApplyResult result={applied} />}
           {!resume ? (
             <Card className="flex h-full min-h-60 flex-col items-center justify-center text-center">
-              <FileIcon className="h-8 w-8 text-slate-600" />
-              <p className="mt-3 text-sm text-slate-400">Upload a resume to see extracted suggestions here.</p>
+              <FileIcon className="h-8 w-8 text-zinc-600" />
+              <p className="mt-3 text-sm text-zinc-400">Upload a resume to see extracted suggestions here.</p>
             </Card>
           ) : review && review.status !== "succeeded" ? (
             <Alert tone="amber" title={review.status === "no_text" ? "No text found" : "Text couldn't be extracted"}>
@@ -194,14 +194,14 @@ function Dropzone({ onFile, disabled }: { onFile: (f: File) => void; disabled?: 
       }}
       onDragLeave={() => setOver(false)}
       onDrop={drop}
-      className={`card flex flex-col items-center gap-3 border-2 border-dashed p-8 text-center transition ${over ? "border-electric-400/70 bg-electric-500/5" : "border-white/10"}`}
+      className={`card flex flex-col items-center gap-3 border-2 border-dashed p-8 text-center transition ${over ? "border-zinc-400 bg-white/[0.03]" : "border-white/10"}`}
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-electric-500/20 to-violet-500/20 text-electric-300">
+      <div className="flex h-12 w-12 items-center justify-center rounded-md border border-ink-600 text-zinc-200">
         <UploadIcon className="h-6 w-6" />
       </div>
-      <p className="text-sm text-slate-300">Drag a file here, or</p>
+      <p className="text-sm text-zinc-300">Drag a file here, or</p>
       <Button onClick={() => input.current?.click()} disabled={disabled}>Choose a file</Button>
-      <p className="text-xs text-slate-500">PDF or DOCX · up to 5 MB · 30 pages</p>
+      <p className="text-xs text-zinc-500">PDF or DOCX · up to 5 MB · 30 pages</p>
       <input
         ref={input}
         type="file"
@@ -237,12 +237,12 @@ function ResumeCard({
   return (
     <Card>
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-electric-500/15 text-electric-300">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.07] text-zinc-100">
           <FileIcon className="h-5 w-5" />
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-white" title={resume.filename}>{resume.filename}</p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-zinc-500">
             {resume.format.toUpperCase()} · {fileSize(resume.size_bytes)}
             {resume.page_count ? ` · ${resume.page_count} page${resume.page_count === 1 ? "" : "s"}` : ""} · {shortDate(resume.uploaded_at)}
           </p>
@@ -250,7 +250,7 @@ function ResumeCard({
             <Badge tone={statusTone[resume.extraction.status]}>
               {resume.extraction.status === "succeeded" ? "Text extracted" : resume.extraction.status === "no_text" ? "No text (scanned?)" : "Extraction failed"}
             </Badge>
-            {resume.applied_at && <Badge tone="violet">Applied {shortDate(resume.applied_at)}</Badge>}
+            {resume.applied_at && <Badge tone="strong">Applied {shortDate(resume.applied_at)}</Badge>}
           </div>
         </div>
       </div>
@@ -296,7 +296,7 @@ function ResumeCard({
 }
 
 function ConfidenceBadge({ level }: { level: Confidence }) {
-  const tone = level === "high" ? "green" : level === "medium" ? "blue" : "amber";
+  const tone = level === "high" ? "green" : level === "medium" ? "strong" : "amber";
   return <Badge tone={tone}>{level} confidence</Badge>;
 }
 
@@ -324,22 +324,22 @@ function Row({
   confidence?: Confidence;
 }) {
   return (
-    <div className={`rounded-xl border p-4 transition ${checked ? "border-electric-500/40 bg-electric-500/[0.04]" : "border-white/[0.07]"}`}>
+    <div className={`rounded-xl border p-4 transition ${checked ? "border-zinc-500 bg-white/[0.03]" : "border-white/[0.07]"}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label className="inline-flex items-center gap-2 text-sm font-medium text-white">
-          <input type="checkbox" className="h-4 w-4 accent-electric-500" checked={checked} onChange={(e) => onToggle(e.target.checked)} />
+          <input type="checkbox" className="h-4 w-4 accent-zinc-200" checked={checked} onChange={(e) => onToggle(e.target.checked)} />
           {label}
         </label>
         {confidence && <ConfidenceBadge level={confidence} />}
       </div>
       <div className="mt-3">{children}</div>
-      <p className="mt-2 text-xs text-slate-500">
-        Currently in your profile: <span className="text-slate-400">{current || "not set"}</span>
+      <p className="mt-2 text-xs text-zinc-500">
+        Currently in your profile: <span className="text-zinc-400">{current || "not set"}</span>
         {checked &&
           (unchanged ? (
-            <span className="text-slate-400"> · same as now, nothing changes</span>
+            <span className="text-zinc-400"> · same as now, nothing changes</span>
           ) : (
-            <span className="text-electric-300"> · will be replaced</span>
+            <span className="text-zinc-100"> · will be replaced</span>
           ))}
       </p>
     </div>
@@ -415,7 +415,7 @@ function ReviewForm({
 
   return (
     <div className="space-y-4">
-      <Alert tone="blue" title="Review before applying">{review.notice}</Alert>
+      <Alert tone="info" title="Review before applying">{review.notice}</Alert>
       {s.warnings.length > 0 && (
         <Alert tone="amber">
           <ul className="space-y-0.5">{s.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
@@ -425,22 +425,22 @@ function ReviewForm({
       {(s.name || s.contact.emails.length > 0 || s.contact.phones.length > 0 || s.contact.links.length > 0) && (
         <Card>
           <h2 className="text-sm font-semibold text-white">Personal details found</h2>
-          <p className="mt-1 text-xs text-slate-500">Shown for your review only. These are never added to your profile.</p>
+          <p className="mt-1 text-xs text-zinc-500">Shown for your review only. These are never added to your profile.</p>
           <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-            {s.name && <div><dt className="text-xs text-slate-500">Name</dt><dd className="text-slate-300">{s.name.value}</dd></div>}
-            {s.contact.emails.length > 0 && <div><dt className="text-xs text-slate-500">Email</dt><dd className="break-all text-slate-300">{s.contact.emails.join(", ")}</dd></div>}
-            {s.contact.phones.length > 0 && <div><dt className="text-xs text-slate-500">Phone</dt><dd className="text-slate-300">{s.contact.phones.join(", ")}</dd></div>}
-            {s.contact.links.length > 0 && <div><dt className="text-xs text-slate-500">Links</dt><dd className="break-all text-slate-300">{s.contact.links.join(", ")}</dd></div>}
+            {s.name && <div><dt className="text-xs text-zinc-500">Name</dt><dd className="text-zinc-300">{s.name.value}</dd></div>}
+            {s.contact.emails.length > 0 && <div><dt className="text-xs text-zinc-500">Email</dt><dd className="break-all text-zinc-300">{s.contact.emails.join(", ")}</dd></div>}
+            {s.contact.phones.length > 0 && <div><dt className="text-xs text-zinc-500">Phone</dt><dd className="text-zinc-300">{s.contact.phones.join(", ")}</dd></div>}
+            {s.contact.links.length > 0 && <div><dt className="text-xs text-zinc-500">Links</dt><dd className="break-all text-zinc-300">{s.contact.links.join(", ")}</dd></div>}
           </dl>
         </Card>
       )}
 
       <Card>
         <h2 className="font-semibold text-white">Profile details</h2>
-        <p className="mt-1 text-sm text-slate-400">Tick what you want to apply. You can edit each value first.</p>
+        <p className="mt-1 text-sm text-zinc-400">Tick what you want to apply. You can edit each value first.</p>
         <div className="mt-4 space-y-3">
           {!profile && (
-            <div className="rounded-xl border border-violet-400/30 bg-violet-500/[0.05] p-4">
+            <div className="rounded-xl border border-ink-500 bg-white/[0.03] p-4">
               <label className="label" htmlFor="stage">Career stage (needed to create your profile)</label>
               <select id="stage" className="input" value={stage} onChange={(e) => setStage(e.target.value as CareerStage)}>
                 {Object.entries(CAREER_STAGES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -469,7 +469,7 @@ function ReviewForm({
                 </select>
                 <input className="input" placeholder="Field of study" aria-label="Field of study" value={education.value.field} onChange={(e) => setEducation({ ...education, value: { ...education.value, field: e.target.value } })} />
               </div>
-              <p className="mt-2 text-xs text-slate-500">Found: “{s.education.evidence}”{s.education.in_progress && " (looks in progress)"}</p>
+              <p className="mt-2 text-xs text-zinc-500">Found: “{s.education.evidence}”{s.education.in_progress && " (looks in progress)"}</p>
             </Row>
           )}
           {s.years_experience && (
@@ -482,7 +482,7 @@ function ReviewForm({
               onToggle={(apply) => setYears({ ...years, apply })}
             >
               <input className="input sm:w-40" type="number" min={0} max={60} step={0.5} aria-label="Years of experience" value={years.value} onChange={(e) => setYears({ ...years, value: e.target.value })} />
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-zinc-500">
                 {s.years_experience.method === "stated" ? "Stated in your resume." : "Estimated from date ranges: check it, it may include unrelated roles."}
               </p>
               {yearsInvalid && <p className="mt-1 text-xs text-rose-300">Enter a number between 0 and 60.</p>}
@@ -494,18 +494,18 @@ function ReviewForm({
             </Row>
           )}
           {!s.job_titles.length && !s.education && !s.years_experience && !s.summary && (
-            <p className="text-sm text-slate-500">No profile details were recognised.</p>
+            <p className="text-sm text-zinc-500">No profile details were recognised.</p>
           )}
         </div>
       </Card>
 
       <Card>
         <h2 className="font-semibold text-white">Skills found ({s.skills.length})</h2>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-zinc-400">
           Choose a level for each skill you add: it's never guessed. Skills already in your profile are left unchanged.
         </p>
         {s.skills.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">No known skills were recognised. Add them on your profile page.</p>
+          <p className="mt-4 text-sm text-zinc-500">No known skills were recognised. Add them on your profile page.</p>
         ) : (
           <ul className="mt-4 divide-y divide-white/[0.05]">
             {s.skills.map((sk) => {
@@ -513,16 +513,16 @@ function ReviewForm({
               const choice = skills[sk.skill]!;
               return (
                 <li key={sk.skill} className="flex flex-wrap items-center gap-3 py-2.5">
-                  <label className={`inline-flex flex-1 items-center gap-2 text-sm ${have ? "text-slate-500" : "text-slate-200"}`}>
+                  <label className={`inline-flex flex-1 items-center gap-2 text-sm ${have ? "text-zinc-500" : "text-zinc-200"}`}>
                     <input
                       type="checkbox"
-                      className="h-4 w-4 accent-electric-500"
+                      className="h-4 w-4 accent-zinc-200"
                       disabled={have}
                       checked={choice.apply && !have}
                       onChange={(e) => setSkills({ ...skills, [sk.skill]: { ...choice, apply: e.target.checked } })}
                     />
                     {sk.name}
-                    {sk.matched.toLowerCase() !== sk.name.toLowerCase() && <span className="text-xs text-slate-500">(“{sk.matched}”)</span>}
+                    {sk.matched.toLowerCase() !== sk.name.toLowerCase() && <span className="text-xs text-zinc-500">(“{sk.matched}”)</span>}
                   </label>
                   {have ? (
                     <Badge><CheckIcon className="h-3 w-3" /> already in profile</Badge>
@@ -548,7 +548,7 @@ function ReviewForm({
       </Card>
 
       <div className="card sticky bottom-4 flex flex-wrap items-center justify-between gap-3 p-4">
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-zinc-300">
           {changeCount === 0 ? "Nothing selected." : `${changeCount} change${changeCount === 1 ? "" : "s"} will be applied to your profile.`}
           {!profile && changeCount > 0 && " A profile will be created."}
         </p>

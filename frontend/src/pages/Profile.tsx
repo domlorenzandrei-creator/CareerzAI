@@ -136,11 +136,11 @@ function CreateProfile({ onCreated }: { onCreated: (p: Profile) => void }) {
       {error && <Alert tone="red" className="mb-4">{error}</Alert>}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <div className="flex items-center gap-2 text-electric-300">
+          <div className="flex items-center gap-2 text-zinc-100">
             <UserIcon className="h-5 w-5" />
             <h2 className="font-semibold text-white">Start from scratch</h2>
           </div>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-zinc-400">
             Pick your career stage. It changes how matches are weighted (for example, students aren't expected to
             have work experience).
           </p>
@@ -149,10 +149,10 @@ function CreateProfile({ onCreated }: { onCreated: (p: Profile) => void }) {
               <label
                 key={s}
                 className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition ${
-                  stage === s ? "border-electric-500/60 bg-electric-500/10 text-white" : "border-white/10 text-slate-300 hover:border-white/20"
+                  stage === s ? "border-zinc-400 bg-white/[0.05] text-white" : "border-white/10 text-zinc-300 hover:border-white/20"
                 }`}
               >
-                <input type="radio" name="stage" className="accent-electric-500" checked={stage === s} onChange={() => setStage(s)} />
+                <input type="radio" name="stage" className="accent-zinc-200" checked={stage === s} onChange={() => setStage(s)} />
                 {CAREER_STAGES[s]}
               </label>
             ))}
@@ -168,7 +168,7 @@ function CreateProfile({ onCreated }: { onCreated: (p: Profile) => void }) {
         </Card>
         <Card>
           <h2 className="font-semibold text-white">Or start from an example</h2>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-zinc-400">
             Handy for exploring the demo. The example is saved to your own profile, and you can edit or remove
             anything afterwards.
           </p>
@@ -179,13 +179,13 @@ function CreateProfile({ onCreated }: { onCreated: (p: Profile) => void }) {
                 type="button"
                 disabled={!!busy}
                 onClick={() => create(ex)}
-                className="flex w-full items-center justify-between rounded-lg border border-white/10 px-4 py-3 text-left transition hover:border-violet-400/40 hover:bg-violet-500/5 disabled:opacity-50"
+                className="flex w-full items-center justify-between rounded-lg border border-white/10 px-4 py-3 text-left transition hover:border-ink-500 hover:bg-white/[0.03] disabled:opacity-50"
               >
                 <span>
                   <span className="block text-sm font-medium text-white">{ex.label}</span>
-                  <span className="block text-xs text-slate-400">{ex.description}</span>
+                  <span className="block text-xs text-zinc-400">{ex.description}</span>
                 </span>
-                {busy === ex.label ? <span className="text-xs text-slate-400">Creating…</span> : <Badge tone="violet">Use</Badge>}
+                {busy === ex.label ? <span className="text-xs text-zinc-400">Creating…</span> : <Badge tone="strong">Use</Badge>}
               </button>
             ))}
           </div>
@@ -384,12 +384,12 @@ function EditProfile({ profile, onChange }: { profile: Profile; onChange: (p: Pr
           <Card>
             <div className="flex items-baseline justify-between">
               <h2 className="font-semibold text-white">Profile completeness</h2>
-              <span className="text-sm font-semibold text-electric-300">{pct}%</span>
+              <span className="text-sm font-semibold text-zinc-100">{pct}%</span>
             </div>
             <ProgressBar value={pct} className="mt-3" />
             <ul className="mt-4 space-y-2 text-sm">
               {checklist.map((item) => (
-                <li key={item.label} className={`flex items-center gap-2 ${item.done ? "text-slate-300" : "text-slate-500"}`}>
+                <li key={item.label} className={`flex items-center gap-2 ${item.done ? "text-zinc-300" : "text-zinc-500"}`}>
                   <span className={`flex h-4 w-4 items-center justify-center rounded-full ${item.done ? "bg-emerald-500/20 text-emerald-300" : "border border-white/15"}`}>
                     {item.done && <CheckIcon className="h-3 w-3" />}
                   </span>
@@ -400,7 +400,7 @@ function EditProfile({ profile, onChange }: { profile: Profile; onChange: (p: Pr
           </Card>
           <Card>
             <h2 className="text-sm font-semibold text-white">Have a resume?</h2>
-            <p className="mt-1 text-xs text-slate-400">Extract skills and details, then choose what to apply.</p>
+            <p className="mt-1 text-xs text-zinc-400">Extract skills and details, then choose what to apply.</p>
             <LinkButton to="/app/resume" variant="secondary" size="sm" className="mt-3">
               <FileIcon className="h-4 w-4" /> Upload resume
             </LinkButton>
@@ -462,9 +462,9 @@ function SkillsEditor({ profile, onChange }: { profile: Profile; onChange: (p: P
     <Card>
       <div className="flex items-baseline justify-between">
         <h2 className="font-semibold text-white">Skills</h2>
-        <span className="text-xs text-slate-500">{profile.skills.length} / 100</span>
+        <span className="text-xs text-zinc-500">{profile.skills.length} / 100</span>
       </div>
-      <p className="mt-1 text-sm text-slate-400">
+      <p className="mt-1 text-sm text-zinc-400">
         Levels: 1 beginner · 2 elementary · 3 intermediate · 4 advanced · 5 expert. Matching compares them with
         what each job or career expects.
       </p>
@@ -478,14 +478,14 @@ function SkillsEditor({ profile, onChange }: { profile: Profile; onChange: (p: P
       </div>
       {error && <Alert tone="red" className="mt-3">{error}</Alert>}
       {sorted.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-dashed border-white/10 p-6 text-center text-sm text-slate-500">
+        <p className="mt-6 rounded-lg border border-dashed border-white/10 p-6 text-center text-sm text-zinc-500">
           No skills yet. Search above to add your first one.
         </p>
       ) : (
         <ul className="mt-4 divide-y divide-white/[0.05]">
           {sorted.map((entry) => (
             <li key={entry.id} className="flex items-center gap-3 py-2.5">
-              <span className="flex-1 text-sm text-slate-200">{entry.skill.name}</span>
+              <span className="flex-1 text-sm text-zinc-200">{entry.skill.name}</span>
               <select
                 className="input w-40 py-1.5"
                 value={entry.proficiency}
@@ -499,7 +499,7 @@ function SkillsEditor({ profile, onChange }: { profile: Profile; onChange: (p: P
                 type="button"
                 onClick={() => remove(entry)}
                 disabled={busyId === entry.id}
-                className="rounded-md p-2 text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-300"
+                className="rounded-md p-2 text-zinc-500 transition hover:bg-rose-500/10 hover:text-rose-300"
                 aria-label={`Remove ${entry.skill.name}`}
               >
                 <TrashIcon className="h-4 w-4" />

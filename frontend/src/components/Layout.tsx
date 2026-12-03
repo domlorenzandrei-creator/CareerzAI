@@ -11,7 +11,7 @@ import {
   MenuIcon,
   RouteIcon,
   SettingsIcon,
-  SparkIcon,
+  GitMergeIcon,
   UserIcon,
   XIcon,
 } from "./icons";
@@ -20,20 +20,20 @@ import { cx, LinkButton, Loading } from "./ui";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight text-white">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-electric-500 to-violet-glow shadow-lg shadow-violet-500/25">
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight text-zinc-50">
+      <span className="flex h-7 w-7 items-center justify-center rounded-md bg-zinc-50">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="#09090b" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 12.5l4.5 4.5L19 7.5" />
         </svg>
       </span>
-      {!compact && <span className="text-lg">CareerMatch</span>}
+      {!compact && <span className="text-[17px]">CareerzAI</span>}
     </span>
   );
 }
 
 const NAV: { to: string; label: string; icon: (p: { className?: string }) => ReactNode; end?: boolean }[] = [
   { to: "/app", label: "Dashboard", icon: HomeIcon, end: true },
-  { to: "/app/recommendations", label: "Job matches", icon: SparkIcon },
+  { to: "/app/recommendations", label: "Job matches", icon: GitMergeIcon },
   { to: "/app/careers", label: "Career paths", icon: RouteIcon },
   { to: "/app/jobs", label: "Browse jobs", icon: BriefcaseIcon },
   { to: "/app/saved", label: "Saved jobs", icon: BookmarkIcon },
@@ -53,10 +53,10 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cx(
-              "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
+              "group flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
               isActive
-                ? "bg-gradient-to-r from-electric-500/15 to-violet-500/10 text-white ring-1 ring-electric-500/25"
-                : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100",
+                ? "bg-ink-700 text-zinc-50 ring-1 ring-ink-600"
+                : "text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100",
             )
           }
         >
@@ -72,13 +72,13 @@ function UserBox() {
   const { user, logout } = useAuth();
   if (!user) return null;
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-      <p className="truncate text-sm font-medium text-slate-100">{user.is_guest ? "Guest session" : user.email}</p>
-      <p className="text-xs text-slate-500">{user.is_guest ? "Temporary demo account" : "Registered account"}</p>
+    <div className="rounded-xl border border-zinc-800 bg-white/[0.02] p-3">
+      <p className="truncate text-sm font-medium text-zinc-100">{user.is_guest ? "Guest session" : user.email}</p>
+      <p className="text-xs text-zinc-500">{user.is_guest ? "Temporary demo account" : "Registered account"}</p>
       <button
         type="button"
         onClick={() => logout()}
-        className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 transition hover:text-white"
+        className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-white"
       >
         <LogoutIcon className="h-3.5 w-3.5" /> Sign out
       </button>
@@ -91,7 +91,7 @@ function GuestBanner() {
   if (!user?.is_guest) return null;
   const expires = user.expires_at ? new Date(user.expires_at) : null;
   return (
-    <div className="border-b border-violet-400/20 bg-gradient-to-r from-violet-500/10 to-electric-500/10 px-4 py-2 text-center text-xs text-violet-200 sm:text-sm">
+    <div className="border-b border-ink-600 bg-ink-800 px-4 py-2 text-center text-xs text-zinc-300 sm:text-sm">
       You're exploring as a guest. This session and its data are deleted
       {expires ? ` after ${expires.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}` : " within 24 hours"}.{" "}
       <Link to="/register" className="font-medium text-white underline underline-offset-2">
@@ -107,7 +107,7 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="sr-only rounded-lg bg-electric-600 px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+      className="sr-only rounded-md bg-zinc-50 px-4 py-2 text-sm font-medium text-ink-900 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
     >
       Skip to content
     </a>
@@ -140,7 +140,7 @@ export function AppLayout() {
   return (
     <div className="min-h-screen lg:pl-64">
       <SkipLink />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/[0.06] bg-ink-950/80 p-4 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-zinc-800 bg-ink-900 p-4 lg:flex">
         <Link to="/app" className="mb-8 px-2 pt-1">
           <Logo />
         </Link>
@@ -150,14 +150,14 @@ export function AppLayout() {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.06] bg-ink-950/85 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-zinc-800 bg-ink-900 px-4 py-3 lg:hidden">
         <Link to="/app">
           <Logo />
         </Link>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-slate-300 hover:bg-white/5"
+          className="rounded-lg p-2 text-zinc-300 hover:bg-white/5"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -165,7 +165,7 @@ export function AppLayout() {
         </button>
       </header>
       {open && (
-        <div className="fixed inset-x-0 top-[57px] bottom-0 z-20 overflow-y-auto bg-ink-950/95 p-4 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-x-0 top-[57px] bottom-0 z-20 overflow-y-auto bg-ink-900 p-4 lg:hidden">
           <NavItems onNavigate={() => setOpen(false)} />
           <div className="mt-6">
             <UserBox />
@@ -195,7 +195,7 @@ export function AppLayout() {
 export function PublicHeader() {
   const { user } = useAuth();
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-ink-900/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-zinc-800 bg-ink-900">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link to="/">
           <Logo />

@@ -1,4 +1,4 @@
-# CLAUDE.md — CareerMatch
+# CLAUDE.md — CareerzAI
 
 This file guides Claude Code (and any human contributor) working in this repository.
 Read it fully before making changes. Keep it updated when decisions or status change.
@@ -7,7 +7,7 @@ Read it fully before making changes. Keep it updated when decisions or status ch
 
 ## 1. Project overview
 
-**CareerMatch** is a backend-first, AI-powered job and career recommendation engine, built as a
+**CareerzAI** is a backend-first, AI-powered job and career recommendation engine, built as a
 resume-worthy portfolio project for a future backend engineer.
 
 - **Primary deliverable:** a well-tested, well-documented FastAPI backend.

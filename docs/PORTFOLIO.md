@@ -1,12 +1,12 @@
-# CareerMatch: portfolio and interview notes
+# CareerzAI: portfolio and interview notes
 
-Notes for presenting CareerMatch to recruiters and interviewers: what it is, what's worth
+Notes for presenting CareerzAI to recruiters and interviewers: what it is, what's worth
 highlighting, the questions to expect, and honest answers. All numbers here were measured in
 this repository; nothing describes real users or production traffic, because there are none.
 
 ## One-paragraph description
 
-> CareerMatch is a backend-focused job and career recommendation platform built with FastAPI,
+> CareerzAI is a backend-focused job and career recommendation platform built with FastAPI,
 > PostgreSQL (pgvector) and SQLAlchemy, with a React + TypeScript frontend. It ranks job listings
 > and career paths for a candidate profile using hard eligibility rules, a career-stage-aware
 > weighted score and local semantic similarity, and explains every score component by
