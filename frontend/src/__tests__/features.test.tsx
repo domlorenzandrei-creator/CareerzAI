@@ -68,6 +68,17 @@ function page(items: RecommendationSummary[]) {
 }
 
 describe("job recommendations", () => {
+  it("shows the same whole number in the ring, its label and the summary", () => {
+    const summary = "Partial match: 47/100 compatibility with this listing.";
+    render(
+      <MemoryRouter>
+        <RecommendationCard item={{ ...REC, compatibility_score: 46.5, summary }} onChange={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("img", { name: "Compatibility 47 out of 100" })).toHaveTextContent("47");
+    expect(screen.getByText(summary)).toBeInTheDocument();
+  });
+
   it("shows score, eligibility, gaps and the sample label on each match", () => {
     render(
       <MemoryRouter>

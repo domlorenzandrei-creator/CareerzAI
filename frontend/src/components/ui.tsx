@@ -3,6 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Link } from "react-router";
 import type { LinkProps } from "react-router";
 import { errorMessage } from "../api/client";
+import { wholeScore } from "../lib/format";
 import { AlertIcon, CheckIcon, InfoIcon } from "./icons";
 
 const cx = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(" ");
@@ -212,7 +213,7 @@ export function ScoreRing({ score, size = 64, label }: { score: number | null; s
   const c = 2 * Math.PI * r;
   const value = score ?? 0;
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label ?? `Score ${score === null ? "not available" : Math.round(value)} out of 100`}>
+    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label ?? `Score ${score === null ? "not available" : wholeScore(value)} out of 100`}>
       <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
         <circle cx="32" cy="32" r={r} stroke="#27272a" strokeWidth="5" fill="none" />
         {score !== null && (
@@ -230,7 +231,7 @@ export function ScoreRing({ score, size = 64, label }: { score: number | null; s
         )}
       </svg>
       <span className="absolute inset-0 flex items-center justify-center font-mono text-sm font-medium text-zinc-50 tabular-nums">
-        {score === null ? "–" : Math.round(value)}
+        {score === null ? "–" : wholeScore(value)}
       </span>
     </div>
   );

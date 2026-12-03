@@ -27,6 +27,7 @@ from typing import Literal
 
 from app.shared.enums import CareerStage
 from app.shared.facts import CandidateFacts
+from app.shared.scores import whole_score
 
 CAREER_SCORING_VERSION = "career-v2"  # v2: skill alternatives + semantic similarity (M10)
 
@@ -609,7 +610,7 @@ def _summary(
             f"Not enough information to assess {role.name} yet: add skills, target roles or "
             "your field of study."
         )
-    head = f"{level.capitalize()} fit ({score:.0f}/100) for {role.name}."
+    head = f"{level.capitalize()} fit ({whole_score(score)}/100) for {role.name}."
     core_gaps = [g.slug for g in gaps if g.core]
     if readiness == "ready_now":
         return f"{head} You meet most core skills at the typical entry level."

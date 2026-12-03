@@ -8,7 +8,7 @@ import { isProfileMissing, NoProfile } from "../components/NoProfile";
 import { EligibilityBadge, FeedbackControls, SemanticBadge } from "../components/scoring";
 import { Alert, Badge, Button, EmptyState, ErrorState, LinkButton, Loading, PageHeader, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
-import { CATEGORIES, WORK_MODES } from "../lib/format";
+import { CATEGORIES, WORK_MODES, wholeScore } from "../lib/format";
 
 const PAGE_SIZE = 10;
 // Fit wording is deliberately different from the eligibility words ("Eligible", "Stretch"): fit says how
@@ -28,7 +28,7 @@ export function RecommendationCard({
     <article className={`card p-5 transition hover:border-ink-500 ${item.feedback?.verdict === "not_relevant" ? "opacity-60" : ""}`}>
       <div className="flex gap-4">
         <div className="flex flex-col items-center gap-1">
-          <ScoreRing score={item.compatibility_score} label={`Compatibility ${Math.round(item.compatibility_score)} out of 100`} />
+          <ScoreRing score={item.compatibility_score} label={`Compatibility ${wholeScore(item.compatibility_score)} out of 100`} />
           <span className="text-[11px] tracking-wide text-zinc-500 uppercase">fit</span>
         </div>
         <div className="min-w-0 flex-1">
@@ -63,7 +63,7 @@ export function RecommendationCard({
             <p className="mt-2 text-xs text-rose-300/90">{item.eligibility.reasons[0].message}</p>
           )}
           <p className="mt-2 text-xs text-zinc-500">
-            Potential after closing the listed gaps: <span className="text-zinc-300">{Math.round(item.potential_score)}/100</span>
+            Potential after closing the listed gaps: <span className="text-zinc-300">{wholeScore(item.potential_score)}/100</span>
           </p>
           {item.strengths.length > 0 && (
             <details className="group mt-2 text-xs">

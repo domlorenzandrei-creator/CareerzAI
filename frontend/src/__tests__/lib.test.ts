@@ -1,10 +1,30 @@
 import { describe, expect, it } from "vitest";
 import type { Profile } from "../api/types";
 import { loadSession, saveSession } from "../auth/storage";
-import { completeness, profileChecklist, salary } from "../lib/format";
+import { completeness, profileChecklist, salary, wholeScore } from "../lib/format";
 import { checkFile } from "../pages/Resume";
 
 const file = (name: string, size: number) => new File([new Uint8Array(size)], name);
+
+describe("whole-number scores", () => {
+  // Published (one-decimal) score → number shown. The backend's summaries use the same table:
+  // backend/tests/unit/test_scores.py. Change both together.
+  it.each([
+    [0, 0],
+    [0.4, 0],
+    [0.5, 1],
+    [46.4, 46],
+    [46.5, 47],
+    [46.6, 47],
+    [47.5, 48],
+    [74.5, 75],
+    [99.4, 99],
+    [99.5, 100],
+    [100, 100],
+  ])("shows %s as %s", (score, shown) => {
+    expect(wholeScore(score)).toBe(shown);
+  });
+});
 
 describe("resume file checks", () => {
   it("accepts PDF and DOCX within the limit", () => {

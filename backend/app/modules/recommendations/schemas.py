@@ -18,6 +18,7 @@ from app.modules.recommendations.models import (
 )
 from app.modules.recommendations.semantic import SemanticResult
 from app.shared.enums import JobCategory, WorkMode
+from app.shared.scores import published_score
 
 SUMMARY_STRENGTHS = 3
 SUMMARY_GAPS = 5
@@ -142,8 +143,8 @@ class _EvaluationFields(BaseModel):
                     ReasonRead(code=r.code, message=r.message) for r in ev.eligibility.reasons
                 ],
             ),
-            "compatibility_score": round(ev.compatibility.score, 1),
-            "potential_score": round(ev.potential, 1),
+            "compatibility_score": published_score(ev.compatibility.score),
+            "potential_score": published_score(ev.potential),
             "match_level": ev.match_level,
             "summary": ev.summary,
             "strengths": list(ev.strengths[:max_strengths]),

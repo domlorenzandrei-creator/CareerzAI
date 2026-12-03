@@ -9,7 +9,7 @@ import { NoProfile } from "../components/NoProfile";
 import { EligibilityBadge, SemanticBadge } from "../components/scoring";
 import { Alert, Card, ErrorState, LinkButton, Loading, PageHeader, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
-import { CAREER_STAGES, completeness, EDUCATION, FIT_LEVELS, profileChecklist, READINESS } from "../lib/format";
+import { CAREER_STAGES, completeness, EDUCATION, FIT_LEVELS, profileChecklist, READINESS, wholeScore } from "../lib/format";
 
 function Section({ title, to, linkLabel, children }: { title: string; to: string; linkLabel: string; children: ReactNode }) {
   return (
@@ -68,7 +68,7 @@ export function DashboardPage() {
       )}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat icon={<GitMergeIcon />} label="Matching listings" value={recs.data ? String(recs.data.total) : "–"} hint={recs.data ? `of ${recs.data.evaluated} evaluated` : "loading"} />
-        <Stat icon={<RouteIcon />} label="Top career fit" value={careers.data?.items[0] && careers.data.items[0].fit_level !== "unrated" ? `${Math.round(careers.data.items[0].fit_score)}` : "–"} hint={careers.data?.items[0]?.role.name ?? "add skills to see"} />
+        <Stat icon={<RouteIcon />} label="Top career fit" value={careers.data?.items[0] && careers.data.items[0].fit_level !== "unrated" ? `${wholeScore(careers.data.items[0].fit_score)}` : "–"} hint={careers.data?.items[0]?.role.name ?? "add skills to see"} />
         <Stat icon={<UserIcon />} label="Skills in profile" value={String(p.skills.length)} hint={p.education_level ? EDUCATION[p.education_level] : "education not set"} />
         <Stat icon={<BookmarkIcon />} label="Saved jobs" value={saved.data ? String(saved.data.total) : "–"} hint="bookmarked listings" />
       </div>

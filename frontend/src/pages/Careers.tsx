@@ -7,7 +7,7 @@ import { isProfileMissing } from "../components/NoProfile";
 import { SemanticBadge } from "../components/scoring";
 import { Alert, Badge, Card, ErrorState, LinkButton, Loading, PageHeader, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
-import { CATEGORIES, FIT_LEVELS, READINESS } from "../lib/format";
+import { CATEGORIES, FIT_LEVELS, READINESS, wholeScore } from "../lib/format";
 
 const FIT_TONE: Record<FitLevel, "green" | "strong" | "neutral"> = {
   strong: "green",
@@ -30,7 +30,7 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
   return (
     <article className="card flex flex-col p-5 transition hover:border-ink-500">
       <div className="flex items-start gap-4">
-        <ScoreRing score={unrated ? null : item.fit_score} label={unrated ? "Not enough data" : `Career fit ${Math.round(item.fit_score)} out of 100`} />
+        <ScoreRing score={unrated ? null : item.fit_score} label={unrated ? "Not enough data" : `Career fit ${wholeScore(item.fit_score)} out of 100`} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap gap-1.5">
             <Badge tone={FIT_TONE[item.fit_level]}>{FIT_LEVELS[item.fit_level]}</Badge>
@@ -64,11 +64,11 @@ export function CareerRecommendationCard({ item }: { item: CareerRecommendationS
       )}
       {item.stepping_stone && (
         <p className="mt-2 text-xs text-zinc-300">
-          Common first step: <Link className="underline underline-offset-2" to={`/app/careers/${item.stepping_stone.slug}`}>{item.stepping_stone.name}</Link> (fit {Math.round(item.stepping_stone.fit_score)})
+          Common first step: <Link className="underline underline-offset-2" to={`/app/careers/${item.stepping_stone.slug}`}>{item.stepping_stone.name}</Link> (fit {wholeScore(item.stepping_stone.fit_score)})
         </p>
       )}
       <div className="mt-auto flex items-center justify-between pt-4 text-xs text-zinc-500">
-        <span>Potential {Math.round(item.potential_score)}/100</span>
+        <span>Potential {wholeScore(item.potential_score)}/100</span>
         <LinkButton to={href} size="sm" variant="secondary">Explore path</LinkButton>
       </div>
     </article>

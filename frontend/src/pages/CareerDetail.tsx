@@ -7,7 +7,7 @@ import { isProfileMissing } from "../components/NoProfile";
 import { ScoreBreakdown } from "../components/scoring";
 import { Alert, Badge, Button, Card, useDocumentTitle, EmptyState, ErrorState, LinkButton, Loading, ProgressBar, ScoreRing } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
-import { CATEGORIES, FIT_LEVELS, PROFICIENCY, READINESS } from "../lib/format";
+import { CATEGORIES, FIT_LEVELS, PROFICIENCY, READINESS, wholeScore } from "../lib/format";
 
 type Loaded = { kind: "personal"; data: CareerRecommendationDetail } | { kind: "public"; data: CareerRole };
 
@@ -188,7 +188,7 @@ export function CareerDetailPage() {
             {rec.stepping_stone && (
               <Alert tone="info" title="A realistic first step">
                 <Link to={`/app/careers/${rec.stepping_stone.slug}`} className="underline underline-offset-2">{rec.stepping_stone.name}</Link>{" "}
-                fits you better right now ({Math.round(rec.stepping_stone.fit_score)}/100) and is a common way into {role.name}.
+                fits you better right now ({wholeScore(rec.stepping_stone.fit_score)}/100) and is a common way into {role.name}.
               </Alert>
             )}
             <Card>

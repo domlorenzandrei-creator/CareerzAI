@@ -14,6 +14,7 @@ from app.modules.career_paths.engine import (
 )
 from app.modules.career_paths.semantic import CareerSemanticResult
 from app.shared.enums import JobCategory
+from app.shared.scores import published_score
 
 SUMMARY_STRENGTHS = 3
 SUMMARY_GAPS = 5
@@ -237,8 +238,8 @@ class _CareerFitFields(BaseModel):
     ) -> dict:
         stone = ev.stepping_stone
         return {
-            "fit_score": round(ev.fit_score, 1),
-            "potential_score": round(ev.potential_score, 1),
+            "fit_score": published_score(ev.fit_score),
+            "potential_score": published_score(ev.potential_score),
             "fit_level": ev.fit_level,
             "readiness": ev.readiness,
             "core_skills_met": ev.core_met,
@@ -260,7 +261,7 @@ class _CareerFitFields(BaseModel):
                 for g in ev.skill_gaps[:max_gaps]
             ],
             "stepping_stone": SteppingStoneRead(
-                slug=stone.slug, name=stone.name, fit_score=round(stone.fit_score, 1)
+                slug=stone.slug, name=stone.name, fit_score=published_score(stone.fit_score)
             )
             if stone
             else None,

@@ -103,6 +103,14 @@ export function fileSize(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
+/**
+ * A 0-100 score as a whole number, halves up (46.5 → 47). Use it wherever a score is shown without
+ * decimals. Backend summaries follow the same rule (backend/app/shared/scores.py).
+ */
+export function wholeScore(score: number): number {
+  return Math.round(score);
+}
+
 export interface CompletenessItem {
   label: string;
   done: boolean;
