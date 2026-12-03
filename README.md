@@ -193,8 +193,8 @@ Screenshots show a guest session with the built-in example persona and the synth
 **Prerequisites:** Docker Desktop, Python 3.13+ (developed on 3.15), Node.js 20+ (developed on 26).
 
 ```powershell
-git clone https://github.com/domlorenzandrei-creator/CareerMatch.git
-cd CareerMatch
+git clone https://github.com/domlorenzandrei-creator/CareerzAI.git
+cd CareerzAI
 
 # 1. Configuration
 Copy-Item .env.example .env       # set POSTGRES_PASSWORD (same value inside DATABASE_URL) and JWT_SECRET_KEY:
@@ -220,7 +220,7 @@ npm run dev                               # http://localhost:5173 → click "Try
 
 On macOS/Linux use `source .venv/bin/activate` and `cp` instead of `Copy-Item`.
 
-The project was renamed to CareerzAI; the repository, database and container names still use the
+The project was renamed to CareerzAI; the database and container names still use the
 original `careermatch`.
 
 **Windows: port 5173 refused (`EACCES`)?** Hyper-V/Docker can reserve port ranges
