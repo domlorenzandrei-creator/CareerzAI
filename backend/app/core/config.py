@@ -23,7 +23,7 @@ class Settings(BaseSettings):
         extra="ignore",  # .env also holds docker-compose-only values (e.g. POSTGRES_PASSWORD)
     )
 
-    app_name: str = "CareerMatch API"
+    app_name: str = "CareerzAI API"
     environment: Literal["development", "test", "production"] = "development"
     api_v1_prefix: str = "/api/v1"
 
@@ -56,6 +56,18 @@ class Settings(BaseSettings):
     resume_max_pdf_pages: int = Field(default=30, gt=0)
     # Hard cap on any request body (multipart overhead included); checked before parsing.
     max_request_bytes: int = Field(default=6 * 1024 * 1024, gt=0)
+
+    # --- Abuse protection (per client IP, in-memory; see app/core/rate_limit.py) ---
+    rate_limit_enabled: bool = True
+    rate_limit_login_per_minute: int = Field(default=10, gt=0)
+    rate_limit_register_per_hour: int = Field(default=20, gt=0)
+    rate_limit_guest_per_hour: int = Field(default=30, gt=0)
+
+    # --- Frontend (Milestone 9) ---
+    # Browser origins allowed to call the API (JSON list in .env). Empty list = no CORS headers.
+    # The Vite dev server proxies /api, so CORS is only needed when the frontend calls the API
+    # on a different origin (e.g. VITE_API_BASE_URL=http://localhost:8000).
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     @computed_field  # type: ignore[prop-decorator]
     @property

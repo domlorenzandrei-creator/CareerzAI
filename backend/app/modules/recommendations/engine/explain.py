@@ -12,6 +12,7 @@ from app.modules.recommendations.engine.results import (
 )
 from app.shared.enums import CareerStage
 from app.shared.facts import CandidateFacts, JobFacts
+from app.shared.scores import whole_score
 
 MAX_STRENGTHS = 4
 MAX_SUGGESTIONS = 5
@@ -106,7 +107,7 @@ def suggestions(
 
 
 def summary(level: str, score: float, eligibility: Eligibility) -> str:
-    head = f"{level.capitalize()} match: {score:.0f}/100 compatibility with this listing."
+    head = f"{level.capitalize()} match: {whole_score(score)}/100 compatibility with this listing."
     if eligibility.status == "eligible":
         return f"{head} You meet its stated requirements."
     if eligibility.status == "stretch":

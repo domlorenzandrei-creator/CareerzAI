@@ -1,8 +1,9 @@
 """API shapes for recommendations. Converted from engine results (rounded for display)."""
 
+from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.modules.jobs.schemas import JobRead, JobSummary
 from app.modules.recommendations.engine.results import (
@@ -10,8 +11,14 @@ from app.modules.recommendations.engine.results import (
     JobEvaluation,
     WeightedComponent,
 )
+from app.modules.recommendations.models import (
+    FeedbackReason,
+    FeedbackVerdict,
+    RecommendationFeedback,
+)
 from app.modules.recommendations.semantic import SemanticResult
 from app.shared.enums import JobCategory, WorkMode
+from app.shared.scores import published_score
 
 SUMMARY_STRENGTHS = 3
 SUMMARY_GAPS = 5
@@ -26,6 +33,37 @@ class RecommendationFilters(BaseModel):
     min_score: Annotated[float, Field(ge=0, le=100)] = 0
     category: list[JobCategory] = Field(default_factory=list)
     work_mode: list[WorkMode] = Field(default_factory=list)
+    include_dismissed: bool = Field(
+        default=False, description="Also list jobs you marked as not relevant"
+    )
+
+
+# --- feedback --------------------------------------------------------------------------------
+
+
+class FeedbackWrite(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    verdict: FeedbackVerdict
+    reason: FeedbackReason | None = Field(
+        default=None, description="Optional, only with verdict=not_relevant"
+    )
+
+    @model_validator(mode="after")
+    def _reason_only_when_not_relevant(self) -> "FeedbackWrite":
+        if self.reason is not None and self.verdict != FeedbackVerdict.NOT_RELEVANT:
+            raise ValueError("reason is only allowed with verdict 'not_relevant'")
+        return self
+
+
+class FeedbackRead(BaseModel):
+    verdict: FeedbackVerdict
+    reason: FeedbackReason | None
+    updated_at: datetime
+
+    @classmethod
+    def from_model(cls, fb: RecommendationFeedback) -> "FeedbackRead":
+        return cls(verdict=fb.verdict, reason=fb.reason, updated_at=fb.updated_at)
 
 
 class SemanticStatusRead(BaseModel):
@@ -105,8 +143,8 @@ class _EvaluationFields(BaseModel):
                     ReasonRead(code=r.code, message=r.message) for r in ev.eligibility.reasons
                 ],
             ),
-            "compatibility_score": round(ev.compatibility.score, 1),
-            "potential_score": round(ev.potential, 1),
+            "compatibility_score": published_score(ev.compatibility.score),
+            "potential_score": published_score(ev.potential),
             "match_level": ev.match_level,
             "summary": ev.summary,
             "strengths": list(ev.strengths[:max_strengths]),
@@ -124,17 +162,32 @@ class _EvaluationFields(BaseModel):
         }
 
 
-class RecommendationSummary(_EvaluationFields):
+class _UserState(BaseModel):
+    saved: bool = Field(default=False, description="In your saved jobs")
+    feedback: FeedbackRead | None = Field(default=None, description="Your verdict, if any")
+
+
+class RecommendationSummary(_UserState, _EvaluationFields):
     job: JobSummary
 
     @classmethod
-    def build(cls, job: JobSummary, ev: JobEvaluation) -> "RecommendationSummary":
+    def build(
+        cls,
+        job: JobSummary,
+        ev: JobEvaluation,
+        *,
+        saved: bool = False,
+        feedback: FeedbackRead | None = None,
+    ) -> "RecommendationSummary":
         return cls(
-            job=job, **cls._fields(ev, max_strengths=SUMMARY_STRENGTHS, max_gaps=SUMMARY_GAPS)
+            job=job,
+            saved=saved,
+            feedback=feedback,
+            **cls._fields(ev, max_strengths=SUMMARY_STRENGTHS, max_gaps=SUMMARY_GAPS),
         )
 
 
-class RecommendationDetail(_EvaluationFields):
+class RecommendationDetail(_UserState, _EvaluationFields):
     job: JobRead
     data_completeness: float = Field(description="0–1 share of the scoring that had enough data")
     components: list[ComponentRead]
@@ -145,10 +198,19 @@ class RecommendationDetail(_EvaluationFields):
 
     @classmethod
     def build(
-        cls, job: JobRead, ev: JobEvaluation, version: str, semantic: SemanticStatusRead
+        cls,
+        job: JobRead,
+        ev: JobEvaluation,
+        version: str,
+        semantic: SemanticStatusRead,
+        *,
+        saved: bool = False,
+        feedback: FeedbackRead | None = None,
     ) -> "RecommendationDetail":
         return cls(
             job=job,
+            saved=saved,
+            feedback=feedback,
             **cls._fields(ev, max_strengths=None, max_gaps=None),
             data_completeness=round(ev.compatibility.data_completeness, 3),
             components=[ComponentRead.from_engine(c) for c in ev.compatibility.components],
@@ -165,6 +227,9 @@ class RecommendationPage(BaseModel):
     offset: int
     evaluated: int = Field(description="Active jobs evaluated")
     ineligible: int = Field(description="Evaluated jobs whose hard requirements you don't meet")
+    dismissed: int = Field(
+        default=0, description="Jobs hidden because you marked them as not relevant"
+    )
     scoring_version: str
     semantic: SemanticStatusRead
     disclaimer: str = DISCLAIMER

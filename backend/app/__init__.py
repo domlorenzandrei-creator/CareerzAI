@@ -1,3 +1,3 @@
-"""CareerMatch backend application package."""
+"""CareerzAI backend application package."""
 
 __version__ = "0.1.0"

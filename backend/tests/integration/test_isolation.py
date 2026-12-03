@@ -31,6 +31,8 @@ PUBLIC_ENDPOINTS = {
     ("GET", "/api/v1/skills"),  # shared reference vocabulary, contains no user data
     ("GET", "/api/v1/jobs"),  # public catalogue (active listings), contains no user data
     ("GET", "/api/v1/jobs/{job_id}"),
+    ("GET", "/api/v1/career-roles"),  # curated career reference data, contains no user data
+    ("GET", "/api/v1/career-roles/{slug}"),
 }
 
 

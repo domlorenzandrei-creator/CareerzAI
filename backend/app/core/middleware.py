@@ -74,3 +74,52 @@ class RequestSizeLimitMiddleware:
         except _TooLarge:
             if not started:
                 await _send_413(send)
+
+
+# --- security headers ------------------------------------------------------------------------
+
+_COMMON_HEADERS = [
+    (b"x-content-type-options", b"nosniff"),
+    (b"x-frame-options", b"DENY"),
+    (b"referrer-policy", b"no-referrer"),
+    (b"cross-origin-opener-policy", b"same-origin"),
+]
+# JSON responses never need to load anything. The interactive docs (/docs, /redoc) load
+# Swagger UI / ReDoc from a CDN, so they're left without a CSP.
+_API_CSP = (b"content-security-policy", b"default-src 'none'; frame-ancestors 'none'")
+_NO_STORE = (b"cache-control", b"no-store")
+_DOC_PATHS = ("/docs", "/redoc", "/openapi.json")
+
+
+class SecurityHeadersMiddleware:
+    """Adds defensive headers to every HTTP response.
+
+    Personal endpoints (/me..., /auth...) also get `Cache-Control: no-store`, so profiles,
+    resumes and tokens aren't kept in browser or proxy caches (unless the route set its own).
+    """
+
+    def __init__(self, app: ASGIApp, api_prefix: str) -> None:
+        self.app = app
+        self.private_prefixes = (f"{api_prefix}/me", f"{api_prefix}/auth")
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        path: str = scope.get("path", "")
+        extra = list(_COMMON_HEADERS)
+        if not path.startswith(_DOC_PATHS):
+            extra.append(_API_CSP)
+        private = path.startswith(self.private_prefixes)
+
+        async def send_with_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                present = {name.lower() for name, _ in headers}
+                headers += [(k, v) for k, v in extra if k not in present]
+                if private and b"cache-control" not in present:
+                    headers.append(_NO_STORE)
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)

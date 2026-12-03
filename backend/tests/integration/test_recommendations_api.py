@@ -109,8 +109,9 @@ def test_ranked_recommendations(client: TestClient, catalogue, backend_dev) -> N
     assert top["match_level"] == "strong"
     assert set(top) == {
         "job", "eligibility", "compatibility_score", "potential_score", "match_level",
-        "summary", "strengths", "skill_gaps",
+        "summary", "strengths", "skill_gaps", "saved", "feedback",
     }  # fmt: skip
+    assert top["saved"] is False and top["feedback"] is None
     assert top["job"]["is_sample"] is True
     assert [g["name"] for g in top["skill_gaps"]] == ["Docker"]
 

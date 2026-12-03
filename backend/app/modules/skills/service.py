@@ -95,3 +95,8 @@ def seed_skills(db: Session, entries: list[SkillSeed]) -> SeedResult:
         db.flush()
     db.commit()
     return result
+
+
+def names_by_slug(db: Session) -> dict[str, str]:
+    """Display name for every skill slug in the vocabulary."""
+    return repository.names_by_slug(db)

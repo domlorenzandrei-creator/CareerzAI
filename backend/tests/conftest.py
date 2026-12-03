@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.core.database import get_db
+from app.core.rate_limit import rate_limits
 from app.main import app
 from app.modules.resumes.storage import LocalResumeStorage, override_resume_storage
 from app.modules.skills.models import Skill
@@ -47,6 +48,23 @@ def resume_storage(tmp_path) -> Iterator[LocalResumeStorage]:
     override_resume_storage(storage)
     yield storage
     override_resume_storage(None)
+
+
+@pytest.fixture(autouse=True)
+def _rate_limits_off_by_default():
+    """Many tests register/log in repeatedly from the same test client address. Rate limiting is
+    off unless a test opts in with the `rate_limited` fixture; counters never leak between tests."""
+    rate_limits.enabled = False
+    rate_limits.reset()
+    yield
+    rate_limits.enabled = get_settings().rate_limit_enabled
+    rate_limits.reset()
+
+
+@pytest.fixture
+def rate_limited():
+    rate_limits.enabled = True
+    return rate_limits
 
 
 @pytest.fixture

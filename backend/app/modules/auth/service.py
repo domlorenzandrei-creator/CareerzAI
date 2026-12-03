@@ -57,6 +57,18 @@ def start_guest_session(db: Session) -> GuestSessionResponse:
     )
 
 
+def convert_guest(db: Session, user: User, *, email: str, password: str) -> GuestSessionResponse:
+    """Register the calling guest with an email and password, keeping all their data."""
+    users_service.convert_guest(
+        db, user, email=email, password_hash=security.hash_password(password)
+    )
+    token, expires_at = security.create_access_token(user.id)
+    logger.info("Guest converted to registered account: id=%s", user.id)
+    return GuestSessionResponse(
+        access_token=token, expires_at=expires_at, user=UserRead.model_validate(user)
+    )
+
+
 def get_user_from_token(db: Session, token: str) -> User:
     """Verify the token, then re-check the user in the DB on every request.
 

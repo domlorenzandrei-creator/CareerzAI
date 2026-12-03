@@ -1,0 +1,553 @@
+{
+  "version": "2026-12-03",
+  "notes": "Curated career-role reference data for CareerzAI. Skill entries use slugs from skills.json. 'level' is the proficiency (1-5) typically expected for a first job in the role; 'alternatives' are skills that satisfy the same requirement (any one of them counts). Hand-written for this project; not derived from any trained model or labour-market dataset.",
+  "roles": [
+    {
+      "slug": "backend-developer",
+      "name": "Backend Developer",
+      "category": "backend",
+      "aliases": ["backend engineer", "back-end developer", "back end developer", "server-side developer", "software engineer (backend)"],
+      "summary": "Builds the server-side logic, APIs and data storage that web and mobile applications rely on.",
+      "responsibilities": [
+        "Design and implement APIs used by web and mobile clients",
+        "Model data and write efficient database queries",
+        "Write automated tests and review teammates' code",
+        "Monitor, debug and improve services running in production"
+      ],
+      "core_skills": [
+        {"skill": "python", "level": 3, "alternatives": ["java", "csharp", "go", "nodejs", "php", "ruby", "kotlin"]},
+        {"skill": "sql", "level": 3},
+        {"skill": "rest-api", "level": 3},
+        {"skill": "git", "level": 2},
+        {"skill": "postgresql", "level": 2, "alternatives": ["mysql"]}
+      ],
+      "recommended_skills": ["fastapi", "django", "spring-boot", "express", "docker", "testing", "redis", "linux", "ci-cd"],
+      "entry_skills": ["python", "sql", "git", "rest-api"],
+      "transferable_skills": ["problem-solving", "technical-writing", "teamwork"],
+      "field_keywords": ["computer science", "software", "information technology", "computer engineering", "information systems"],
+      "entry_friendly": true,
+      "related_roles": ["python-developer", "api-developer", "full-stack-developer", "devops-engineer", "data-engineer"],
+      "stepping_stones": [],
+      "entry_pathways": ["Backend or software engineering internship", "Junior Backend Developer", "QA or support engineer moving into development"],
+      "learning_steps": [
+        {"title": "Learn one backend language well", "skills": ["python", "git"], "detail": "Python, Java, C#, Go, Node.js or similar: write small programs, then larger projects tracked in Git."},
+        {"title": "Understand databases and SQL", "skills": ["sql", "postgresql"], "detail": "Design tables, write joins and aggregations, and learn indexes and transactions."},
+        {"title": "Build a REST API", "skills": ["rest-api", "fastapi"], "detail": "Create a CRUD API with validation, authentication and error handling."},
+        {"title": "Test and containerise it", "skills": ["testing", "docker"], "detail": "Add automated tests and run the API and its database with Docker."},
+        {"title": "Ship a portfolio project", "skills": ["ci-cd", "linux"], "detail": "Deploy the project, add CI and document the design decisions in a README."}
+      ],
+      "certifications": ["AWS Certified Cloud Practitioner (optional)", "PostgreSQL or Python vendor courses (optional)"],
+      "learning_topics": ["HTTP and REST design", "Authentication and authorisation", "Database indexing and transactions", "Caching", "Logging and monitoring"]
+    },
+    {
+      "slug": "python-developer",
+      "name": "Python Developer",
+      "category": "backend",
+      "aliases": ["python engineer", "python programmer", "python software developer"],
+      "summary": "Writes Python applications, automation scripts and services across web, data and tooling work.",
+      "responsibilities": [
+        "Develop and maintain Python applications and scripts",
+        "Automate repetitive tasks and data processing",
+        "Integrate third-party services and libraries",
+        "Write tests and readable, maintainable code"
+      ],
+      "core_skills": [
+        {"skill": "python", "level": 3},
+        {"skill": "git", "level": 2},
+        {"skill": "sql", "level": 2},
+        {"skill": "testing", "level": 2}
+      ],
+      "recommended_skills": ["django", "flask", "fastapi", "pandas", "linux", "bash", "docker", "rest-api"],
+      "entry_skills": ["python", "git", "testing"],
+      "transferable_skills": ["problem-solving", "excel", "technical-writing"],
+      "field_keywords": ["computer science", "software", "information technology", "engineering", "mathematics"],
+      "entry_friendly": true,
+      "related_roles": ["backend-developer", "api-developer", "data-engineer", "data-analyst"],
+      "stepping_stones": [],
+      "entry_pathways": ["Junior Python Developer", "Automation or scripting role in an IT team", "Internship with a Python stack"],
+      "learning_steps": [
+        {"title": "Master Python fundamentals", "skills": ["python"], "detail": "Data structures, functions, classes, modules and the standard library."},
+        {"title": "Version control and testing", "skills": ["git", "testing"], "detail": "Use Git branches and pull requests; write pytest tests for your code."},
+        {"title": "Work with data", "skills": ["sql", "pandas"], "detail": "Read and write databases and files; clean and transform data."},
+        {"title": "Pick a framework", "skills": ["django", "flask", "fastapi"], "detail": "Build a small web app or API with one framework."},
+        {"title": "Automate on Linux", "skills": ["linux", "bash"], "detail": "Schedule scripts, handle files and environments on a Linux machine."}
+      ],
+      "certifications": ["PCEP / PCAP Python certifications (optional)"],
+      "learning_topics": ["Virtual environments and packaging", "Type hints", "Error handling and logging", "Working with APIs"]
+    },
+    {
+      "slug": "api-developer",
+      "name": "API Developer",
+      "category": "backend",
+      "aliases": ["api engineer", "integration developer", "integration engineer", "api integration developer"],
+      "summary": "Designs, builds and documents APIs and integrations that connect systems and partners.",
+      "responsibilities": [
+        "Design clear, versioned API contracts",
+        "Implement and secure API endpoints",
+        "Integrate external services and handle failures gracefully",
+        "Write API documentation and examples for consumers"
+      ],
+      "core_skills": [
+        {"skill": "rest-api", "level": 3},
+        {"skill": "python", "level": 2, "alternatives": ["java", "csharp", "go", "nodejs", "php", "ruby", "kotlin"]},
+        {"skill": "sql", "level": 2},
+        {"skill": "git", "level": 2}
+      ],
+      "recommended_skills": ["graphql", "fastapi", "express", "microservices", "testing", "docker", "technical-writing"],
+      "entry_skills": ["rest-api", "python", "git"],
+      "transferable_skills": ["technical-writing", "communication", "problem-solving"],
+      "field_keywords": ["computer science", "software", "information technology", "information systems"],
+      "entry_friendly": true,
+      "related_roles": ["backend-developer", "python-developer", "full-stack-developer"],
+      "stepping_stones": [],
+      "entry_pathways": ["Junior Backend or Integration Developer", "Technical support engineer working with APIs"],
+      "learning_steps": [
+        {"title": "Understand HTTP deeply", "skills": ["rest-api"], "detail": "Methods, status codes, headers, idempotency and pagination."},
+        {"title": "Build an API in one language", "skills": ["python", "fastapi", "git"], "detail": "Validation, authentication, errors and generated OpenAPI docs, tracked in Git."},
+        {"title": "Persist data safely", "skills": ["sql"], "detail": "Transactions, constraints and avoiding injection."},
+        {"title": "Explore other API styles", "skills": ["graphql", "microservices"], "detail": "Compare REST with GraphQL and service-to-service communication."},
+        {"title": "Document and test the contract", "skills": ["testing", "technical-writing"], "detail": "Write contract tests and consumer-friendly documentation."}
+      ],
+      "certifications": [],
+      "learning_topics": ["OpenAPI specifications", "OAuth 2.0 and tokens", "Rate limiting", "Webhooks", "API versioning"]
+    },
+    {
+      "slug": "frontend-developer",
+      "name": "Frontend Developer",
+      "category": "frontend",
+      "aliases": ["frontend engineer", "front-end developer", "front end developer", "ui developer", "web developer", "react developer"],
+      "summary": "Builds the user interfaces people interact with in the browser, with attention to usability and accessibility.",
+      "responsibilities": [
+        "Build responsive, accessible user interfaces",
+        "Turn designs into reusable components",
+        "Connect interfaces to backend APIs",
+        "Test and optimise performance across browsers and devices"
+      ],
+      "core_skills": [
+        {"skill": "html", "level": 3},
+        {"skill": "css", "level": 3},
+        {"skill": "javascript", "level": 3},
+        {"skill": "react", "level": 2, "alternatives": ["vue", "angular"]},
+        {"skill": "git", "level": 2}
+      ],
+      "recommended_skills": ["typescript", "tailwind", "nextjs", "testing", "figma", "ui-ux-design", "rest-api"],
+      "entry_skills": ["html", "css", "javascript", "git"],
+      "transferable_skills": ["ui-ux-design", "figma", "communication"],
+      "field_keywords": ["computer science", "information technology", "multimedia", "design", "software"],
+      "entry_friendly": true,
+      "related_roles": ["full-stack-developer", "backend-developer"],
+      "stepping_stones": [],
+      "entry_pathways": ["Frontend internship", "Junior Frontend or Web Developer", "Web designer moving into development"],
+      "learning_steps": [
+        {"title": "HTML and CSS foundations", "skills": ["html", "css"], "detail": "Semantic markup, layouts with flexbox and grid, responsive design."},
+        {"title": "JavaScript fundamentals", "skills": ["javascript", "git"], "detail": "DOM, events, async code and fetching data from APIs."},
+        {"title": "A component framework", "skills": ["react"], "detail": "Components, state, effects and routing in React."},
+        {"title": "Type safety and styling at scale", "skills": ["typescript", "tailwind"], "detail": "Add TypeScript and a consistent styling system."},
+        {"title": "Quality and polish", "skills": ["testing", "ui-ux-design"], "detail": "Component tests, accessibility checks and performance budgets."}
+      ],
+      "certifications": [],
+      "learning_topics": ["Web accessibility (WCAG)", "Browser developer tools", "Performance optimisation", "State management"]
+    },
+    {
+      "slug": "full-stack-developer",
+      "name": "Full-Stack Developer",
+      "category": "fullstack",
+      "aliases": ["full stack developer", "fullstack developer", "full-stack engineer", "full stack engineer", "software developer", "software engineer"],
+      "summary": "Works across the frontend and backend to deliver complete features, from database to user interface.",
+      "responsibilities": [
+        "Build features end to end: UI, API and database",
+        "Make pragmatic trade-offs across the stack",
+        "Deploy and maintain applications",
+        "Collaborate with designers and product owners"
+      ],
+      "core_skills": [
+        {"skill": "javascript", "level": 3},
+        {"skill": "react", "level": 2, "alternatives": ["vue", "angular"]},
+        {"skill": "sql", "level": 2},
+        {"skill": "rest-api", "level": 2},
+        {"skill": "html", "level": 2},
+        {"skill": "css", "level": 2},
+        {"skill": "git", "level": 2}
+      ],
+      "recommended_skills": ["typescript", "nodejs", "python", "postgresql", "docker", "nextjs", "testing", "express"],
+      "entry_skills": ["javascript", "html", "css", "git", "sql"],
+      "transferable_skills": ["problem-solving", "project-management", "communication"],
+      "field_keywords": ["computer science", "software", "information technology", "computer engineering"],
+      "entry_friendly": true,
+      "related_roles": ["frontend-developer", "backend-developer", "api-developer"],
+      "stepping_stones": [],
+      "entry_pathways": ["Junior Full-Stack Developer", "Frontend or backend developer broadening their skills", "Bootcamp graduate with portfolio projects"],
+      "learning_steps": [
+        {"title": "Web foundations", "skills": ["html", "css", "javascript"], "detail": "Build static pages, then interactive ones with JavaScript."},
+        {"title": "A frontend framework", "skills": ["react", "git"], "detail": "Build a multi-page React application tracked in Git."},
+        {"title": "A backend and a database", "skills": ["nodejs", "sql", "rest-api"], "detail": "Create the API your frontend calls and store data in SQL."},
+        {"title": "Deploy it", "skills": ["docker", "postgresql"], "detail": "Containerise and deploy the app with a real database."},
+        {"title": "Harden the project", "skills": ["typescript", "testing"], "detail": "Add types and tests across the stack."}
+      ],
+      "certifications": [],
+      "learning_topics": ["Authentication flows", "API design", "Deployment and hosting", "Web security basics (OWASP Top 10)"]
+    },
+    {
+      "slug": "data-analyst",
+      "name": "Data Analyst",
+      "category": "data",
+      "aliases": ["business analyst", "reporting analyst", "bi analyst", "business intelligence analyst", "junior data analyst"],
+      "summary": "Turns raw data into reports, dashboards and insights that help teams make decisions.",
+      "responsibilities": [
+        "Collect, clean and validate data",
+        "Query databases to answer business questions",
+        "Build dashboards and recurring reports",
+        "Present findings clearly to non-technical stakeholders"
+      ],
+      "core_skills": [
+        {"skill": "sql", "level": 3},
+        {"skill": "excel", "level": 3},
+        {"skill": "data-analysis", "level": 3},
+        {"skill": "data-visualization", "level": 2, "alternatives": ["power-bi", "tableau"]},
+        {"skill": "statistics", "level": 2}
+      ],
+      "recommended_skills": ["python", "pandas", "communication", "r"],
+      "entry_skills": ["excel", "sql", "data-analysis"],
+      "transferable_skills": ["excel", "communication", "problem-solving", "sales", "digital-marketing", "project-management"],
+      "field_keywords": ["statistics", "mathematics", "economics", "business", "accountancy", "finance", "information systems", "computer science", "data"],
+      "entry_friendly": true,
+      "related_roles": ["data-engineer", "data-scientist", "python-developer"],
+      "stepping_stones": [],
+      "entry_pathways": ["Junior Data or Reporting Analyst", "Analyst role inside your current department", "Operations or finance role with heavy spreadsheet work"],
+      "learning_steps": [
+        {"title": "Spreadsheet analysis", "skills": ["excel"], "detail": "Formulas, pivot tables, lookups and charts."},
+        {"title": "SQL for analysis", "skills": ["sql"], "detail": "Filtering, joins, grouping and window functions."},
+        {"title": "Statistics essentials", "skills": ["statistics", "data-analysis"], "detail": "Descriptive statistics, distributions and avoiding misleading conclusions."},
+        {"title": "Dashboards and storytelling", "skills": ["data-visualization", "power-bi", "tableau"], "detail": "Build a dashboard that answers a real question."},
+        {"title": "Python for analysis", "skills": ["python", "pandas"], "detail": "Automate cleaning and analysis with pandas notebooks."}
+      ],
+      "certifications": ["Microsoft Power BI Data Analyst (PL-300) (optional)", "Google Data Analytics Certificate (optional)"],
+      "learning_topics": ["Data cleaning", "KPIs and metrics", "A/B test basics", "Presenting insights"]
+    },
+    {
+      "slug": "data-engineer",
+      "name": "Data Engineer",
+      "category": "data",
+      "aliases": ["etl developer", "big data engineer", "analytics engineer", "data platform engineer"],
+      "summary": "Builds and runs the pipelines and storage that move data reliably from sources to analysts and models.",
+      "responsibilities": [
+        "Build batch and streaming data pipelines",
+        "Model data warehouses and data lakes",
+        "Monitor data quality and pipeline reliability",
+        "Work with analysts and scientists on their data needs"
+      ],
+      "core_skills": [
+        {"skill": "sql", "level": 3},
+        {"skill": "python", "level": 3},
+        {"skill": "postgresql", "level": 2, "alternatives": ["mysql"]},
+        {"skill": "git", "level": 2},
+        {"skill": "linux", "level": 2}
+      ],
+      "recommended_skills": ["pandas", "docker", "aws", "gcp", "azure", "bash", "ci-cd", "data-analysis"],
+      "entry_skills": ["sql", "python", "git"],
+      "transferable_skills": ["data-analysis", "excel", "problem-solving"],
+      "field_keywords": ["computer science", "information technology", "software", "statistics", "mathematics", "data"],
+      "entry_friendly": false,
+      "related_roles": ["backend-developer", "data-analyst", "data-scientist", "cloud-engineer"],
+      "stepping_stones": ["data-analyst", "backend-developer", "python-developer"],
+      "entry_pathways": ["Data or backend engineering internship", "Junior Data Engineer in a larger data team", "Data Analyst or Backend Developer moving into pipelines"],
+      "learning_steps": [
+        {"title": "Strong SQL and Python", "skills": ["sql", "python", "git"], "detail": "Complex queries plus Python scripts for moving and transforming data."},
+        {"title": "Databases and modelling", "skills": ["postgresql"], "detail": "Normalisation vs dimensional models; indexes and query plans."},
+        {"title": "Pipelines and scheduling", "skills": ["linux", "bash", "pandas"], "detail": "Build an ETL job and schedule it; handle failures and retries."},
+        {"title": "Cloud data services", "skills": ["aws", "gcp", "azure", "docker"], "detail": "Object storage, managed warehouses and containerised jobs."}
+      ],
+      "certifications": ["Google Cloud Professional Data Engineer (later career)", "AWS Certified Data Engineer – Associate (optional)"],
+      "learning_topics": ["ETL vs ELT", "Data warehousing", "Orchestration tools", "Data quality checks", "Streaming basics"]
+    },
+    {
+      "slug": "data-scientist",
+      "name": "Data Scientist",
+      "category": "ai_ml",
+      "aliases": ["junior data scientist", "applied scientist", "quantitative analyst"],
+      "summary": "Uses statistics and machine learning to answer questions, build predictive models and measure their impact.",
+      "responsibilities": [
+        "Frame business problems as data questions",
+        "Explore data and engineer features",
+        "Build, evaluate and explain statistical and ML models",
+        "Communicate results and their limitations"
+      ],
+      "core_skills": [
+        {"skill": "python", "level": 3},
+        {"skill": "statistics", "level": 3},
+        {"skill": "machine-learning", "level": 2},
+        {"skill": "pandas", "level": 3},
+        {"skill": "sql", "level": 2}
+      ],
+      "recommended_skills": ["scikit-learn", "numpy", "data-visualization", "deep-learning", "r", "data-analysis", "communication"],
+      "entry_skills": ["python", "statistics", "pandas", "sql"],
+      "transferable_skills": ["data-analysis", "excel", "communication"],
+      "field_keywords": ["statistics", "mathematics", "physics", "computer science", "economics", "data", "engineering"],
+      "entry_friendly": false,
+      "related_roles": ["data-analyst", "machine-learning-engineer", "data-engineer"],
+      "stepping_stones": ["data-analyst", "python-developer"],
+      "entry_pathways": ["Data Analyst growing into modelling work", "Graduate programme in data science", "Research assistant role using statistics"],
+      "learning_steps": [
+        {"title": "Statistics foundations", "skills": ["statistics"], "detail": "Probability distributions, hypothesis testing, regression and experimental design."},
+        {"title": "Python data stack", "skills": ["python", "pandas", "numpy", "sql"], "detail": "Query, load, clean and explore datasets in notebooks."},
+        {"title": "Classical machine learning", "skills": ["machine-learning", "scikit-learn"], "detail": "Train, validate and compare models; avoid data leakage."},
+        {"title": "Communicate results", "skills": ["data-visualization", "communication"], "detail": "Explain model results and uncertainty to non-specialists."}
+      ],
+      "certifications": [],
+      "learning_topics": ["Model evaluation metrics", "Feature engineering", "Experiment design", "Bias and fairness"]
+    },
+    {
+      "slug": "machine-learning-engineer",
+      "name": "Machine Learning Engineer",
+      "category": "ai_ml",
+      "aliases": ["ml engineer", "mlops engineer", "machine learning developer", "ai engineer"],
+      "summary": "Takes machine learning models from experiments to reliable production systems.",
+      "responsibilities": [
+        "Train and evaluate machine learning models",
+        "Build training and serving pipelines",
+        "Deploy, monitor and retrain models in production",
+        "Optimise models for latency and cost"
+      ],
+      "core_skills": [
+        {"skill": "python", "level": 3},
+        {"skill": "machine-learning", "level": 3},
+        {"skill": "scikit-learn", "level": 2},
+        {"skill": "deep-learning", "level": 2},
+        {"skill": "git", "level": 2},
+        {"skill": "docker", "level": 2}
+      ],
+      "recommended_skills": ["numpy", "pandas", "nlp", "fastapi", "aws", "gcp", "kubernetes", "ci-cd", "statistics"],
+      "entry_skills": ["python", "machine-learning", "git"],
+      "transferable_skills": ["statistics", "data-analysis", "problem-solving"],
+      "field_keywords": ["computer science", "artificial intelligence", "mathematics", "statistics", "computer engineering", "data"],
+      "entry_friendly": false,
+      "related_roles": ["data-scientist", "ai-application-developer", "backend-developer", "data-engineer"],
+      "stepping_stones": ["data-scientist", "backend-developer", "python-developer"],
+      "entry_pathways": ["Backend Developer or Data Scientist moving into ML systems", "ML internship or research assistant role", "Junior ML Engineer in a larger team"],
+      "learning_steps": [
+        {"title": "Python and maths for ML", "skills": ["python", "numpy", "statistics", "git"], "detail": "Linear algebra, statistics and vectorised Python in a Git repository."},
+        {"title": "Classical ML end to end", "skills": ["machine-learning", "scikit-learn"], "detail": "Pipelines, cross-validation and model selection."},
+        {"title": "Deep learning", "skills": ["deep-learning", "nlp"], "detail": "Neural networks with a modern framework; transfer learning."},
+        {"title": "Serve models in production", "skills": ["docker", "fastapi", "ci-cd"], "detail": "Wrap a model in an API, containerise it and automate deployment."},
+        {"title": "Run ML on the cloud", "skills": ["aws", "gcp", "kubernetes"], "detail": "Managed training, model registries and monitoring for drift."}
+      ],
+      "certifications": ["Google Cloud Professional Machine Learning Engineer (later career)", "AWS Certified Machine Learning Engineer – Associate (optional)"],
+      "learning_topics": ["MLOps", "Model monitoring and drift", "Experiment tracking", "Model optimisation"]
+    },
+    {
+      "slug": "ai-application-developer",
+      "name": "AI Application Developer",
+      "category": "ai_ml",
+      "aliases": ["ai developer", "llm application developer", "generative ai developer", "ai software engineer", "ai integration developer"],
+      "summary": "Builds applications on top of existing AI models: search, assistants, document processing and automation.",
+      "responsibilities": [
+        "Integrate language and embedding models into products",
+        "Build retrieval and search features over documents",
+        "Evaluate AI output quality and add safeguards",
+        "Design APIs and user flows around AI features"
+      ],
+      "core_skills": [
+        {"skill": "python", "level": 3, "alternatives": ["typescript", "javascript"]},
+        {"skill": "rest-api", "level": 3},
+        {"skill": "nlp", "level": 2},
+        {"skill": "git", "level": 2},
+        {"skill": "machine-learning", "level": 2}
+      ],
+      "recommended_skills": ["fastapi", "postgresql", "docker", "deep-learning", "react", "testing", "cybersecurity"],
+      "entry_skills": ["python", "rest-api", "git"],
+      "transferable_skills": ["technical-writing", "product-management", "problem-solving"],
+      "field_keywords": ["computer science", "artificial intelligence", "software", "information technology", "data"],
+      "entry_friendly": true,
+      "related_roles": ["machine-learning-engineer", "backend-developer", "full-stack-developer", "api-developer"],
+      "stepping_stones": ["backend-developer", "python-developer"],
+      "entry_pathways": ["Backend Developer adding AI features", "Junior AI or Automation Developer", "Internship on an AI product team"],
+      "learning_steps": [
+        {"title": "Solid backend foundations", "skills": ["python", "rest-api", "git"], "detail": "Build and test APIs; handle errors and timeouts from external services."},
+        {"title": "Text processing and embeddings", "skills": ["nlp", "machine-learning"], "detail": "Tokenisation, embeddings, similarity search and their limits."},
+        {"title": "Retrieval over your own data", "skills": ["postgresql", "fastapi"], "detail": "Store vectors (e.g. pgvector) and build a search or Q&A feature."},
+        {"title": "Evaluate and secure AI features", "skills": ["testing", "cybersecurity"], "detail": "Test output quality, handle prompt injection and protect user data."}
+      ],
+      "certifications": [],
+      "learning_topics": ["Embeddings and vector search", "Retrieval-augmented generation", "Evaluating AI output", "AI safety and privacy basics"]
+    },
+    {
+      "slug": "cybersecurity-analyst",
+      "name": "Cybersecurity Analyst",
+      "category": "cybersecurity",
+      "aliases": ["security analyst", "soc analyst", "information security analyst", "cyber security analyst", "junior penetration tester"],
+      "summary": "Protects an organisation's systems by monitoring for threats, investigating incidents and reducing risk.",
+      "responsibilities": [
+        "Monitor alerts and investigate suspicious activity",
+        "Respond to and document security incidents",
+        "Assess vulnerabilities and recommend fixes",
+        "Help teams follow security policies and best practices"
+      ],
+      "core_skills": [
+        {"skill": "cybersecurity", "level": 3},
+        {"skill": "networking", "level": 3},
+        {"skill": "linux", "level": 2},
+        {"skill": "communication", "level": 2}
+      ],
+      "recommended_skills": ["python", "bash", "aws", "azure", "sql", "technical-writing", "problem-solving"],
+      "entry_skills": ["networking", "linux", "cybersecurity"],
+      "transferable_skills": ["customer-service", "technical-writing", "problem-solving", "communication"],
+      "field_keywords": ["cybersecurity", "information security", "computer science", "information technology", "networking", "computer engineering"],
+      "entry_friendly": true,
+      "related_roles": ["systems-administrator", "it-support-specialist", "cloud-engineer"],
+      "stepping_stones": ["it-support-specialist", "systems-administrator"],
+      "entry_pathways": ["SOC Analyst (Tier 1)", "IT Support or Systems Administrator moving into security", "Security internship"],
+      "learning_steps": [
+        {"title": "Networking fundamentals", "skills": ["networking"], "detail": "TCP/IP, DNS, ports, firewalls and reading packet captures."},
+        {"title": "Operating systems", "skills": ["linux"], "detail": "Users, permissions, processes and logs on Linux and Windows."},
+        {"title": "Security foundations", "skills": ["cybersecurity"], "detail": "Common attacks, the CIA triad, vulnerability management and incident response."},
+        {"title": "Scripting for security", "skills": ["python", "bash"], "detail": "Automate log searches and simple investigation tasks."},
+        {"title": "Report clearly", "skills": ["communication", "technical-writing"], "detail": "Write incident reports that non-specialists can act on."}
+      ],
+      "certifications": ["CompTIA Security+", "CompTIA Network+", "ISC2 Certified in Cybersecurity (CC)"],
+      "learning_topics": ["SIEM and log analysis", "Incident response", "Vulnerability scanning", "Identity and access management"]
+    },
+    {
+      "slug": "cloud-engineer",
+      "name": "Cloud Engineer",
+      "category": "cloud_devops",
+      "aliases": ["cloud administrator", "cloud architect", "aws engineer", "azure engineer", "cloud support engineer"],
+      "summary": "Designs, builds and operates infrastructure on cloud platforms such as AWS, Azure or Google Cloud.",
+      "responsibilities": [
+        "Provision and manage cloud infrastructure",
+        "Automate infrastructure with code",
+        "Keep systems secure, monitored and cost-efficient",
+        "Support teams deploying applications to the cloud"
+      ],
+      "core_skills": [
+        {"skill": "linux", "level": 3},
+        {"skill": "networking", "level": 2},
+        {"skill": "aws", "level": 2, "alternatives": ["azure", "gcp"]},
+        {"skill": "bash", "level": 2},
+        {"skill": "git", "level": 2}
+      ],
+      "recommended_skills": ["terraform", "docker", "kubernetes", "python", "ci-cd", "cybersecurity"],
+      "entry_skills": ["linux", "networking", "aws"],
+      "transferable_skills": ["customer-service", "problem-solving", "technical-writing"],
+      "field_keywords": ["computer science", "information technology", "computer engineering", "networking", "electronics"],
+      "entry_friendly": false,
+      "related_roles": ["devops-engineer", "systems-administrator", "cybersecurity-analyst", "data-engineer"],
+      "stepping_stones": ["systems-administrator", "it-support-specialist"],
+      "entry_pathways": ["Cloud support associate", "Systems Administrator or IT Support moving to the cloud", "Junior Cloud Engineer after a cloud certification and projects"],
+      "learning_steps": [
+        {"title": "Linux and networking", "skills": ["linux", "networking", "bash"], "detail": "Administer Linux servers and understand subnets, routing and DNS."},
+        {"title": "One cloud provider", "skills": ["aws", "azure", "gcp"], "detail": "Compute, storage, networking and identity on one platform."},
+        {"title": "Infrastructure as code", "skills": ["terraform", "git"], "detail": "Describe infrastructure in versioned code."},
+        {"title": "Containers and automation", "skills": ["docker", "ci-cd", "python"], "detail": "Deploy containerised apps and automate routine tasks."}
+      ],
+      "certifications": ["AWS Certified Cloud Practitioner", "AWS Certified Solutions Architect – Associate", "Microsoft Azure Fundamentals (AZ-900)"],
+      "learning_topics": ["Identity and access management", "Cost management", "High availability", "Monitoring and alerting"]
+    },
+    {
+      "slug": "devops-engineer",
+      "name": "DevOps Engineer",
+      "category": "cloud_devops",
+      "aliases": ["site reliability engineer", "sre", "platform engineer", "build and release engineer", "devops"],
+      "summary": "Automates how software is built, tested, deployed and run, so teams can ship reliably and often.",
+      "responsibilities": [
+        "Build and maintain CI/CD pipelines",
+        "Containerise and orchestrate applications",
+        "Manage infrastructure as code",
+        "Improve monitoring, reliability and incident response"
+      ],
+      "core_skills": [
+        {"skill": "linux", "level": 3},
+        {"skill": "docker", "level": 3},
+        {"skill": "ci-cd", "level": 2},
+        {"skill": "git", "level": 3},
+        {"skill": "bash", "level": 2}
+      ],
+      "recommended_skills": ["kubernetes", "terraform", "aws", "azure", "gcp", "python", "networking", "testing"],
+      "entry_skills": ["linux", "git", "docker"],
+      "transferable_skills": ["problem-solving", "technical-writing", "teamwork"],
+      "field_keywords": ["computer science", "information technology", "software", "computer engineering"],
+      "entry_friendly": false,
+      "related_roles": ["cloud-engineer", "systems-administrator", "backend-developer"],
+      "stepping_stones": ["systems-administrator", "backend-developer", "cloud-engineer"],
+      "entry_pathways": ["Developer or Systems Administrator taking on deployment work", "Junior DevOps or Build Engineer", "DevOps internship"],
+      "learning_steps": [
+        {"title": "Linux, shell and Git", "skills": ["linux", "bash", "git"], "detail": "Comfortable on the command line; branching and merging workflows."},
+        {"title": "Containers", "skills": ["docker"], "detail": "Write Dockerfiles, use compose and understand images and volumes."},
+        {"title": "Continuous integration and delivery", "skills": ["ci-cd", "testing"], "detail": "Automate tests and deployments for a real project."},
+        {"title": "Orchestration and infrastructure as code", "skills": ["kubernetes", "terraform"], "detail": "Run containers in a cluster; provision infrastructure from code."},
+        {"title": "Cloud platforms", "skills": ["aws", "azure", "gcp"], "detail": "Deploy your pipeline's output to a cloud provider."}
+      ],
+      "certifications": ["Certified Kubernetes Administrator (CKA) (later career)", "HashiCorp Terraform Associate (optional)"],
+      "learning_topics": ["Observability (logs, metrics, traces)", "Release strategies", "Incident management", "Secrets management"]
+    },
+    {
+      "slug": "it-support-specialist",
+      "name": "IT Support Specialist",
+      "category": "it_support",
+      "aliases": ["it support", "help desk technician", "helpdesk support", "technical support specialist", "desktop support", "service desk analyst", "it technician"],
+      "summary": "Keeps people productive by solving hardware, software and account problems and maintaining everyday IT.",
+      "responsibilities": [
+        "Respond to support tickets and calls",
+        "Set up and troubleshoot computers, accounts and software",
+        "Document fixes in a knowledge base",
+        "Escalate complex issues to specialist teams"
+      ],
+      "core_skills": [
+        {"skill": "customer-service", "level": 3},
+        {"skill": "communication", "level": 3},
+        {"skill": "networking", "level": 2},
+        {"skill": "problem-solving", "level": 3}
+      ],
+      "recommended_skills": ["linux", "technical-writing", "bash", "azure", "cybersecurity", "jira", "excel"],
+      "entry_skills": ["customer-service", "communication", "problem-solving"],
+      "transferable_skills": ["customer-service", "communication", "sales", "teamwork"],
+      "field_keywords": ["information technology", "computer science", "computer engineering", "electronics", "networking"],
+      "entry_friendly": true,
+      "related_roles": ["systems-administrator", "cybersecurity-analyst", "cloud-engineer"],
+      "stepping_stones": [],
+      "entry_pathways": ["Help desk or service desk role", "Call-centre technical support", "IT internship or on-the-job training"],
+      "learning_steps": [
+        {"title": "Customer-facing troubleshooting", "skills": ["customer-service", "communication", "problem-solving"], "detail": "Structured troubleshooting and explaining fixes in plain language."},
+        {"title": "Computer and network basics", "skills": ["networking"], "detail": "Hardware, operating systems, IP addressing, Wi-Fi and printers."},
+        {"title": "Document and track work", "skills": ["technical-writing", "jira"], "detail": "Use a ticketing system and write knowledge-base articles."},
+        {"title": "Grow towards administration", "skills": ["linux", "azure", "cybersecurity"], "detail": "Manage users and devices centrally; learn security hygiene."}
+      ],
+      "certifications": ["CompTIA A+", "Google IT Support Professional Certificate (optional)", "ITIL 4 Foundation (optional)"],
+      "learning_topics": ["Windows and macOS administration", "Active Directory / Entra ID basics", "Ticketing and SLAs", "Remote support tools"]
+    },
+    {
+      "slug": "systems-administrator",
+      "name": "Systems Administrator",
+      "category": "it_support",
+      "aliases": ["system administrator", "sysadmin", "network administrator", "infrastructure administrator", "it administrator"],
+      "summary": "Installs, configures and maintains the servers, networks and core services an organisation runs on.",
+      "responsibilities": [
+        "Maintain servers, user accounts and core services",
+        "Apply updates, back up systems and test restores",
+        "Monitor performance and fix outages",
+        "Automate routine administration tasks"
+      ],
+      "core_skills": [
+        {"skill": "linux", "level": 3},
+        {"skill": "networking", "level": 3},
+        {"skill": "bash", "level": 2},
+        {"skill": "problem-solving", "level": 3}
+      ],
+      "recommended_skills": ["azure", "aws", "cybersecurity", "python", "docker", "technical-writing", "customer-service"],
+      "entry_skills": ["linux", "networking", "problem-solving"],
+      "transferable_skills": ["customer-service", "problem-solving", "technical-writing"],
+      "field_keywords": ["information technology", "computer science", "computer engineering", "networking", "electronics"],
+      "entry_friendly": false,
+      "related_roles": ["it-support-specialist", "cloud-engineer", "devops-engineer", "cybersecurity-analyst"],
+      "stepping_stones": ["it-support-specialist"],
+      "entry_pathways": ["IT Support Specialist promoted into administration", "Junior Systems or Network Administrator", "NOC technician"],
+      "learning_steps": [
+        {"title": "Operating system administration", "skills": ["linux"], "detail": "Install, configure and secure Linux and Windows servers."},
+        {"title": "Networking in depth", "skills": ["networking"], "detail": "VLANs, routing, DNS, DHCP and VPNs."},
+        {"title": "Automate administration", "skills": ["bash", "python", "problem-solving"], "detail": "Script user management, backups and health checks; troubleshoot methodically."},
+        {"title": "Security and cloud", "skills": ["cybersecurity", "azure", "aws"], "detail": "Harden systems and manage hybrid or cloud infrastructure."}
+      ],
+      "certifications": ["CompTIA Network+", "CompTIA Linux+ (optional)", "Microsoft Azure Administrator (AZ-104) (optional)"],
+      "learning_topics": ["Backup and recovery", "Virtualisation", "Directory services", "Patch management"]
+    }
+  ]
+}

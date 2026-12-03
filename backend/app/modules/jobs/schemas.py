@@ -34,7 +34,7 @@ from app.shared.schema_types import (
 )
 
 SAMPLE_NOTICE = (
-    "Sample listing: synthetic data created for the CareerMatch demo. "
+    "Sample listing: synthetic data created for the CareerzAI demo. "
     "This is not a real job opening and cannot be applied to."
 )
 EXTERNAL_NOTICE = (

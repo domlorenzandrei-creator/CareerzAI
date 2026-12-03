@@ -33,6 +33,10 @@ var/
 node_modules/
 frontend/dist/
 *.local
+# Playwright output (reports, traces and screenshots from e2e runs)
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
 
 # --- Editors / OS ---
 .vscode/*

@@ -5,17 +5,22 @@ import uuid
 
 from sqlalchemy.orm import Session
 
+from app.core.exceptions import NotFoundError
 from app.modules.jobs import service as jobs_service
 from app.modules.jobs.schemas import SAMPLE_NOTICE, JobRead, JobSummary
 from app.modules.profiles import service as profiles_service
-from app.modules.recommendations import engine, semantic
+from app.modules.recommendations import engine, repository, semantic
+from app.modules.recommendations.models import FeedbackVerdict
 from app.modules.recommendations.schemas import (
+    FeedbackRead,
+    FeedbackWrite,
     RecommendationDetail,
     RecommendationFilters,
     RecommendationPage,
     RecommendationSummary,
     SemanticStatusRead,
 )
+from app.modules.saved_jobs import service as saved_jobs_service
 
 
 def recommend(
@@ -29,15 +34,31 @@ def recommend(
 
     ranked = engine.rank(candidate, facts, include_ineligible=True, signals_by_job=sem.signals())
     ineligible = sum(1 for _, ev in ranked if ev.eligibility.status == "ineligible")
-    selected = [
+    feedback = repository.feedback_by_job(db, user_id)
+    dismissed = {
+        job_id for job_id, fb in feedback.items() if fb.verdict == FeedbackVerdict.NOT_RELEVANT
+    }
+    eligible_enough = [
         (job, ev)
         for job, ev in ranked
         if (filters.include_ineligible or ev.eligibility.status != "ineligible")
         and ev.compatibility.score >= filters.min_score
     ]
+    selected = [
+        (job, ev)
+        for job, ev in eligible_enough
+        if filters.include_dismissed or job.id not in dismissed
+    ]
     page = selected[filters.offset : filters.offset + filters.limit]
+    saved = saved_jobs_service.saved_job_ids(db, user_id, [job.id for job, _ in page])
     items = [
-        RecommendationSummary.build(JobSummary.from_job(by_id[job.id]), ev) for job, ev in page
+        RecommendationSummary.build(
+            JobSummary.from_job(by_id[job.id]),
+            ev,
+            saved=job.id in saved,
+            feedback=FeedbackRead.from_model(feedback[job.id]) if job.id in feedback else None,
+        )
+        for job, ev in page
     ]
     return RecommendationPage(
         items=items,
@@ -46,6 +67,7 @@ def recommend(
         offset=filters.offset,
         evaluated=len(facts),
         ineligible=ineligible,
+        dismissed=len(eligible_enough) - len(selected),
         scoring_version=engine.SCORING_VERSION,
         semantic=SemanticStatusRead.from_result(sem),
         notice=SAMPLE_NOTICE if any(by_id[job.id].is_sample for job, _ in page) else None,
@@ -60,9 +82,34 @@ def explain(db: Session, user_id: uuid.UUID, job_id: uuid.UUID) -> Recommendatio
     evaluation = engine.evaluate(
         candidate, jobs_service.to_job_facts(job), signals=sem.signals().get(job.id)
     )
+    fb = repository.get_feedback(db, user_id, job_id)
     return RecommendationDetail.build(
         JobRead.from_job(job),
         evaluation,
         engine.SCORING_VERSION,
         SemanticStatusRead.from_result(sem),
+        saved=bool(saved_jobs_service.saved_job_ids(db, user_id, [job_id])),
+        feedback=FeedbackRead.from_model(fb) if fb else None,
     )
+
+
+# --- feedback --------------------------------------------------------------------------------
+
+
+def set_feedback(
+    db: Session, user_id: uuid.UUID, job_id: uuid.UUID, data: FeedbackWrite
+) -> FeedbackRead:
+    """Record (or change) the caller's verdict on an active job. Scores are never changed."""
+    jobs_service.get_job(db, job_id)  # active listings only; 404 otherwise
+    repository.upsert_feedback(db, user_id, job_id, data.verdict, data.reason)
+    db.commit()
+    fb = repository.get_feedback(db, user_id, job_id)
+    assert fb is not None
+    db.refresh(fb)
+    return FeedbackRead.from_model(fb)
+
+
+def clear_feedback(db: Session, user_id: uuid.UUID, job_id: uuid.UUID) -> None:
+    if repository.delete_feedback(db, user_id, job_id) == 0:
+        raise NotFoundError("No feedback for this job", code="feedback_not_found")
+    db.commit()

@@ -47,6 +47,30 @@ def create_guest_user(db: Session, *, now: datetime | None = None) -> User:
     return user
 
 
+def convert_guest(db: Session, user: User, *, email: str, password_hash: str) -> User:
+    """Turn the caller's guest account into a registered one IN PLACE.
+
+    Same user id, so the profile, skills, resume, saved jobs and feedback are kept as they are.
+    The expiry is removed, so the guest purge no longer applies.
+    """
+    if not user.is_guest:
+        raise ConflictError("This account is already registered", code="not_a_guest")
+    email = normalize_email(email)
+    if repository.get_by_email(db, email) is not None:
+        raise ConflictError("Email is already registered", code="email_taken")
+    # All four columns change together to satisfy the guest-xor-registered CHECK constraint.
+    user.email = email
+    user.hashed_password = password_hash
+    user.is_guest = False
+    user.expires_at = None
+    try:
+        db.commit()
+    except IntegrityError as exc:  # concurrent registration took the email
+        db.rollback()
+        raise ConflictError("Email is already registered", code="email_taken") from exc
+    return user
+
+
 def set_admin(db: Session, email: str, is_admin: bool) -> User:
     """Grant/revoke catalogue admin rights. Operator-only (CLI); no API endpoint calls this."""
     user = repository.get_by_email(db, normalize_email(email))

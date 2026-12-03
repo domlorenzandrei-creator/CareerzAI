@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00.000Z",
+  "title": "Design System: CareerzAI",
+  "extensions": {
+    "colorMeta": {
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Zinc Page",
+        "canonical": "#09090b",
+        "tonalRamp": [
+          "#09090b",
+          "#0e0e11",
+          "#121215",
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#84848e",
+          "#a1a1aa"
+        ]
+      },
+      "text-primary": {
+        "role": "primary",
+        "displayName": "Off-White",
+        "canonical": "#fafafa",
+        "tonalRamp": [
+          "#3f3f46",
+          "#71717a",
+          "#84848e",
+          "#a1a1aa",
+          "#d4d4d8",
+          "#e4e4e7",
+          "#f4f4f5",
+          "#fafafa"
+        ]
+      },
+      "score-strong": {
+        "role": "tertiary",
+        "displayName": "Signal Emerald",
+        "canonical": "#10b981",
+        "tonalRamp": [
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#10b981",
+          "#34d399",
+          "#6ee7b7",
+          "#a7f3d0",
+          "#d1fae5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The landing headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Content and descriptions at 14px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase form labels and table heads."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Weights, points, totals in monospace."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 24px 48px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Confirm dialogs over a 70% black backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Hover and focus colour changes on buttons, inputs and nav."
+      },
+      {
+        "name": "progress-fill",
+        "value": "500ms ease-out",
+        "purpose": "Progress bar width changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid off-white call to action.",
+      "html": "<button class=\"ds-btn-primary\">Save profile</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 16px; border:0; border-radius:6px; font:500 14px Inter, system-ui, sans-serif; color:#09090b; background:#fafafa; cursor:pointer; transition:background .15s; } .ds-btn-primary:hover { background:#e4e4e7; } .ds-btn-primary:focus-visible { outline:2px solid #d4d4d8; outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-bordered neutral action.",
+      "html": "<button class=\"ds-btn-secondary\">Full breakdown</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 16px; border:1px solid #27272a; border-radius:6px; font:500 14px Inter, system-ui, sans-serif; color:#f4f4f5; background:transparent; cursor:pointer; transition:background .15s, border-color .15s; } .ds-btn-secondary:hover { border-color:#3f3f46; background:rgb(255 255 255 / .04); } .ds-btn-secondary:focus-visible { outline:2px solid #d4d4d8; outline-offset:2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Page-coloured field with a zinc focus ring.",
+      "html": "<label class=\"ds-label\" for=\"ds-i\">Current title</label><input id=\"ds-i\" class=\"ds-input\" placeholder=\"e.g. Junior developer\">",
+      "css": ".ds-label { display:block; margin-bottom:6px; font:500 12px Inter, system-ui, sans-serif; letter-spacing:.025em; text-transform:uppercase; color:#a1a1aa; } .ds-input { width:100%; box-sizing:border-box; padding:8px 12px; border:1px solid #27272a; border-radius:6px; background:#09090b; color:#f4f4f5; font:14px Inter, system-ui, sans-serif; transition:border-color .15s, box-shadow .15s; } .ds-input::placeholder { color:#84848e; } .ds-input:focus { outline:none; border-color:#a1a1aa; box-shadow:0 0 0 2px rgb(161 161 170 / .2); }"
+    },
+    {
+      "name": "Nav Item",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Sidebar link; the active one has a raised zinc fill.",
+      "html": "<a class=\"ds-nav ds-nav-active\" href=\"#\">Job matches</a>",
+      "css": ".ds-nav { display:flex; align-items:center; gap:12px; padding:8px 12px; border-radius:6px; font:500 14px Inter, system-ui, sans-serif; color:#a1a1aa; text-decoration:none; transition:background .15s, color .15s; } .ds-nav:hover { background:rgb(255 255 255 / .03); color:#f4f4f5; } .ds-nav-active { background:#18181b; color:#fafafa; box-shadow:0 0 0 1px #27272a; } .ds-nav:focus-visible { outline:2px solid #d4d4d8; outline-offset:2px; }"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Bordered label carrying a state such as eligibility or sample status.",
+      "html": "<span class=\"ds-badge ds-badge-green\">Eligible</span> <span class=\"ds-badge ds-badge-amber\">Sample listing</span>",
+      "css": ".ds-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:6px; border:1px solid; font:500 12px Inter, system-ui, sans-serif; white-space:nowrap; } .ds-badge-green { border-color:rgb(16 185 129 / .3); background:rgb(16 185 129 / .1); color:#6ee7b7; } .ds-badge-amber { border-color:rgb(251 191 36 / .3); background:rgb(245 158 11 / .1); color:#fde68a; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat zinc surface with a hairline border and no shadow.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Strengths</h3><p class=\"ds-card-body\">Meets the bachelor requirement.</p></div>",
+      "css": ".ds-card { padding:24px; border-radius:8px; border:1px solid #27272a; background:#121215; } .ds-card-title { margin:0; font:600 18px Inter, system-ui, sans-serif; color:#fff; } .ds-card-body { margin:8px 0 0; font:14px/1.5 Inter, system-ui, sans-serif; color:#a1a1aa; }"
+    },
+    {
+      "name": "Score Ring",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature fit indicator: tone-coloured arc and centred mono figure.",
+      "html": "<div class=\"ds-ring\" role=\"img\" aria-label=\"Score 91 out of 100\"><svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"26\" stroke=\"#27272a\" stroke-width=\"5\" fill=\"none\"/><circle cx=\"32\" cy=\"32\" r=\"26\" stroke=\"#10b981\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"163.4\" stroke-dashoffset=\"14.7\"/></svg><span>91</span></div>",
+      "css": ".ds-ring { position:relative; width:64px; height:64px; } .ds-ring svg { width:100%; height:100%; transform:rotate(-90deg); } .ds-ring span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:500 14px JetBrains Mono, ui-monospace, monospace; color:#fafafa; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Score",
+    "overview": "CareerzAI reads like good technical documentation: neutral surfaces, hairline rules and careful alignment, with the numbers and their plain-English reasons as the content. The interface exists to show how a score was reached, so every screen favours the working (components, weights, points, gaps) over decoration.\n\nThe palette is true neutral zinc with no brand hue. The brand is off-white on near-black. Because nothing else is coloured, green, amber and rose stand out as information.",
+    "keyCharacteristics": [
+      "Dark-only (color-scheme: dark), flat zinc surfaces. No gradients, glows or glass.",
+      "Structure comes from 1px hairlines and alignment, not shadows.",
+      "One solid off-white primary button carries the main action.",
+      "Monospace for figures that get compared (weights, points, totals, ring scores).",
+      "Honest states are visible: sample, unknown, warming up, stretch and not eligible each have their own badge."
+    ],
+    "rules": [
+      {
+        "name": "The Colour-Means-Something Rule",
+        "body": "Emerald, amber and rose communicate eligibility, caution and failure. Never use them as decoration or brand accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Hue Brand Rule",
+        "body": "Emphasis comes from brightness (off-white against zinc), weight and position. There is no accent colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures-in-Mono Rule",
+        "body": "Any number a reader might compare across rows is monospace. Prose numbers stay in Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Structure comes from 1px borders. Do not add shadows to cards, rows or badges.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pair every score with its breakdown or reasons, and show unknown as \"unknown\" or \"–\", never 0.",
+      "Do label sample jobs with the \"Sample listing\" badge and the listing notice wherever they appear.",
+      "Do show the not-a-prediction disclaimer on match and career pages.",
+      "Do keep fit words (\"High fit\") separate from eligibility words (\"Eligible\", \"Stretch\").",
+      "Do keep the visible 2px zinc 300 focus outline, and keep the skip link first in the tab order."
+    ],
+    "donts": [
+      "Don't add gradients, glows, translucent glass or a brand accent colour.",
+      "Don't use emerald, amber or rose for decoration.",
+      "Don't add shadows to cards, rows or badges.",
+      "Don't use words that imply a hiring outcome (\"chance\", \"likely\", \"odds\", \"guarantee\") to describe a score.",
+      "Don't show contact details from a resume without the \"for your review only\" framing."
+    ]
+  }
+}

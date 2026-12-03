@@ -57,3 +57,7 @@ def get_by_slug(db: Session, slug: str) -> Skill | None:
 
 def get_alias(db: Session, alias: str) -> SkillAlias | None:
     return db.scalar(select(SkillAlias).where(SkillAlias.alias == alias))
+
+
+def names_by_slug(db: Session) -> dict[str, str]:
+    return {slug: name for slug, name in db.execute(select(Skill.slug, Skill.name))}
