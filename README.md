@@ -49,7 +49,7 @@ they predict hiring.
   total), strengths, skill gaps, suggestions, and how much of the score had data behind it.
 - **Career paths:** 15 curated careers ranked by fit, with readiness, a personalised learning plan,
   skill alternatives (any backend language counts for Backend Developer) and stepping-stone roles
-  (e.g. "Data Analyst first" for an aspiring ML engineer).
+  (e.g. "Backend Developer first" for an aspiring ML engineer).
 - **Resume extraction:** PDF/DOCX upload, local text extraction, rule-based suggestions with
   confidence levels, and a review screen where each change is approved individually.
 - **Guest demo → account:** try everything without signing up, then convert the guest session
@@ -64,7 +64,7 @@ they predict hiring.
 | Layer | Choice |
 |---|---|
 | API | Python 3.15, **FastAPI**, Pydantic v2, synchronous **SQLAlchemy 2** |
-| Database | **PostgreSQL 16 + pgvector** (Docker), **Alembic** migrations, full-text search (tsvector + GIN), HNSW vector index |
+| Database | **PostgreSQL 16 + pgvector** (Docker), **Alembic** migrations, full-text search (tsvector + GIN), exact cosine similarity in SQL |
 | Auth | JWT (PyJWT, HS256, pinned algorithm), **Argon2id** password hashing, in-memory rate limiting |
 | Semantic matching | `sentence-transformers/all-MiniLM-L6-v2`, local and CPU-only, loaded lazily in the background |
 | Resume parsing | pypdf, python-docx, rule-based extraction |
@@ -90,8 +90,8 @@ flowchart LR
 ```
 
 - **Modular monolith:** one deployable app split into domain modules (auth, users, profiles,
-  skills, jobs, recommendations, career_paths, saved_jobs, resumes). Each module has
-  `router → service → repository → models` layers; modules only call each other's *services*.
+  skills, jobs, recommendations, career_paths, saved_jobs, resumes, health). Modules are layered
+  `router → service → repository → models` and only call each other's *services*.
 - **Pure engines:** the job and career scoring engines are plain Python over immutable
   dataclasses, with no database, HTTP or Pydantic imports (enforced by tests). That keeps them
   deterministic and unit-testable with hand-written inputs.
@@ -100,8 +100,8 @@ flowchart LR
 - **Frontend:** one API client (token, errors, timeouts), typed endpoint functions, route-level
   code splitting, and a session that ends cleanly on expiry or a 401.
 
-More detail: [CLAUDE.md](CLAUDE.md) (architecture rules, schema, decisions) and
-[docs/PORTFOLIO.md](docs/PORTFOLIO.md) (design rationale and interview notes).
+More detail: [docs/PORTFOLIO.md](docs/PORTFOLIO.md) (design rationale and trade-offs),
+[docs/API.md](docs/API.md) (endpoints) and [DESIGN.md](DESIGN.md) (the interface's design system).
 
 ## How job matching works
 
@@ -118,8 +118,9 @@ Each active listing gets three separate answers, computed from **your own** prof
   project experience.
 - **Unknown ≠ zero:** a component without data is left out and its weight is shared out over the
   rest; `data_completeness` reports how much of the score had data behind it.
-- **Semantic similarity** (cosine of profile vs listing embeddings, computed in PostgreSQL with
-  pgvector) is one component. It never decides eligibility.
+- **Semantic similarity** is one component, and it never decides eligibility. pgvector computes the
+  exact cosine similarity between the profile and every listing being scored. There is no
+  nearest-neighbour retrieval step: all active listings are scored.
 
 ## How career-path recommendations work
 
@@ -160,14 +161,14 @@ learning steps, certifications and topics.
 
 ## Database
 
-Twelve tables, all with UUID keys and timezone-aware timestamps (details: [CLAUDE.md §6.0](CLAUDE.md)):
+Twelve application tables, all with UUID keys and timezone-aware timestamps:
 
 - `users`: registered or guest (CHECK-enforced). `candidate_profiles`, `profile_skills`: the
   candidate.
 - `skills`, `skill_aliases`: shared vocabulary ("postgres" → PostgreSQL).
 - `jobs`, `job_skills`: catalogue with a generated full-text `search_vector`.
-- `job_embeddings`, `profile_embeddings`: 384-d pgvector columns with content hashes (HNSW
-  index on jobs).
+- `job_embeddings`, `profile_embeddings`: 384-d pgvector columns with content hashes. Job vectors
+  have an HNSW index for future use; current queries don't rely on it.
 - `resumes`: file metadata and suggestions (raw text isn't stored). `saved_jobs`,
   `recommendation_feedback`.
 
@@ -192,6 +193,9 @@ Screenshots show a guest session with the built-in example persona and the synth
 **Prerequisites:** Docker Desktop, Python 3.13+ (developed on 3.15), Node.js 20+ (developed on 26).
 
 ```powershell
+git clone https://github.com/domlorenzandrei-creator/CareerMatch.git
+cd CareerMatch
+
 # 1. Configuration
 Copy-Item .env.example .env       # set POSTGRES_PASSWORD (same value inside DATABASE_URL) and JWT_SECRET_KEY:
 python -c "import secrets; print(secrets.token_urlsafe(64))"
@@ -215,6 +219,9 @@ npm run dev                               # http://localhost:5173 → click "Try
 ```
 
 On macOS/Linux use `source .venv/bin/activate` and `cp` instead of `Copy-Item`.
+
+The project was renamed to CareerzAI; the repository, database and container names still use the
+original `careermatch`.
 
 **Windows: port 5173 refused (`EACCES`)?** Hyper-V/Docker can reserve port ranges
 (`netsh interface ipv4 show excludedportrange protocol=tcp`). Use another port:
@@ -339,17 +346,18 @@ examples: [docs/API.md](docs/API.md).
 
 ## Performance
 
-These are measured figures, not estimates.
+These are local measurements on one development machine with the sample data. They are **not**
+production benchmarks, and no load testing has been done.
 
-- **Recommendations:** with the real model, on the 62-job catalogue:
-  - the first request embeds everything and takes about 0.7 s;
-  - repeat requests take about 0.04 s (stored vectors are reused);
+- **Recommendations:** with the real model, on the 62 sample jobs:
+  - the first request, which embeds everything, took about 0.7 s;
+  - repeat requests took about 0.04 s (stored vectors are reused);
   - career fit embeds the 15 role descriptions once per process.
 - **Query budgets:** a test asserts SQL statement counts per endpoint (e.g. 3 for a 50-job page,
   ≤ 14 for a full recommendation run with semantic lookups). It also checks that counts don't
   grow with page size, which guards against N+1 queries.
 - **Frontend:** route-level code splitting reduced the initial JavaScript from 113.7 kB to
-  94.9 kB gzipped. Each signed-in screen is a separate 1–6 kB chunk.
+  about 95 kB gzipped. Each signed-in screen is a separate chunk of at most 6 kB.
 
 ## Known limitations
 
@@ -379,5 +387,5 @@ These are measured figures, not estimates.
 
 ---
 
-Built as a backend-focused portfolio project. Development notes and milestone history:
-[CLAUDE.md](CLAUDE.md).
+Built as a backend-focused portfolio project. The bundled Inter and JetBrains Mono fonts are
+licensed under the SIL Open Font License ([licence texts](frontend/public/fonts)).

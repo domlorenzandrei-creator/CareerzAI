@@ -39,7 +39,8 @@ Playwright end-to-end suites.
 5. **Database design:**
    - CHECK constraints for business rules (e.g. guest *xor* registered, salary pairs);
    - every FK indexed and cascade rules in the DB (both tested);
-   - a generated tsvector for full-text search and an HNSW vector index;
+   - a generated tsvector for full-text search, and pgvector columns for exact cosine similarity
+     (an HNSW index exists for later, but nothing queries through it yet);
    - reviewed Alembic migrations with a downgrade/upgrade round-trip test.
 6. **Semantic matching that degrades gracefully:**
    - the local model loads in a background thread, so requests never wait for it;
@@ -106,9 +107,9 @@ Three layers:
    unauthenticated access.
 
 **How would this scale to millions of jobs?**
-Today all active jobs (capped at 2,000) are scored in memory, which takes about 0.04 s warm for
-62 jobs. At scale I'd:
-- pre-filter candidates with the existing HNSW index plus SQL filters, then run the exact rules
+Today all active jobs (capped at 2,000) are scored in memory, which took about 0.04 s
+warm for the 62 sample jobs on my machine (a local measurement, not a benchmark). At scale I'd:
+- start using the HNSW index, plus SQL filters, to pre-filter candidates, then run the exact rules
   on the top few hundred;
 - move rate limits and caches to Redis;
 - precompute job embeddings in a background worker.

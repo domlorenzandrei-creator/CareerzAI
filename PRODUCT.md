@@ -15,7 +15,7 @@ Two audiences, weighted equally:
 
 ## Product Purpose
 
-CareerzAI is an AI-powered job and career recommendation engine. It ranks jobs for a candidate, recommends next career roles with skill gaps, and extracts profile information from an uploaded PDF/DOCX resume. It is a backend-first, resume-worthy portfolio project; the React frontend demonstrates the FastAPI backend. Success means the scores are understandable and the product is credible both as a tool and as a demo.
+CareerzAI is an explainable job and career recommendation engine. It combines hand-written rules with a pre-trained local text-embedding model; no model was trained for it. It ranks jobs for a candidate, recommends next career roles with skill gaps, and extracts profile information from an uploaded PDF/DOCX resume. It is a backend-first, resume-worthy portfolio project; the React frontend demonstrates the FastAPI backend. Success means the scores are understandable and the product is credible both as a tool and as a demo.
 
 ## Positioning
 
@@ -29,7 +29,11 @@ Explainable, honest scoring. Every score has a per-component breakdown and plain
 
 ## Capabilities and Constraints
 
-- Hybrid recommendations: eligibility, weighted compatibility, potential, and local semantic similarity. Semantic status can be `available`, `warming_up`, `unavailable`, `disabled`, or `no_profile_text`; the UI must handle all of them.
+- Hybrid recommendations: eligibility, weighted compatibility, potential, and local semantic similarity. Every active listing is scored; there is no vector-index retrieval step.
+- Career paths: 15 curated roles ranked by fit, with skill gaps, a learning plan and stepping stones.
+- Saved jobs, plus relevance feedback that can hide a match but never changes a score.
+- Guest sessions last 24 hours and can be converted into an account without losing data.
+- Semantic status can be `available`, `warming_up`, `unavailable`, `disabled`, or `no_profile_text`; the UI must handle all of them.
 - Hard constraint: no paid APIs or services; core features work offline.
 - All job listings are **synthetic sample data** with fictional companies. They must always be labelled as samples (badge plus `listing_notice` / page `notice`) and never presented as live openings.
 - Score disclaimers appear on match and career pages. Unknown components are labelled "unknown"; an unrated career shows "–", not 0.
@@ -38,7 +42,8 @@ Explainable, honest scoring. Every score has a per-component breakdown and plain
 
 ## Brand Commitments
 
-- Name: CareerzAI. No fixed logo, palette, or typography; none were declared binding.
+- Name: CareerzAI (formerly CareerMatch; some internal names still use `careermatch`).
+- Look: neutral zinc, dark-only, with no brand hue. The design system is documented in `DESIGN.md`.
 - Voice follows the existing honesty rules: plain English, no hiring-probability words ("probability", "chance", "likely", "odds", "guarantee").
 
 ## Evidence on Hand
