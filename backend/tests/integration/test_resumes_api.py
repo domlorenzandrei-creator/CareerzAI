@@ -76,14 +76,16 @@ def test_upload_returns_metadata_and_suggestions_without_touching_the_profile(
     pages,
 ) -> None:
     headers = register_and_login(client, "up@example.com")
-    r = upload(client, headers, make(), name, mime)
+    # Build the file once: DOCX (ZIP) headers embed a timestamp, so two builds can differ.
+    data = make()
+    r = upload(client, headers, data, name, mime)
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["replaced"] is False
     meta = body["resume"]
     assert (meta["format"], meta["content_type"], meta["page_count"]) == (fmt, mime, pages)
     assert meta["filename"] == name
-    assert meta["size_bytes"] == len(make())
+    assert meta["size_bytes"] == len(data)
     assert meta["extraction"]["status"] == "succeeded"
     assert meta["applied_at"] is None
 
@@ -98,7 +100,7 @@ def test_upload_returns_metadata_and_suggestions_without_touching_the_profile(
     assert client.get(PROFILE, headers=headers).status_code == 404
     # The file is in private storage under a generated name.
     row = resume_row(db_session, "up@example.com")
-    assert resume_storage.read(row.storage_key) == make()
+    assert resume_storage.read(row.storage_key) == data
     assert row.storage_key.endswith(f".{fmt}") and "CV" not in row.storage_key
 
 
